@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/27/2026, 11:21:51 AM PST",
+  "currentSnapshot": "11/28/2026, 4:06:51 PM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -343,7 +343,7 @@ window.dashboardData = {
       "course": "IDSN 545 Integrative Project",
       "section": "34098",
       "instructor": "Carsten Becker",
-      "enrolled": 13,
+      "enrolled": 12,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -899,7 +899,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 41,
+      "enrolled": 42,
       "capacity": 50,
       "waitlisted": 0,
       "metrics": true,
@@ -966,7 +966,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 13,
+      "enrolled": 16,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1500,6 +1500,27 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "11/28/2026 PM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34098",
+      "previous": 13,
+      "current": 12
+    },
+    {
+      "date": "11/28/2026 PM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 41,
+      "current": 42
+    },
+    {
+      "date": "11/28/2026 PM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 13,
+      "current": 16
+    },
     {
       "date": "11/26/2026 PM",
       "course": "IDSN 539 Extended Reality Development",
@@ -2336,10 +2357,47 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "November 28, 2026",
+      "snapshot": "11/28/2026, 4:06:51 PM PST",
+      "added": 4,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 821,
+        "Graduate IDSN": 619,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "11/28/2026 PM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34098",
+      "previous": 13,
+      "current": 12
+    },
+    {
+      "date": "11/28/2026 PM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 41,
+      "current": 42
+    },
+    {
+      "date": "11/28/2026 PM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 13,
+      "current": 16
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
