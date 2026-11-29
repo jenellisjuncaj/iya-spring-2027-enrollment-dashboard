@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/28/2026, 4:06:51 PM PST",
+  "currentSnapshot": "11/28/2026, 4:07:31 PM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -2372,32 +2372,25 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "November 28, 2026",
+      "snapshot": "11/28/2026, 4:07:31 PM PST",
+      "added": 0,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 821,
+        "Graduate IDSN": 619,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": [
-    {
-      "date": "11/28/2026 PM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34098",
-      "previous": 13,
-      "current": 12
-    },
-    {
-      "date": "11/28/2026 PM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "previous": 41,
-      "current": 42
-    },
-    {
-      "date": "11/28/2026 PM",
-      "course": "ACAD 188 Modeling Products with Solidworks",
-      "section": "10215",
-      "previous": 13,
-      "current": 16
-    }
-  ]
+  "latestChanges": []
 };
 window.sectionCredits = {
   "10200": 2,
