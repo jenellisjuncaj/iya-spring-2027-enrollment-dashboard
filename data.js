@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/28/2026, 4:07:31 PM PST",
+  "currentSnapshot": "11/29/2026, 9:42:15 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -161,7 +161,7 @@ window.dashboardData = {
       "course": "IDSN 524 Physical Product Design",
       "section": "34067",
       "instructor": "Safir Bellali",
-      "enrolled": 10,
+      "enrolled": 11,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 3,
+      "enrolled": 4,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -476,7 +476,7 @@ window.dashboardData = {
       "course": "IDSN 567 Materials Science for Product Design",
       "section": "34146",
       "instructor": "Sreejesh Moolayadukkam",
-      "enrolled": 12,
+      "enrolled": 13,
       "capacity": 22,
       "waitlisted": 0,
       "metrics": true,
@@ -544,7 +544,7 @@ window.dashboardData = {
       "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
       "section": "34158",
       "instructor": "Thomas Dadourian",
-      "enrolled": 12,
+      "enrolled": 13,
       "capacity": 15,
       "waitlisted": 0,
       "metrics": true,
@@ -608,7 +608,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1239,7 +1239,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 97,
+      "enrolled": 98,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1500,6 +1500,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 3,
+      "current": 4
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34158",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 97,
+      "current": 98
+    },
     {
       "date": "11/28/2026 PM",
       "course": "IDSN 545 Integrative Project",
@@ -2387,10 +2429,68 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "November 29, 2026",
+      "snapshot": "11/29/2026, 9:42:15 AM PST",
+      "added": 6,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 822,
+        "Graduate IDSN": 624,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 3,
+      "current": 4
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34158",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "11/29/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 97,
+      "current": 98
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
