@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/30/2026, 7:08:25 AM PST",
+  "currentSnapshot": "11/30/2026, 11:49:37 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -95,7 +95,7 @@ window.dashboardData = {
       "course": "IDSN 522 Inclusive Design and Design Allyship",
       "section": "34076",
       "instructor": "Davina Wolter",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -343,7 +343,7 @@ window.dashboardData = {
       "course": "IDSN 545 Integrative Project",
       "section": "34098",
       "instructor": "Carsten Becker",
-      "enrolled": 12,
+      "enrolled": 13,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -388,7 +388,7 @@ window.dashboardData = {
       "course": "IDSN 546 Integrative Studio",
       "section": "34112",
       "instructor": "Yihyun Lim",
-      "enrolled": 15,
+      "enrolled": 16,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -499,7 +499,7 @@ window.dashboardData = {
       "course": "IDSN 572 Embedded Computing for Human Performance",
       "section": "34184",
       "instructor": "John Bruneau",
-      "enrolled": 14,
+      "enrolled": 15,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -899,7 +899,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 44,
+      "enrolled": 45,
       "capacity": 50,
       "waitlisted": 0,
       "metrics": true,
@@ -1500,6 +1500,41 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34098",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 15,
+      "current": 16
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 572 Embedded Computing for Human Performance",
+      "section": "34184",
+      "previous": 14,
+      "current": 15
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 44,
+      "current": 45
+    },
     {
       "date": "11/30/2026 AM",
       "course": "IDSN 542 Introduction to Machine Intelligence",
@@ -2494,44 +2529,59 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "November 30, 2026",
+      "snapshot": "11/30/2026, 11:49:37 AM PST",
+      "added": 5,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 827,
+        "Graduate IDSN": 629,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
       "date": "11/30/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 4,
-      "current": 6
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 19,
+      "current": 20
     },
     {
       "date": "11/30/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34102",
-      "previous": 9,
-      "current": 8
+      "course": "IDSN 545 Integrative Project",
+      "section": "34098",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 15,
+      "current": 16
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 572 Embedded Computing for Human Performance",
+      "section": "34184",
+      "previous": 14,
+      "current": 15
     },
     {
       "date": "11/30/2026 AM",
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
-      "previous": 42,
-      "current": 44
-    },
-    {
-      "date": "11/30/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 98,
-      "current": 99
-    },
-    {
-      "date": "11/30/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 20,
-      "current": 21
+      "previous": 44,
+      "current": 45
     }
   ]
 };
