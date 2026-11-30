@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/29/2026, 9:42:15 AM PST",
+  "currentSnapshot": "11/30/2026, 7:08:25 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 4,
+      "enrolled": 6,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -676,7 +676,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34102",
       "instructor": "SeoYoon Sung",
-      "enrolled": 9,
+      "enrolled": 8,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -899,7 +899,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 42,
+      "enrolled": 44,
       "capacity": 50,
       "waitlisted": 0,
       "metrics": true,
@@ -1239,7 +1239,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 98,
+      "enrolled": 99,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1330,7 +1330,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1500,6 +1500,41 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 4,
+      "current": 6
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 9,
+      "current": 8
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 42,
+      "current": 44
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 98,
+      "current": 99
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 20,
+      "current": 21
+    },
     {
       "date": "11/29/2026 AM",
       "course": "IDSN 524 Physical Product Design",
@@ -2444,51 +2479,59 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "November 30, 2026",
+      "snapshot": "11/30/2026, 7:08:25 AM PST",
+      "added": 6,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 826,
+        "Graduate IDSN": 625,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "11/29/2026 AM",
-      "course": "IDSN 524 Physical Product Design",
-      "section": "34067",
-      "previous": 10,
-      "current": 11
-    },
-    {
-      "date": "11/29/2026 AM",
+      "date": "11/30/2026 AM",
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
-      "previous": 3,
-      "current": 4
+      "previous": 4,
+      "current": 6
     },
     {
-      "date": "11/29/2026 AM",
-      "course": "IDSN 567 Materials Science for Product Design",
-      "section": "34146",
-      "previous": 12,
-      "current": 13
+      "date": "11/30/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 9,
+      "current": 8
     },
     {
-      "date": "11/29/2026 AM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34158",
-      "previous": 12,
-      "current": 13
+      "date": "11/30/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 42,
+      "current": 44
     },
     {
-      "date": "11/29/2026 AM",
-      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34185",
-      "previous": 20,
-      "current": 21
-    },
-    {
-      "date": "11/29/2026 AM",
+      "date": "11/30/2026 AM",
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
-      "previous": 97,
-      "current": 98
+      "previous": 98,
+      "current": 99
+    },
+    {
+      "date": "11/30/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 20,
+      "current": 21
     }
   ]
 };
