@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "11/30/2026, 11:49:37 AM PST",
+  "currentSnapshot": "12/1/2026, 7:48:00 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -274,7 +274,7 @@ window.dashboardData = {
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
       "instructor": "John Bruneau",
-      "enrolled": 13,
+      "enrolled": 14,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -298,7 +298,7 @@ window.dashboardData = {
       "section": "34197",
       "instructor": "Thanassis Rikakis",
       "enrolled": 6,
-      "capacity": 30,
+      "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
       "note": "",
@@ -544,7 +544,7 @@ window.dashboardData = {
       "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
       "section": "34158",
       "instructor": "Thomas Dadourian",
-      "enrolled": 13,
+      "enrolled": 14,
       "capacity": 15,
       "waitlisted": 0,
       "metrics": true,
@@ -579,6 +579,26 @@ window.dashboardData = {
           ],
           "startTime": "16:00",
           "endTime": "18:50",
+          "sectionLocationSqNumber": 1
+        }
+      ]
+    },
+    {
+      "program": "Graduate IDSN",
+      "course": "IDSN 590 Directed Research",
+      "section": "34172",
+      "instructor": "Keanan Duffty",
+      "enrolled": 1,
+      "capacity": 1,
+      "waitlisted": 0,
+      "metrics": true,
+      "note": "",
+      "meetings": [
+        {
+          "dayCode": null,
+          "days": [],
+          "startTime": "TBA",
+          "endTime": "TBA",
           "sectionLocationSqNumber": 1
         }
       ]
@@ -721,7 +741,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34152",
       "instructor": "Thomas Dadourian",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 28,
       "waitlisted": 0,
       "metrics": true,
@@ -832,7 +852,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 20,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -899,7 +919,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 45,
+      "enrolled": 49,
       "capacity": 50,
       "waitlisted": 0,
       "metrics": true,
@@ -966,7 +986,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1500,6 +1520,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/1/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 13,
+      "current": 14
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34158",
+      "previous": 13,
+      "current": 14
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 20,
+      "current": 19
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 45,
+      "current": 49
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 16,
+      "current": 17
+    },
     {
       "date": "11/30/2026 AM",
       "course": "IDSN 522 Inclusive Design and Design Allyship",
@@ -2544,44 +2606,68 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 1, 2026",
+      "snapshot": "12/1/2026, 7:48:00 AM PST",
+      "added": 8,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 831,
+        "Graduate IDSN": 633,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [
+        "34172"
+      ],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "11/30/2026 AM",
-      "course": "IDSN 522 Inclusive Design and Design Allyship",
-      "section": "34076",
-      "previous": 19,
-      "current": 20
+      "date": "12/1/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 13,
+      "current": 14
     },
     {
-      "date": "11/30/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34098",
-      "previous": 12,
-      "current": 13
+      "date": "12/1/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34158",
+      "previous": 13,
+      "current": 14
     },
     {
-      "date": "11/30/2026 AM",
-      "course": "IDSN 546 Integrative Studio",
-      "section": "34112",
-      "previous": 15,
-      "current": 16
+      "date": "12/1/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 21,
+      "current": 22
     },
     {
-      "date": "11/30/2026 AM",
-      "course": "IDSN 572 Embedded Computing for Human Performance",
-      "section": "34184",
-      "previous": 14,
-      "current": 15
+      "date": "12/1/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 20,
+      "current": 19
     },
     {
-      "date": "11/30/2026 AM",
+      "date": "12/1/2026 AM",
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
-      "previous": 44,
-      "current": 45
+      "previous": 45,
+      "current": 49
+    },
+    {
+      "date": "12/1/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 16,
+      "current": 17
     }
   ]
 };
