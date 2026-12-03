@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/2/2026, 8:51:16 AM PST",
+  "currentSnapshot": "12/3/2026, 7:36:06 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -13,7 +13,7 @@ window.dashboardData = {
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34062",
       "instructor": "Grant Delgatty",
-      "enrolled": 39,
+      "enrolled": 40,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -274,7 +274,7 @@ window.dashboardData = {
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
       "instructor": "John Bruneau",
-      "enrolled": 15,
+      "enrolled": 16,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 6,
+      "enrolled": 7,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -499,7 +499,7 @@ window.dashboardData = {
       "course": "IDSN 572 Embedded Computing for Human Performance",
       "section": "34184",
       "instructor": "John Bruneau",
-      "enrolled": 15,
+      "enrolled": 14,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -671,7 +671,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34186",
       "instructor": "Keanan Duffty",
-      "enrolled": 7,
+      "enrolled": 6,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -716,7 +716,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34102",
       "instructor": "SeoYoon Sung",
-      "enrolled": 10,
+      "enrolled": 11,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 52,
+      "enrolled": 53,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1006,7 +1006,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 18,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1042,29 +1042,6 @@ window.dashboardData = {
           ],
           "startTime": "16:00",
           "endTime": "17:50",
-          "sectionLocationSqNumber": 1
-        }
-      ]
-    },
-    {
-      "program": "Undergraduate ACAD",
-      "course": "ACAD 222 Introduction to Machine Intelligence",
-      "section": "10230",
-      "instructor": "Thanassis Rikakis",
-      "enrolled": 11,
-      "capacity": 24,
-      "waitlisted": 0,
-      "metrics": true,
-      "note": "",
-      "meetings": [
-        {
-          "dayCode": "MW",
-          "days": [
-            "Mon",
-            "Wed"
-          ],
-          "startTime": "10:00",
-          "endTime": "11:50",
           "sectionLocationSqNumber": 1
         }
       ]
@@ -1347,7 +1324,7 @@ window.dashboardData = {
       "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
       "section": "10265",
       "instructor": "Matthew Manos",
-      "enrolled": 71,
+      "enrolled": 70,
       "capacity": 90,
       "waitlisted": 0,
       "metrics": true,
@@ -1370,7 +1347,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 22,
+      "enrolled": 24,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1392,7 +1369,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10259",
       "instructor": "Chris Swain",
-      "enrolled": 14,
+      "enrolled": 13,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -1454,7 +1431,7 @@ window.dashboardData = {
       "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
       "section": "10279",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -1477,7 +1454,7 @@ window.dashboardData = {
       "course": "ACAD 445 Designing Products For Licensing",
       "section": "10281",
       "instructor": "Grant Delgatty",
-      "enrolled": 27,
+      "enrolled": 26,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1540,6 +1517,97 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34062",
+      "previous": 39,
+      "current": 40
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 15,
+      "current": 16
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 6,
+      "current": 7
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 572 Embedded Computing for Human Performance",
+      "section": "34184",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 7,
+      "current": 6
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 52,
+      "current": 53
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 71,
+      "current": 70
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 22,
+      "current": 24
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 14,
+      "current": 13
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 445 Designing Products For Licensing",
+      "section": "10281",
+      "previous": 27,
+      "current": 26
+    },
     {
       "date": "12/2/2026 AM",
       "course": "IDSN 521 Designing Brand Identity for Startups",
@@ -2794,128 +2862,117 @@ window.dashboardData = {
         "34174"
       ],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 3, 2026",
+      "snapshot": "12/3/2026, 7:36:06 AM PST",
+      "added": 9,
+      "dropped": 5,
+      "totals": {
+        "Undergraduate ACAD": 835,
+        "Graduate IDSN": 641,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 12,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": [
+        "10230"
+      ]
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 521 Designing Brand Identity for Startups",
-      "section": "34056",
+      "date": "12/3/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34062",
+      "previous": 39,
+      "current": 40
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
       "previous": 15,
       "current": 16
     },
     {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
-      "section": "34086",
-      "previous": 13,
-      "current": 15
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 539 Extended Reality Development",
-      "section": "34110",
-      "previous": 14,
-      "current": 15
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34188",
-      "previous": 25,
-      "current": 24
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34158",
-      "previous": 14,
-      "current": 15
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34186",
-      "previous": 8,
+      "date": "12/3/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 6,
       "current": 7
     },
     {
-      "date": "12/2/2026 AM",
+      "date": "12/3/2026 AM",
+      "course": "IDSN 572 Embedded Computing for Human Performance",
+      "section": "34184",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 7,
+      "current": 6
+    },
+    {
+      "date": "12/3/2026 AM",
       "course": "IDSN 599 Special Topics",
       "section": "34102",
-      "previous": 8,
-      "current": 10
+      "previous": 10,
+      "current": 11
     },
     {
-      "date": "12/2/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34153",
-      "previous": 12,
-      "current": 13
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 174 Innovators Forum",
-      "section": "10200",
-      "previous": 68,
-      "current": 69
-    },
-    {
-      "date": "12/2/2026 AM",
+      "date": "12/3/2026 AM",
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
-      "previous": 49,
-      "current": 52
+      "previous": 52,
+      "current": 53
     },
     {
-      "date": "12/2/2026 AM",
+      "date": "12/3/2026 AM",
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
-      "previous": 17,
-      "current": 18
+      "previous": 18,
+      "current": 19
     },
     {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 207 Narrative Technology and the Human Experience",
-      "section": "10223",
-      "previous": 23,
+      "date": "12/3/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 71,
+      "current": 70
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 22,
       "current": 24
     },
     {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 260 Introduction to Healthcare Innovation",
-      "section": "10235",
-      "previous": 27,
-      "current": 29
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 281 Constructing Experiences",
-      "section": "10247",
-      "previous": 32,
-      "current": 33
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 99,
-      "current": 101
-    },
-    {
-      "date": "12/2/2026 AM",
-      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
-      "section": "10265",
-      "previous": 70,
-      "current": 71
-    },
-    {
-      "date": "12/2/2026 AM",
+      "date": "12/3/2026 AM",
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 21,
-      "current": 22
+      "section": "10259",
+      "previous": 14,
+      "current": 13
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/3/2026 AM",
+      "course": "ACAD 445 Designing Products For Licensing",
+      "section": "10281",
+      "previous": 27,
+      "current": 26
     }
   ]
 };
@@ -2931,7 +2988,6 @@ window.sectionCredits = {
   "10223": 4,
   "10225": 4,
   "10229": 4,
-  "10230": 4,
   "10232": 4,
   "10235": 4,
   "10238": 4,
