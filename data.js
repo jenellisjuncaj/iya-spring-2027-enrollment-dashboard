@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/4/2026, 8:04:31 AM PST",
+  "currentSnapshot": "12/4/2026, 8:04:45 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -2943,60 +2943,25 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 4, 2026",
+      "snapshot": "12/4/2026, 8:04:45 AM PST",
+      "added": 0,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 841,
+        "Graduate IDSN": 643,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 12,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": [
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 522 Inclusive Design and Design Allyship",
-      "section": "34076",
-      "previous": 20,
-      "current": 21
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34077",
-      "previous": 35,
-      "current": 36
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 539 Extended Reality Development",
-      "section": "34110",
-      "previous": 16,
-      "current": 17
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 34,
-      "current": 33
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34185",
-      "previous": 21,
-      "current": 20
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34152",
-      "previous": 22,
-      "current": 23
-    },
-    {
-      "date": "12/4/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "previous": 53,
-      "current": 59
-    }
-  ]
+  "latestChanges": []
 };
 window.sectionCredits = {
   "10200": 2,
