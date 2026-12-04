@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/3/2026, 7:36:06 AM PST",
+  "currentSnapshot": "12/4/2026, 8:04:31 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -95,7 +95,7 @@ window.dashboardData = {
       "course": "IDSN 522 Inclusive Design and Design Allyship",
       "section": "34076",
       "instructor": "Davina Wolter",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -139,7 +139,7 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34077",
       "instructor": "Chris Swain",
-      "enrolled": 35,
+      "enrolled": 36,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -274,7 +274,7 @@ window.dashboardData = {
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
       "instructor": "John Bruneau",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -454,7 +454,7 @@ window.dashboardData = {
       "course": "IDSN 560 Narratives and Interactive Storytelling",
       "section": "34142",
       "instructor": "Yihyun Lim",
-      "enrolled": 34,
+      "enrolled": 33,
       "capacity": 36,
       "waitlisted": 0,
       "metrics": true,
@@ -648,7 +648,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 21,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -761,7 +761,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34152",
       "instructor": "Thomas Dadourian",
-      "enrolled": 22,
+      "enrolled": 23,
       "capacity": 28,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 53,
+      "enrolled": 59,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1517,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 35,
+      "current": 36
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 34,
+      "current": 33
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 21,
+      "current": 20
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 22,
+      "current": 23
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 53,
+      "current": 59
+    },
     {
       "date": "12/3/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -2879,100 +2928,73 @@ window.dashboardData = {
       "sectionsRemoved": [
         "10230"
       ]
+    },
+    {
+      "date": "December 4, 2026",
+      "snapshot": "12/4/2026, 8:04:31 AM PST",
+      "added": 10,
+      "dropped": 2,
+      "totals": {
+        "Undergraduate ACAD": 841,
+        "Graduate IDSN": 643,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 12,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/3/2026 AM",
-      "course": "IDSN 515 Professional Practices Residential",
-      "section": "34062",
-      "previous": 39,
-      "current": 40
+      "date": "12/4/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 20,
+      "current": 21
     },
     {
-      "date": "12/3/2026 AM",
+      "date": "12/4/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 35,
+      "current": 36
+    },
+    {
+      "date": "12/4/2026 AM",
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
-      "previous": 15,
-      "current": 16
+      "previous": 16,
+      "current": 17
     },
     {
-      "date": "12/3/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 6,
-      "current": 7
+      "date": "12/4/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 34,
+      "current": 33
     },
     {
-      "date": "12/3/2026 AM",
-      "course": "IDSN 572 Embedded Computing for Human Performance",
-      "section": "34184",
-      "previous": 15,
-      "current": 14
-    },
-    {
-      "date": "12/3/2026 AM",
+      "date": "12/4/2026 AM",
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34186",
-      "previous": 7,
-      "current": 6
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34102",
-      "previous": 10,
-      "current": 11
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "previous": 52,
-      "current": 53
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 188 Modeling Products with Solidworks",
-      "section": "10215",
-      "previous": 18,
-      "current": 19
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
-      "section": "10265",
-      "previous": 71,
-      "current": 70
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 22,
-      "current": 24
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10259",
-      "previous": 14,
-      "current": 13
-    },
-    {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
-      "section": "10279",
-      "previous": 19,
+      "section": "34185",
+      "previous": 21,
       "current": 20
     },
     {
-      "date": "12/3/2026 AM",
-      "course": "ACAD 445 Designing Products For Licensing",
-      "section": "10281",
-      "previous": 27,
-      "current": 26
+      "date": "12/4/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 22,
+      "current": 23
+    },
+    {
+      "date": "12/4/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 53,
+      "current": 59
     }
   ]
 };
