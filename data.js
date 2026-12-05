@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/4/2026, 8:04:45 AM PST",
+  "currentSnapshot": "12/5/2026, 8:25:34 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -73,7 +73,7 @@ window.dashboardData = {
       "course": "IDSN 521 Designing Brand Identity for Startups",
       "section": "34056",
       "instructor": "Stephen Child",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -161,7 +161,7 @@ window.dashboardData = {
       "course": "IDSN 524 Physical Product Design",
       "section": "34067",
       "instructor": "Safir Bellali",
-      "enrolled": 11,
+      "enrolled": 12,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -671,7 +671,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34186",
       "instructor": "Keanan Duffty",
-      "enrolled": 6,
+      "enrolled": 7,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 59,
+      "enrolled": 67,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1051,7 +1051,7 @@ window.dashboardData = {
       "course": "ACAD 230 Introduction to Interactive Physical Computing",
       "section": "10225",
       "instructor": "John Bruneau",
-      "enrolled": 32,
+      "enrolled": 31,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1234,7 +1234,7 @@ window.dashboardData = {
       "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
       "section": "10252",
       "instructor": "Keanan Duffty",
-      "enrolled": 23,
+      "enrolled": 25,
       "capacity": 93,
       "waitlisted": 0,
       "metrics": true,
@@ -1256,7 +1256,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 101,
+      "enrolled": 111,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1278,7 +1278,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 15,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1347,7 +1347,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 24,
+      "enrolled": 25,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1517,69 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 11,
+      "current": 12
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 6,
+      "current": 7
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 59,
+      "current": 67
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 23,
+      "current": 25
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 101,
+      "current": 111
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 15,
+      "current": 18
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 24,
+      "current": 25
+    },
     {
       "date": "12/4/2026 AM",
       "course": "IDSN 522 Inclusive Design and Design Allyship",
@@ -2958,10 +3021,89 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 5, 2026",
+      "snapshot": "12/5/2026, 8:25:34 AM PST",
+      "added": 27,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 864,
+        "Graduate IDSN": 646,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 11,
+      "current": 12
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 6,
+      "current": 7
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 59,
+      "current": 67
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 23,
+      "current": 25
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 101,
+      "current": 111
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 15,
+      "current": 18
+    },
+    {
+      "date": "12/5/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 24,
+      "current": 25
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
