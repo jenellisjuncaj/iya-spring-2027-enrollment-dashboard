@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/5/2026, 8:26:35 AM PST",
+  "currentSnapshot": "12/6/2026, 6:43:12 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 7,
+      "enrolled": 8,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -432,7 +432,7 @@ window.dashboardData = {
       "course": "IDSN 551 Design Strategy for Innovation",
       "section": "34101",
       "instructor": "Yihyun Lim",
-      "enrolled": 25,
+      "enrolled": 26,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 67,
+      "enrolled": 65,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1051,7 +1051,7 @@ window.dashboardData = {
       "course": "ACAD 230 Introduction to Interactive Physical Computing",
       "section": "10225",
       "instructor": "John Bruneau",
-      "enrolled": 31,
+      "enrolled": 32,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1256,7 +1256,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 111,
+      "enrolled": 112,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1278,7 +1278,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 18,
+      "enrolled": 17,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1324,7 +1324,7 @@ window.dashboardData = {
       "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
       "section": "10265",
       "instructor": "Matthew Manos",
-      "enrolled": 70,
+      "enrolled": 71,
       "capacity": 90,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1517,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/6/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 7,
+      "current": 8
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 25,
+      "current": 26
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 67,
+      "current": 65
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 31,
+      "current": 32
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 111,
+      "current": 112
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 70,
+      "current": 71
+    },
     {
       "date": "12/5/2026 AM",
       "course": "IDSN 521 Designing Brand Identity for Startups",
@@ -3051,10 +3100,75 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 6, 2026",
+      "snapshot": "12/6/2026, 6:43:12 AM PST",
+      "added": 5,
+      "dropped": 3,
+      "totals": {
+        "Undergraduate ACAD": 864,
+        "Graduate IDSN": 648,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 12,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "12/6/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 7,
+      "current": 8
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 25,
+      "current": 26
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 67,
+      "current": 65
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 31,
+      "current": 32
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 111,
+      "current": 112
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/6/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 70,
+      "current": 71
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
