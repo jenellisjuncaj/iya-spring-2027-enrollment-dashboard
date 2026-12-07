@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/6/2026, 6:43:12 AM PST",
+  "currentSnapshot": "12/7/2026, 7:31:51 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -117,7 +117,7 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34058",
       "instructor": "Chris Swain",
-      "enrolled": 14,
+      "enrolled": 15,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -161,7 +161,7 @@ window.dashboardData = {
       "course": "IDSN 524 Physical Product Design",
       "section": "34067",
       "instructor": "Safir Bellali",
-      "enrolled": 12,
+      "enrolled": 13,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -648,7 +648,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -895,7 +895,7 @@ window.dashboardData = {
       "course": "ACAD 177 Digital Toolbox: Design",
       "section": "10204",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 7,
+      "enrolled": 8,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 65,
+      "enrolled": 64,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1097,7 +1097,7 @@ window.dashboardData = {
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10232",
       "instructor": "Safir Bellali",
-      "enrolled": 17,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1369,7 +1369,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10259",
       "instructor": "Chris Swain",
-      "enrolled": 13,
+      "enrolled": 14,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1517,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/7/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 14,
+      "current": 15
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "ACAD 177 Digital Toolbox: Design",
+      "section": "10204",
+      "previous": 7,
+      "current": 8
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 65,
+      "current": 64
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10232",
+      "previous": 17,
+      "current": 18
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 13,
+      "current": 14
+    },
     {
       "date": "12/6/2026 AM",
       "course": "IDSN 542 Introduction to Machine Intelligence",
@@ -3115,58 +3164,73 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 7, 2026",
+      "snapshot": "12/7/2026, 7:31:51 AM PST",
+      "added": 6,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 866,
+        "Graduate IDSN": 651,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 12,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/6/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
+      "date": "12/7/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 14,
+      "current": 15
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 12,
+      "current": 13
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/7/2026 AM",
+      "course": "ACAD 177 Digital Toolbox: Design",
+      "section": "10204",
       "previous": 7,
       "current": 8
     },
     {
-      "date": "12/6/2026 AM",
-      "course": "IDSN 551 Design Strategy for Innovation",
-      "section": "34101",
-      "previous": 25,
-      "current": 26
-    },
-    {
-      "date": "12/6/2026 AM",
+      "date": "12/7/2026 AM",
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
-      "previous": 67,
-      "current": 65
+      "previous": 65,
+      "current": 64
     },
     {
-      "date": "12/6/2026 AM",
-      "course": "ACAD 230 Introduction to Interactive Physical Computing",
-      "section": "10225",
-      "previous": 31,
-      "current": 32
+      "date": "12/7/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10232",
+      "previous": 17,
+      "current": 18
     },
     {
-      "date": "12/6/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 111,
-      "current": 112
-    },
-    {
-      "date": "12/6/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 18,
-      "current": 17
-    },
-    {
-      "date": "12/6/2026 AM",
-      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
-      "section": "10265",
-      "previous": 70,
-      "current": 71
+      "date": "12/7/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 13,
+      "current": 14
     }
   ]
 };
