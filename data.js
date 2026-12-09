@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/8/2026, 5:56:37 AM PST",
+  "currentSnapshot": "12/9/2026, 6:25:59 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -182,8 +182,8 @@ window.dashboardData = {
       "program": "Graduate IDSN",
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
       "section": "34086",
-      "instructor": "TBD",
-      "enrolled": 16,
+      "instructor": "Monica Pa Moye",
+      "enrolled": 18,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 10,
+      "enrolled": 9,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -410,7 +410,7 @@ window.dashboardData = {
       "course": "IDSN 546 Integrative Studio",
       "section": "34113",
       "instructor": "Davina Wolter",
-      "enrolled": 32,
+      "enrolled": 31,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -432,7 +432,7 @@ window.dashboardData = {
       "course": "IDSN 551 Design Strategy for Innovation",
       "section": "34101",
       "instructor": "Yihyun Lim",
-      "enrolled": 26,
+      "enrolled": 25,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -454,7 +454,7 @@ window.dashboardData = {
       "course": "IDSN 560 Narratives and Interactive Storytelling",
       "section": "34142",
       "instructor": "Yihyun Lim",
-      "enrolled": 33,
+      "enrolled": 32,
       "capacity": 36,
       "waitlisted": 0,
       "metrics": true,
@@ -872,7 +872,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 19,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
-      "enrolled": 65,
+      "enrolled": 62,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1256,7 +1256,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 113,
+      "enrolled": 112,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1278,7 +1278,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 17,
+      "enrolled": 16,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1347,7 +1347,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 25,
+      "enrolled": 26,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1517,76 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 16,
+      "current": 18
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 10,
+      "current": 9
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34113",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 26,
+      "current": 25
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 33,
+      "current": 32
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 65,
+      "current": 62
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 113,
+      "current": 112
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 17,
+      "current": 16
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 25,
+      "current": 26
+    },
     {
       "date": "12/8/2026 AM",
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
@@ -3278,93 +3348,94 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 9, 2026",
+      "snapshot": "12/9/2026, 6:25:59 AM PST",
+      "added": 3,
+      "dropped": 10,
+      "totals": {
+        "Undergraduate ACAD": 869,
+        "Graduate IDSN": 652,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/8/2026 AM",
+      "date": "12/9/2026 AM",
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
       "section": "34086",
-      "previous": 15,
+      "previous": 16,
+      "current": 18
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 10,
+      "current": 9
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34113",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 26,
+      "current": 25
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 33,
+      "current": 32
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10209",
+      "previous": 65,
+      "current": 62
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 113,
+      "current": 112
+    },
+    {
+      "date": "12/9/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 17,
       "current": 16
     },
     {
-      "date": "12/8/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 8,
-      "current": 10
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "IDSN 543 Augmented Intelligence",
-      "section": "34198",
-      "previous": 23,
-      "current": 24
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34102",
-      "previous": 11,
-      "current": 10
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "previous": 64,
-      "current": 65
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 260 Introduction to Healthcare Innovation",
-      "section": "10235",
-      "previous": 29,
-      "current": 28
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 281 Constructing Experiences",
-      "section": "10247",
-      "previous": 33,
-      "current": 36
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
-      "section": "10252",
+      "date": "12/9/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
       "previous": 25,
       "current": 26
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 112,
-      "current": 113
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 325 Human Technology Interaction and the User Experience",
-      "section": "10258",
-      "previous": 14,
-      "current": 15
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
-      "section": "10265",
-      "previous": 71,
-      "current": 72
-    },
-    {
-      "date": "12/8/2026 AM",
-      "course": "ACAD 445 Designing Products For Licensing",
-      "section": "10281",
-      "previous": 26,
-      "current": 27
     }
   ]
 };
