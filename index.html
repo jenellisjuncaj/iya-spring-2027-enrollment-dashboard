@@ -1798,6 +1798,7 @@
     // Program-owner corrections for these Spring 2027 research sections.
     const researchInstructors = { "34174": "Yihyun Lim", "34172": "Keanan Duffty", "34173": "John Bruneau" };
     const courseInstructorOverrides = {
+      "ACAD 325": "SeoYoon Sung",
       "IDSN 585": "Matthew Manos",
       "PRIN 520": "Olamiposi Somoye",
       "ACAD 177": "Olamiposi Somoye",
@@ -1805,7 +1806,13 @@
       "IDSN 542": "Thanassis Rikakis",
       "ACAD 186": "Aaron Siegel"
     };
-    const sectionInstructorOverrides = { "34102": "SeoYoon Sung" };
+    const sectionInstructorOverrides = {
+      "34102": "SeoYoon Sung",
+      "10275": "Patrick Dent",
+      "10276": "Patrick Dent",
+      "10208": "Chris Swain",
+      "10259": "Chris Swain"
+    };
     function instructorCourseCode(item) {
       const match = String(item.course || "").match(/^(ACAD|IDSN|PRIN)[\s-]+(\d{3})(?=\s|$)/);
       return match ? match[1] + " " + match[2] : "";
