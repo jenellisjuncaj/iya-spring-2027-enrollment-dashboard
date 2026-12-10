@@ -1397,6 +1397,10 @@
 .roster-warning{display:block;color:#865b16;font-size:.72rem;margin:3px 0 0 22px;font-weight:500}
 .faculty-roster .faculty-unit-body table{min-width:1200px}
 .faculty-roster-band{padding:10px 14px;background:#183b50;color:white;font-weight:750;border-top:2px solid white;font-size:.95rem}
+.faculty-roster-heading button{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-weight:750;text-align:left;padding:12px;cursor:pointer}
+.faculty-roster-heading>span{padding:0}
+.faculty-roster-heading button:hover{background:#d9cebc}
+.faculty-roster-heading button:focus-visible{outline:3px solid #990000;outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -1540,10 +1544,10 @@
     <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection">
       <summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty units</h2><p>Spring 2027 faculty roster. Compare totals across rows; expand a name to see courses and allocations.</p></div><span class="collapse-control" aria-hidden="true"></span></div></summary>
       <div class="collapsible-content"><div class="faculty-units-panel">
-        <p class="faculty-unit-note">Spring 2027 · All programs. Course units are counted once per section and split equally among co-instructors. Hybrid-paired sections remain separate assignments. Service courses retain their published units.</p>
-        <p class="faculty-unit-note">Student totals are course enrollments, not unique students; co-taught classes show the full class enrollment for each instructor. Unverified or variable units are excluded from known-unit subtotals. Cancelled and cross-listed duplicate records are excluded. These are course-based subtotals; contract adjustments are not included.</p>
-        <p class="faculty-unit-note"><strong>Tuition estimate: $2,539 per unit.</strong> Student credit hours = enrollment × class units, allocated equally among co-instructors. Estimated gross tuition value = attributed credit hours × $2,539. These are planning estimates, not revenue collected; they exclude flat-rate tuition effects, financial aid, discounts and program-specific rates. Zero-unit courses generate 0 credit hours and $0 credit-based tuition value; their credit-hours-per-teaching-unit ratio is N/A. Hybrid pairs remain separate sections in these calculations and require confirmation before use for contract load.</p>
-        <p class="faculty-unit-note">Faculty groupings follow your supplied roster. PT groups retain the term labels in that roster; they do not independently verify current appointment status. Only faculty with loaded Spring 2027 assignments are shown. Fall 2026 and annual load totals are not supplied here.</p><div class="faculty-unit-tools"><label for="facultyUnitsSearch">Find faculty</label><input id="facultyUnitsSearch" type="search" placeholder="Search faculty name"><span id="facultyUnitsCount" role="status"></span></div>
+        
+        
+        
+        <div class="faculty-unit-tools"><label for="facultyUnitsSearch">Find faculty</label><input id="facultyUnitsSearch" type="search" placeholder="Search faculty name"><span id="facultyUnitsCount" role="status"></span></div>
         <div id="facultyUnitsList"></div>
       </div></div>
     </details>
@@ -2968,10 +2972,40 @@
       return Object.keys(facultyRosterCategories).find(k=>facultyRosterCategories[k].includes(name)) || 'Not categorized';
     }
     const FACULTY_TUITION_PER_UNIT = 2539;
+    let facultyRosterSort = {key:'name',direction:1};
+    function facultyRosterValue(g,key) {
+      if(key==='sections') return g.rows.length;
+      if(key==='ratio') return g.metricUnits>0?g.creditHours/g.metricUnits:null;
+      if(key==='tuition') return g.creditHours*FACULTY_TUITION_PER_UNIT;
+      return g[key];
+    }
+    function facultyRosterCompare(a,b) {
+      const av=facultyRosterValue(a,facultyRosterSort.key),bv=facultyRosterValue(b,facultyRosterSort.key);
+      if(av===null && bv!==null)return 1;
+      if(bv===null && av!==null)return -1;
+      const compare=typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));
+      return compare*facultyRosterSort.direction || a.name.localeCompare(b.name);
+    }
+    function facultyRosterHeading() {
+      return '<div class="faculty-roster-heading">'+[['name','Faculty · expand for courses'],['units','S27 teaching units'],['students','Total students'],['sections','Sections'],['creditHours','Student credit hours'],['ratio','Credit hours / teaching unit'],['tuition','Est. gross tuition value']].map(([key,label])=>{
+        const active=facultyRosterSort.key===key;
+        const state=active?(facultyRosterSort.direction===1?'ascending':'descending'):'unsorted';
+        return `<span><button type="button" data-faculty-sort="${key}" aria-label="${label}: ${state}. Sort ${active&&facultyRosterSort.direction===1?'descending':'ascending'} within each faculty group.">${label} <span aria-hidden="true">${active?(facultyRosterSort.direction===1?'↑':'↓'):'↕'}</span></button></span>`;
+      }).join('')+'</div>';
+    }
+    document.getElementById('facultyUnitsList').addEventListener('click',event=>{
+      const button=event.target.closest('button[data-faculty-sort]');if(!button)return;
+      const key=button.dataset.facultySort;
+      const openNames=[...document.querySelectorAll('.faculty-unit-item[open] .faculty-unit-name')].map(e=>e.firstChild.textContent);
+      facultyRosterSort={key,direction:facultyRosterSort.key===key?-facultyRosterSort.direction:1};
+      renderFacultyUnits();
+      for(const item of document.querySelectorAll('.faculty-unit-item'))if(openNames.includes(item.querySelector('.faculty-unit-name').firstChild.textContent))item.open=true;
+      document.querySelector(`[data-faculty-sort="${key}"]`).focus();
+    });
     function renderFacultyUnits() {
       const q = document.getElementById('facultyUnitsSearch').value.trim().toLowerCase();
       const categoryOrder = [...Object.keys(facultyRosterCategories),'Not categorized'];
-      const groups = facultyUnitRows().filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>categoryOrder.indexOf(facultyRosterCategory(a.name))-categoryOrder.indexOf(facultyRosterCategory(b.name)));
+      const groups = facultyUnitRows().filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>categoryOrder.indexOf(facultyRosterCategory(a.name))-categoryOrder.indexOf(facultyRosterCategory(b.name)) || facultyRosterCompare(a,b));
       const esc = facultyUnitsEscape, fmt = n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
       const money = n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
       const totalLabel = g=>`${fmt(g.units)} ${g.unknown ? 'known ' : ''}teaching units${g.unknown ? ' + '+g.unknown+' unverified assignment(s)' : ''}`;
@@ -2981,7 +3015,7 @@
         <div><span>Estimated gross tuition value${partial?' · known subtotal':''}</span><strong>${money(hours*FACULTY_TUITION_PER_UNIT)}</strong></div>
       </div>`;
       document.getElementById('facultyUnitsCount').textContent = `${groups.length} faculty / assignment groups`;
-      document.getElementById('facultyUnitsList').innerHTML = groups.length ? '<div class="faculty-roster-scroll" tabindex="0" aria-label="Faculty roster; scroll horizontally for all columns"><div class="faculty-roster"><div class="faculty-roster-heading" aria-hidden="true"><span>Faculty · expand for courses</span><span>S27 teaching units</span><span>Total students</span><span>Sections</span><span>Student credit hours</span><span>Credit hours / teaching unit</span><span>Est. gross tuition value</span></div>' + groups.map((g,i)=>`${i===0||facultyRosterCategory(groups[i-1].name)!==facultyRosterCategory(g.name)?`<div class="faculty-roster-band">${esc(facultyRosterCategory(g.name))}</div>`:''}<details class="faculty-unit-item"><summary><span class="faculty-unit-name">${esc(g.name)}${g.unknown||g.metricUnknown?'<small class="roster-warning">Partial · unverified assignments</small>':''}</span><span aria-label="Teaching units">${fmt(g.units)}${g.unknown?'*':''}</span><span aria-label="Total students">${fmt(g.students)}</span><span aria-label="Sections">${g.rows.length}</span><span aria-label="Student credit hours">${fmt(g.creditHours)}${g.metricUnknown?'*':''}</span><span aria-label="Credit hours per teaching unit">${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</span><span aria-label="Estimated gross tuition value">${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</span></summary><div class="faculty-unit-body">
+      document.getElementById('facultyUnitsList').innerHTML = groups.length ? '<div class="faculty-roster-scroll" tabindex="0" aria-label="Faculty roster; scroll horizontally for all columns"><div class="faculty-roster">' + facultyRosterHeading() + '' + groups.map((g,i)=>`${i===0||facultyRosterCategory(groups[i-1].name)!==facultyRosterCategory(g.name)?`<div class="faculty-roster-band">${esc(facultyRosterCategory(g.name))}</div>`:''}<details class="faculty-unit-item"><summary><span class="faculty-unit-name">${esc(g.name)}${g.unknown||g.metricUnknown?'<small class="roster-warning">Partial · unverified assignments</small>':''}</span><span aria-label="Teaching units">${fmt(g.units)}${g.unknown?'*':''}</span><span aria-label="Total students">${fmt(g.students)}</span><span aria-label="Sections">${g.rows.length}</span><span aria-label="Student credit hours">${fmt(g.creditHours)}${g.metricUnknown?'*':''}</span><span aria-label="Credit hours per teaching unit">${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</span><span aria-label="Estimated gross tuition value">${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</span></summary><div class="faculty-unit-body">
         ${g.metricUnknown?`<p class="faculty-unit-note">${g.metricUnknown} assignment(s) excluded from credit-hour and tuition subtotals because class units or enrollment are unverified. The ratio uses the same verified assignments.</p>`:''}
         <div class="table-wrap"><table><caption class="faculty-unit-note">${esc(g.name)} — Spring 2027 assignments. Credit hours and tuition values below reflect this instructor’s allocated share.</caption><thead><tr><th scope="col">Course / class name</th><th scope="col">Section</th><th scope="col">Class units</th><th scope="col">Teaching allocation</th><th scope="col">Teaching units</th><th scope="col">Enrolled students</th><th scope="col">Student credit hours</th><th scope="col">Credit hours per teaching unit</th><th scope="col">Estimated gross tuition value</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)}${courseAnnotation(r.item)?`<small class="course-annotation">${esc(courseAnnotation(r.item))}</small>`:''}</td><td>${esc(r.item.section)}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.names.length>1?`Co-teaching · 1/${r.names.length} share<small class="row-note">${esc(r.names.join(', '))}</small>`:'Sole instructor'}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td><td>${r.creditHours===null?'Unverified':fmt(r.creditHours)}</td><td>${r.creditHours!==null&&r.allocated>0?fmt(r.creditHours/r.allocated):'N/A'}</td><td>${r.creditHours===null?'Unverified':money(r.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="4">${g.unknown||g.metricUnknown?'Known subtotals':'Totals'}</th><td>${fmt(g.units)}${g.unknown?' + unverified':''}</td><td>${fmt(g.students)}</td><td>${fmt(g.creditHours)}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr></tfoot></table></div></div></details>`).join('') + '</div></div><p class="faculty-unit-note">* Known subtotals only. Expand the faculty row for missing-unit details. Total students counts course enrollments, not unique students.</p>' : '<p>No faculty match your search.</p>';
     }
