@@ -1435,7 +1435,7 @@
         </div>
         <nav class="quick-nav" aria-label="Dashboard sections">
           <a href="#kpiTitle">KPIs</a>
-          <a href="#leadershipTitle">Leadership</a>
+
           <a href="#revenueTitle">Revenue</a>
           <a href="#facilitiesTitle">Facilities</a>
           <a href="#capacityTitle">Capacity</a>
@@ -1470,38 +1470,6 @@
       </summary>
       <div class="collapsible-content">
         <div class="kpi-grid" id="kpiGrid"></div>
-      </div>
-    </details>
-
-    <details class="collapsible-section" open aria-labelledby="leadershipTitle">
-      <summary>
-        <div class="section-head">
-          <div>
-            <h2 id="leadershipTitle">Leadership Summary</h2>
-          </div>
-          <span class="collapse-control" aria-hidden="true"></span>
-        </div>
-      </summary>
-      <div class="collapsible-content">
-        <div class="panel">
-          <div class="panel-pad">
-            <ul class="summary-list" id="leadershipSummary"></ul>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <details class="collapsible-section" open aria-labelledby="revenueTitle">
-      <summary>
-        <div class="section-head">
-          <div>
-            <h2 id="revenueTitle">Revenue and Capacity View</h2>
-            <p>Program-level enrolled seats, remaining seats, utilization, and low-enrollment exposure.</p>
-          </div>
-          <span class="collapse-control" aria-hidden="true"></span>
-        </div>
-      </summary>
-      <div class="collapsible-content">
         <div class="panel">
           <div class="table-wrap">
             <table class="metric-table" data-table="revenue">
@@ -1521,6 +1489,23 @@
             </table>
           </div>
         </div>
+      </div>
+    </details>
+
+
+
+    <details class="collapsible-section" open aria-labelledby="revenueTitle">
+      <summary>
+        <div class="section-head">
+          <div>
+            <h2 id="revenueTitle">Revenue and Capacity View</h2>
+            <p>Program-level enrolled seats, remaining seats, utilization, and low-enrollment exposure.</p>
+          </div>
+          <span class="collapse-control" aria-hidden="true"></span>
+        </div>
+      </summary>
+      <div class="collapsible-content">
+
         <div class="callout" id="revenueCallout"></div>
       </div>
     </details>
@@ -2077,37 +2062,6 @@
     }
 
     function todaysAddedSectionsSummary() { return ""; }
-
-    function renderLeadershipSummary() {
-      const sections = metricSections(filteredSections());
-      const programLabel = activeProgram === "All Programs"
-        ? "USC Iovine and Young Academy programs"
-        : activeProgram;
-      const totalEnrollment = sections.reduce((sum, item) => sum + item.enrolled, 0);
-      const totalCapacity = sections.reduce((sum, item) => sum + item.capacity, 0);
-      const utilization = totalCapacity ? Math.round((totalEnrollment / totalCapacity) * 100) : 0;
-      const full = sections.filter(item => statusFor(item).className === "full").length;
-      const near = sections.filter(item => statusFor(item).className === "near").length;
-      const low = sections.filter(item => statusFor(item).className === "low").length;
-      const visibleIds = new Set(sections.map(s => s.section));
-      const latestChanges = latestRunChanges().filter(s => visibleIds.has(s.section));
-      const latestNet = latestChanges.reduce((sum, item) => sum + item.current - item.previous, 0);
-      const latestGains = latestChanges
-        .filter(item => item.current > item.previous)
-        .reduce((sum, item) => sum + item.current - item.previous, 0);
-      const latestDrops = latestChanges
-        .filter(item => item.current < item.previous)
-        .reduce((sum, item) => sum + item.previous - item.current, 0);
-
-      document.getElementById("leadershipSummary").innerHTML = [
-        `${programLabel} currently have ${totalEnrollment} enrolled seats across ${sections.length} tracked sections, with ${utilization}% overall capacity utilization.`,
-        `${full} sections are full and ${near} additional sections are near capacity, creating the clearest student-access pressure points.`,
-        `${low} sections have 0–15 enrolled students and are listed in Low Enrollment for review.`,
-        `The latest trend log shows ${latestGains} added seats and ${latestDrops} dropped seats, for a net change of ${latestNet >= 0 ? "+" : ""}${latestNet}.`,
-        todaysAddedSectionsSummary(),
-      ].filter(Boolean).map(item => `<li>${item}</li>`).join("");
-
-    }
 
     function renderRevenueView() {
       const metrics = revenueProgramMetrics();
@@ -2805,7 +2759,7 @@
       filter.addEventListener("change", event => {
         activeProgram = event.target.value;
         renderKpis();
-        renderLeadershipSummary();
+
         renderCapacityCards();
         renderTrendLog();
         renderTrendChart();
@@ -2907,7 +2861,7 @@
       document.title = dashboardData.title;
       document.getElementById("snapshotStatus").textContent = "Updated: " + dashboardData.currentSnapshot;
       renderKpis();
-      renderLeadershipSummary();
+
       renderRevenueView();
       renderFacilities();
       renderCapacityCards();
