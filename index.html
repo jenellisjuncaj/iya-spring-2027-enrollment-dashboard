@@ -1355,7 +1355,10 @@
     }
   
 .trend-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}.trend-tools span{font-size:14px;color:var(--muted)}#enrollmentTrendPanel .chart-wrap{overflow:auto;max-width:100%}#trendChart{max-width:none}#trendChart circle:focus{outline:none;stroke:#111;stroke-width:3}#enrollmentTrendDialog{width:96vw;max-width:1800px;max-height:94vh;border:1px solid #cdbfac;border-radius:14px;padding:22px;background:#fffdf8;color:#273220}#enrollmentTrendDialog::backdrop{background:#18202bc9}.trend-dialog-head{display:flex;justify-content:space-between;gap:18px;align-items:center}#enrollmentTrendDialog #expandEnrollmentTrend{display:none}#enrollmentTrendDialog .chart-wrap{max-height:68vh}#enrollmentTrendDialog .chart-panel{padding:12px}#enrollmentTrendDialog h2{font-size:24px}
-#expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}</style>
+#expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}
+    .course-annotation { display: block; color: var(--teal); font-size: 0.8rem; font-weight: 700; line-height: 1.4; margin-top: 4px; }
+    .course-list .course-annotation { color: var(--teal); font-weight: 700; }
+  </style>
 </head>
 <body>
   <header>
@@ -1752,7 +1755,7 @@
       const search = sectionFilters.search.trim().toLowerCase();
       return dashboardData.sections.filter(item => {
         const status = statusFor(item).label;
-        const searchable = `${item.program} ${item.course} ${item.section} ${item.instructor}`.toLowerCase();
+        const searchable = `${item.program} ${item.course} ${item.section} ${item.instructor} ${courseAnnotation(item)}`.toLowerCase();
         const programMatches = sectionFilters.program === "All Programs" || item.program === sectionFilters.program;
         const statusMatches = sectionFilters.status === "All Statuses" || status === sectionFilters.status;
         const searchMatches = !search || searchable.includes(search);
@@ -1787,6 +1790,13 @@
       if (pct >= dashboardData.nearThreshold) return { label: "Near Capacity", className: "near" };
       if (pct < dashboardData.lowThreshold) return { label: "Low", className: "low" };
       return { label: "Healthy", className: "healthy" };
+    }
+
+    // Persistent course annotations approved by the program owner.
+    function courseAnnotation(item) {
+      const code = String(item.course || "").match(/^(ACAD|IDSN)\s+(\d{3})(?=\s|$)/);
+      if (!code) return "";
+      return { "ACAD 418": "Service unit", "ACAD 419": "Service unit", "IDSN 536": "Hybrid pairing", "IDSN 598": "Hybrid pairing" }[code[1] + " " + code[2]] || "";
     }
 
     function shortCourse(name) {
@@ -2332,7 +2342,7 @@
           <ul class="course-list">
             ${group.items.map(item => `
               <li>
-                <span>${shortCourse(item.course)} <small>${item.section}${item.note ? ` | ${item.note}` : ""}</small></span>
+                <span>${shortCourse(item.course)}${courseAnnotation(item) ? `<small class="course-annotation">${courseAnnotation(item)}</small>` : ""} <small>${item.section}${item.note ? ` | ${item.note}` : ""}</small></span>
                 <strong>${item.enrolled}/${item.capacity}</strong>
               </li>
             `).join("") || "<li><span>No sections</span><strong>-</strong></li>"}
@@ -2542,7 +2552,7 @@
         const status = statusFor(item);
         return `
           <tr>
-            <td data-program="${programShortName(item.program)}"><span class="course-name">${item.course}</span>${item.note ? `<small class="row-note">${item.note}</small>` : ""}</td>
+            <td data-program="${programShortName(item.program)}"><span class="course-name">${item.course}</span>${courseAnnotation(item) ? `<small class="row-note course-annotation">${courseAnnotation(item)}</small>` : ""}${item.note ? `<small class="row-note">${item.note}</small>` : ""}</td>
             <td>${item.section}</td>
             <td>${item.instructor}</td>
             <td class="num">${displayValue(item.enrolled)}</td>
