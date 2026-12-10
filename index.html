@@ -2970,6 +2970,8 @@
     function facultyRosterCategory(name) {
       return Object.keys(facultyRosterCategories).find(k=>facultyRosterCategories[k].includes(name)) || 'Not categorized';
     }
+    // User-confirmed Spring 2027 section units; applied after the live data loads.
+    window.sectionCredits = {...(window.sectionCredits || {}), '34173': 2, '34172': 2, '10289': 2, '10276': 2};
     const FACULTY_TUITION_PER_UNIT = 2539;
     let facultyRosterSort = {key:'name',direction:1};
     function facultyRosterValue(g,key) {
