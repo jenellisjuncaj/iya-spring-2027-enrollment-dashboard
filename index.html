@@ -1795,6 +1795,15 @@
 
     // Persistent course annotations approved by the program owner.
     function courseAnnotation(item) {
+      const sectionNotes = {
+        "34150": "Hybrid pairing with section 34152",
+        "34152": "Hybrid pairing with section 34150",
+        "34094": "Service unit",
+        "10256": "Hybrid pairing with section 10259",
+        "10259": "Hybrid pairing with section 10256"
+      };
+      const sectionNote = sectionNotes[String(item.section).trim()];
+      if (sectionNote) return sectionNote;
       const code = String(item.course || "").match(/^(ACAD|IDSN)\s+(\d{3})(?=\s|$)/);
       if (!code) return "";
       if (code[1] === "ACAD" && code[2] === "181" && String(item.section).trim() === "10209") {
