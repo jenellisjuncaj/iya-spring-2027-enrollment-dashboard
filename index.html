@@ -1797,17 +1797,40 @@
     // Persistent course annotations approved by the program owner.
     // Program-owner corrections for these Spring 2027 research sections.
     const researchInstructors = { "34174": "Yihyun Lim", "34172": "Keanan Duffty", "34173": "John Bruneau" };
+    const courseInstructorOverrides = {
+      "IDSN 585": "Matthew Manos",
+      "PRIN 520": "Olamiposi Somoye",
+      "ACAD 177": "Olamiposi Somoye",
+      "PRIN 550": "Stephen Child",
+      "IDSN 542": "Thanassis Rikakis",
+      "ACAD 186": "Aaron Siegel"
+    };
+    const sectionInstructorOverrides = { "34102": "SeoYoon Sung" };
+    function instructorCourseCode(item) {
+      const match = String(item.course || "").match(/^(ACAD|IDSN|PRIN)[\s-]+(\d{3})(?=\s|$)/);
+      return match ? match[1] + " " + match[2] : "";
+    }
     for (const item of dashboardData.sections) {
+      if (sectionInstructorOverrides[String(item.section)]) {
+        item.instructor = sectionInstructorOverrides[String(item.section)];
+      }
+      if (courseInstructorOverrides[instructorCourseCode(item)]) {
+        item.instructor = courseInstructorOverrides[instructorCourseCode(item)];
+      }
       if (/^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]) {
         item.instructor = researchInstructors[String(item.section)];
       }
     }
     function researchInstructorNote(item) {
-      return /^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]
-        ? `<small class="research-instructor">Instructor: ${item.instructor}</small>` : "";
+      const showInstructor = sectionInstructorOverrides[String(item.section)] || courseInstructorOverrides[instructorCourseCode(item)] ||
+        (/^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]);
+      return showInstructor ? `<small class="research-instructor">Instructor: ${item.instructor}</small>` : "";
     }
 
     function courseAnnotation(item) {
+      if (/^ACAD[\s-]+490(?=\s|$)/.test(String(item.course || ""))) {
+        return "Instructor not assigned; student enrolled.";
+      }
       const sectionNotes = {
         "34150": "Hybrid pairing with section 34152",
         "34152": "Hybrid pairing with section 34150",
