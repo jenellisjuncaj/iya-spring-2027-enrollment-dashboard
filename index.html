@@ -289,7 +289,8 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      justify-content: center;
       gap: 14px;
     }
 
@@ -1436,7 +1437,7 @@
         <nav class="quick-nav" aria-label="Dashboard sections">
           <a href="#kpiTitle">KPIs</a>
 
-          <a href="#revenueTitle">Revenue</a>
+
           <a href="#facilitiesTitle">Facilities</a>
           <a href="#capacityTitle">Capacity</a>
           <a href="#programTitle">Programs</a>
@@ -1494,21 +1495,7 @@
 
 
 
-    <details class="collapsible-section" open aria-labelledby="revenueTitle">
-      <summary>
-        <div class="section-head">
-          <div>
-            <h2 id="revenueTitle">Revenue and Capacity View</h2>
-            <p>Program-level enrolled seats, remaining seats, utilization, and low-enrollment exposure.</p>
-          </div>
-          <span class="collapse-control" aria-hidden="true"></span>
-        </div>
-      </summary>
-      <div class="collapsible-content">
 
-        <div class="callout" id="revenueCallout"></div>
-      </div>
-    </details>
 
 
 
@@ -2082,8 +2069,7 @@
       const totalEnrollment = revenueRows.reduce((sum, item) => sum + item.enrolled, 0);
       const totalCapacity = revenueRows.reduce((sum, item) => sum + item.capacity, 0);
       const totalOpen = totalCapacity - totalEnrollment;
-      document.getElementById("revenueCallout").innerHTML =
-        `<strong>Counting method:</strong> Each USC section is counted once under its scheduled ACAD, IDSN, or PRIN program. Cancelled sections and sections without published seat capacity are excluded from capacity metrics. Current totals: ${totalEnrollment} enrolled seats and ${totalOpen} open seats across ${revenueRows.length} sections.`;
+
     }
 
     function normalizeFacilityLocation(location) {
