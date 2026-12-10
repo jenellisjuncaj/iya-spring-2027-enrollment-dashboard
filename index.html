@@ -1359,7 +1359,15 @@
     .course-annotation { display: block; color: var(--teal); font-size: 0.8rem; font-weight: 700; line-height: 1.4; margin-top: 4px; }
     .course-list .course-annotation { color: var(--teal); font-weight: 700; }
       .course-list .research-instructor { display:block; margin-top:4px; color:var(--muted); font-size:0.82rem; font-weight:600; }
-  </style>
+  
+.faculty-units-panel{padding:20px;background:var(--paper,#fffdf8);border:1px solid var(--line,#ddd);border-radius:16px}
+.faculty-unit-item{border:1px solid #d9d1c5;border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+.faculty-unit-item>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;list-style:none}
+.faculty-unit-item>summary::before{content:'+';font-size:1.3rem;color:#990000}
+.faculty-unit-item[open]>summary::before{content:'−'}
+.faculty-unit-name{flex:1;font-weight:750;font-size:1.05rem}.faculty-unit-totals{font-size:.92rem;text-align:right}.faculty-unit-body{padding:0 20px 20px}.faculty-unit-body table{width:100%;min-width:760px}.faculty-unit-body th,.faculty-unit-body td{padding:12px;text-align:left;border-bottom:1px solid #e7e0d6}.faculty-unit-body tfoot{font-weight:750;background:#f5f1e9}.faculty-unit-note{font-size:.86rem;color:#5f6058;margin:6px 0}.faculty-unit-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.faculty-unit-tools input{padding:10px 12px;max-width:100%;width:320px;border:1px solid #ccc;border-radius:6px}
+@media(max-width:650px){.faculty-unit-item>summary{flex-wrap:wrap;padding:14px}.faculty-unit-totals{width:100%;text-align:left;margin-left:24px}.faculty-unit-body{padding:0 8px 12px}}
+</style>
 </head>
 <body>
   <header>
@@ -1398,6 +1406,7 @@
           <a href="#capacityTitle">Capacity</a>
           <a href="#programTitle">Programs</a>
           <a href="#trendTitle">Trends</a>
+          <a href="#facultyUnitsTitle">Faculty units</a>
           <a href="#sectionsTitle">All Sections</a>
           <a href="#assistantsTitle">Course Assistants</a>
         </nav>
@@ -1606,6 +1615,17 @@
           <div class="chart-legend" id="chartLegend"></div>
         </div>
       </div>
+    </details>
+
+
+    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection">
+      <summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty units</h2><p>Teaching units and course enrollments by faculty member. Expand a name to see their classes.</p></div><span class="collapse-control" aria-hidden="true"></span></div></summary>
+      <div class="collapsible-content"><div class="faculty-units-panel">
+        <p class="faculty-unit-note">Spring 2027 · All programs. Course units are counted once per section and split equally among co-instructors. Hybrid-paired sections remain separate assignments. Service courses retain their published units.</p>
+        <p class="faculty-unit-note">Student totals are course enrollments, not unique students; co-taught classes show the full class enrollment for each instructor. Unverified or variable units are excluded from known-unit subtotals. Cancelled and cross-listed duplicate records are excluded. These are course-based subtotals; contract adjustments are not included.</p>
+        <div class="faculty-unit-tools"><label for="facultyUnitsSearch">Find faculty</label><input id="facultyUnitsSearch" type="search" placeholder="Search faculty name"><span id="facultyUnitsCount" role="status"></span></div>
+        <div id="facultyUnitsList"></div>
+      </div></div>
     </details>
 
     <details class="collapsible-section" open aria-labelledby="sectionsTitle">
@@ -2870,5 +2890,45 @@
 <dialog id="enrollmentTrendDialog" aria-labelledby="expandedTrendTitle"><div class="trend-dialog-head"><h2 id="expandedTrendTitle">Enrollment Trend Chart</h2><button type="button" id="closeEnrollmentTrend">Close chart ✕</button></div><p id="expandedTrendScope"></p><div id="expandedTrendContent"></div></dialog>
 <script>
 (function(){const panel=document.getElementById('enrollmentTrendPanel'),home=document.createComment('trend chart position'),dialog=document.getElementById('enrollmentTrendDialog'),open=document.getElementById('expandEnrollmentTrend');panel.before(home);open.onclick=()=>{document.getElementById('expandedTrendScope').textContent='Program: '+document.getElementById('programFilter').selectedOptions[0].textContent;document.getElementById('expandedTrendContent').append(panel);dialog.showModal();document.getElementById('closeEnrollmentTrend').focus()};document.getElementById('closeEnrollmentTrend').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{home.after(panel);open.focus()})})();
+
+    function facultyUnitsEscape(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function facultyUnitRows(sections = dashboardData.sections) {
+      const groups = new Map(), seen = new Set();
+      for (const item of sections) {
+        if (/cancelled|canceled|cross-listed/i.test(String(item.note || ''))) continue;
+        const key = String(item.section);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const names = [...new Set(String(item.instructor || 'TBD').split(/\s*(?:,|;| & | and )\s*/).map(n=>n.trim()).filter(Boolean))];
+        if (!names.length) names.push('TBD');
+        const published = window.sectionCredits?.[key];
+        const units = typeof published === 'number' && Number.isFinite(published) && published >= 0 ? published : null;
+        for (const rawName of names) {
+          const name = /^(TBD|TBA|staff|unknown)$/i.test(rawName) ? 'Instructor not assigned' : rawName;
+          if (!groups.has(name)) groups.set(name,{name,rows:[],units:0,students:0,unknown:0});
+          const group = groups.get(name), allocated = units === null ? null : units / names.length;
+          group.rows.push({item,units,allocated,names});
+          if (allocated === null) group.unknown++; else group.units += allocated;
+          if (typeof item.enrolled === 'number' && Number.isFinite(item.enrolled)) group.students += item.enrolled;
+        }
+      }
+      return [...groups.values()].sort((a,b)=>{
+        if(a.name==='Instructor not assigned') return 1;
+        if(b.name==='Instructor not assigned') return -1;
+        return a.name.split(' ').at(-1).localeCompare(b.name.split(' ').at(-1)) || a.name.localeCompare(b.name);
+      });
+    }
+    function renderFacultyUnits() {
+      const q = document.getElementById('facultyUnitsSearch').value.trim().toLowerCase();
+      const groups = facultyUnitRows().filter(g=>g.name.toLowerCase().includes(q));
+      const esc = facultyUnitsEscape, fmt = n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+      const totalLabel = g=>`${fmt(g.units)} ${g.unknown ? 'known ' : ''}teaching units${g.unknown ? ' + '+g.unknown+' unverified assignment(s)' : ''}`;
+      document.getElementById('facultyUnitsCount').textContent = `${groups.length} faculty / assignment groups`;
+      document.getElementById('facultyUnitsList').innerHTML = groups.length ? groups.map(g=>`<details class="faculty-unit-item"><summary><span class="faculty-unit-name">${esc(g.name)}</span><span class="faculty-unit-totals"><strong>${totalLabel(g)}</strong> · ${fmt(g.students)} course enrollments · ${g.rows.length} section(s)</span></summary><div class="faculty-unit-body"><div class="table-wrap"><table><caption class="faculty-unit-note">${esc(g.name)} — Spring 2027 assignments</caption><thead><tr><th scope="col">Course / class name</th><th scope="col">Section</th><th scope="col">Class units</th><th scope="col">Teaching allocation</th><th scope="col">Teaching units</th><th scope="col">Enrolled students</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)}${courseAnnotation(r.item)?`<small class="course-annotation">${esc(courseAnnotation(r.item))}</small>`:''}</td><td>${esc(r.item.section)}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.names.length>1?`Co-teaching · 1/${r.names.length} share<small class="row-note">${esc(r.names.join(', '))}</small>`:'Sole instructor'}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="4">${g.unknown?'Known-unit subtotal':'Total teaching units'} / total course enrollments</th><td>${fmt(g.units)}${g.unknown?' + unverified':''}</td><td>${fmt(g.students)}</td></tr></tfoot></table></div></div></details>`).join('') : '<p>No faculty match your search.</p>';
+    }
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    renderFacultyUnits();
 </script></body>
 </html>
