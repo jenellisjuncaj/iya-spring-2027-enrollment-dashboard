@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/9/2026, 6:25:59 AM PST",
+  "currentSnapshot": "12/10/2026, 6:26:11 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -73,7 +73,7 @@ window.dashboardData = {
       "course": "IDSN 521 Designing Brand Identity for Startups",
       "section": "34056",
       "instructor": "Stephen Child",
-      "enrolled": 17,
+      "enrolled": 18,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -95,7 +95,7 @@ window.dashboardData = {
       "course": "IDSN 522 Inclusive Design and Design Allyship",
       "section": "34076",
       "instructor": "Davina Wolter",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -183,7 +183,7 @@ window.dashboardData = {
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
       "section": "34086",
       "instructor": "Monica Pa Moye",
-      "enrolled": 18,
+      "enrolled": 19,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -251,7 +251,7 @@ window.dashboardData = {
       "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
       "section": "34099",
       "instructor": "Aaron Siegel",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -366,7 +366,7 @@ window.dashboardData = {
       "course": "IDSN 545 Integrative Project",
       "section": "34188",
       "instructor": "Tina Sharkey",
-      "enrolled": 24,
+      "enrolled": 25,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -454,7 +454,7 @@ window.dashboardData = {
       "course": "IDSN 560 Narratives and Interactive Storytelling",
       "section": "34142",
       "instructor": "Yihyun Lim",
-      "enrolled": 32,
+      "enrolled": 31,
       "capacity": 36,
       "waitlisted": 0,
       "metrics": true,
@@ -937,6 +937,29 @@ window.dashboardData = {
     {
       "program": "Undergraduate ACAD",
       "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "instructor": "Chris Swain",
+      "enrolled": 0,
+      "capacity": 76,
+      "waitlisted": 0,
+      "metrics": true,
+      "note": "",
+      "meetings": [
+        {
+          "dayCode": "MW",
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "startTime": "12:00",
+          "endTime": "12:50",
+          "sectionLocationSqNumber": 1
+        }
+      ]
+    },
+    {
+      "program": "Undergraduate ACAD",
+      "course": "ACAD 181 Disruptive Innovation",
       "section": "10209",
       "instructor": "Chris Swain",
       "enrolled": 62,
@@ -1211,7 +1234,7 @@ window.dashboardData = {
       "course": "ACAD 288 Constructing Digital Worlds",
       "section": "10249",
       "instructor": "Adam Hughes",
-      "enrolled": 21,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1347,7 +1370,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 26,
+      "enrolled": 27,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1540,62 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 17,
+      "current": 18
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
+      "section": "34099",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 21,
+      "current": 20
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 26,
+      "current": 27
+    },
     {
       "date": "12/9/2026 AM",
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
@@ -3363,79 +3442,82 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 10, 2026",
+      "snapshot": "12/10/2026, 6:26:11 AM PST",
+      "added": 6,
+      "dropped": 2,
+      "totals": {
+        "Undergraduate ACAD": 869,
+        "Graduate IDSN": 656,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [
+        "10208"
+      ],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/9/2026 AM",
-      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
-      "section": "34086",
-      "previous": 16,
+      "date": "12/10/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 17,
       "current": 18
     },
     {
-      "date": "12/9/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 10,
-      "current": 9
+      "date": "12/10/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 21,
+      "current": 22
     },
     {
-      "date": "12/9/2026 AM",
-      "course": "IDSN 546 Integrative Studio",
-      "section": "34113",
+      "date": "12/10/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
+      "section": "34099",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
       "previous": 32,
       "current": 31
     },
     {
-      "date": "12/9/2026 AM",
-      "course": "IDSN 551 Design Strategy for Innovation",
-      "section": "34101",
-      "previous": 26,
-      "current": 25
+      "date": "12/10/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 21,
+      "current": 20
     },
     {
-      "date": "12/9/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 33,
-      "current": 32
-    },
-    {
-      "date": "12/9/2026 AM",
-      "course": "ACAD 176 Rapid Visualization",
-      "section": "10201",
-      "previous": 19,
-      "current": 18
-    },
-    {
-      "date": "12/9/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "previous": 65,
-      "current": 62
-    },
-    {
-      "date": "12/9/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 113,
-      "current": 112
-    },
-    {
-      "date": "12/9/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 17,
-      "current": 16
-    },
-    {
-      "date": "12/9/2026 AM",
+      "date": "12/10/2026 AM",
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
-      "previous": 25,
-      "current": 26
+      "previous": 26,
+      "current": 27
     }
   ]
 };
@@ -3444,6 +3526,7 @@ window.sectionCredits = {
   "10201": 4,
   "10204": 2,
   "10206": 2,
+  "10208": 4,
   "10209": 4,
   "10210": 4,
   "10212": 2,
