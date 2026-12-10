@@ -1358,6 +1358,7 @@
 #expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}
     .course-annotation { display: block; color: var(--teal); font-size: 0.8rem; font-weight: 700; line-height: 1.4; margin-top: 4px; }
     .course-list .course-annotation { color: var(--teal); font-weight: 700; }
+      .course-list .research-instructor { display:block; margin-top:4px; color:var(--muted); font-size:0.82rem; font-weight:600; }
   </style>
 </head>
 <body>
@@ -1794,6 +1795,18 @@
     }
 
     // Persistent course annotations approved by the program owner.
+    // Program-owner corrections for these Spring 2027 research sections.
+    const researchInstructors = { "34174": "Yihyun Lim", "34172": "Keanan Duffty", "34173": "John Bruneau" };
+    for (const item of dashboardData.sections) {
+      if (/^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]) {
+        item.instructor = researchInstructors[String(item.section)];
+      }
+    }
+    function researchInstructorNote(item) {
+      return /^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]
+        ? `<small class="research-instructor">Instructor: ${item.instructor}</small>` : "";
+    }
+
     function courseAnnotation(item) {
       const sectionNotes = {
         "34150": "Hybrid pairing with section 34152",
@@ -2358,7 +2371,7 @@
           <ul class="course-list">
             ${group.items.map(item => `
               <li>
-                <span>${shortCourse(item.course)}${courseAnnotation(item) ? `<small class="course-annotation">${courseAnnotation(item)}</small>` : ""} <small>${item.section}${item.note ? ` | ${item.note}` : ""}</small></span>
+                <span>${shortCourse(item.course)}${courseAnnotation(item) ? `<small class="course-annotation">${courseAnnotation(item)}</small>` : ""} <small>${item.section}${item.note ? ` | ${item.note}` : ""}</small>${researchInstructorNote(item)}</span>
                 <strong>${item.enrolled}/${item.capacity}</strong>
               </li>
             `).join("") || "<li><span>No sections</span><strong>-</strong></li>"}
