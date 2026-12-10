@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/10/2026, 6:28:03 AM PST",
+  "currentSnapshot": "12/10/2026, 9:49:15 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -939,7 +939,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10208",
       "instructor": "Chris Swain",
-      "enrolled": 0,
+      "enrolled": 5,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -953,29 +953,6 @@ window.dashboardData = {
           ],
           "startTime": "12:00",
           "endTime": "12:50",
-          "sectionLocationSqNumber": 1
-        }
-      ]
-    },
-    {
-      "program": "Undergraduate ACAD",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10209",
-      "instructor": "Chris Swain",
-      "enrolled": 62,
-      "capacity": 76,
-      "waitlisted": 0,
-      "metrics": true,
-      "note": "",
-      "meetings": [
-        {
-          "dayCode": "MW",
-          "days": [
-            "Mon",
-            "Wed"
-          ],
-          "startTime": "12:00",
-          "endTime": "13:50",
           "sectionLocationSqNumber": 1
         }
       ]
@@ -1279,7 +1256,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 112,
+      "enrolled": 113,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1540,6 +1517,20 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 0,
+      "current": 5
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 112,
+      "current": 113
+    },
     {
       "date": "12/10/2026 AM",
       "course": "IDSN 521 Designing Brand Identity for Startups",
@@ -3474,10 +3465,42 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 10, 2026",
+      "snapshot": "12/10/2026, 9:49:15 AM PST",
+      "added": 6,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 813,
+        "Graduate IDSN": 656,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": [
+        "10209"
+      ]
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 0,
+      "current": 5
+    },
+    {
+      "date": "12/10/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 112,
+      "current": 113
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
@@ -3485,7 +3508,6 @@ window.sectionCredits = {
   "10204": 2,
   "10206": 2,
   "10208": 4,
-  "10209": 4,
   "10210": 4,
   "10212": 2,
   "10215": 2,
