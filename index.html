@@ -2907,11 +2907,19 @@
     document.getElementById('facultyUnitsList').addEventListener('click',event=>{
       const button=event.target.closest('button[data-faculty-sort]');if(!button)return;
       const key=button.dataset.facultySort;
+      const headings=[...document.querySelectorAll('.faculty-roster-heading')];
+      const heading=button.closest('.faculty-roster-heading');
+      const headingIndex=headings.indexOf(heading);
+      const headingTop=heading.getBoundingClientRect().top;
+      const horizontalScroll=document.querySelector('.faculty-roster-scroll').scrollLeft;
       const openNames=[...document.querySelectorAll('.faculty-unit-item[open] .faculty-unit-name')].map(e=>e.firstChild.textContent);
       facultyRosterSort={key,direction:facultyRosterSort.key===key?-facultyRosterSort.direction:1};
       renderFacultyUnits();
       for(const item of document.querySelectorAll('.faculty-unit-item'))if(openNames.includes(item.querySelector('.faculty-unit-name').firstChild.textContent))item.open=true;
-      document.querySelector(`[data-faculty-sort="${key}"]`).focus();
+      const restoredHeading=document.querySelectorAll('.faculty-roster-heading')[headingIndex];
+      document.querySelector('.faculty-roster-scroll').scrollLeft=horizontalScroll;
+      restoredHeading.querySelector(`[data-faculty-sort="${key}"]`).focus({preventScroll:true});
+      window.scrollBy({top:restoredHeading.getBoundingClientRect().top-headingTop,left:0,behavior:'instant'});
     });
     function renderFacultyUnits() {
       const q = document.getElementById('facultyUnitsSearch').value.trim().toLowerCase();
