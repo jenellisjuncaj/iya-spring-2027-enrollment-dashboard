@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/10/2026, 9:49:15 AM PST",
+  "currentSnapshot": "12/11/2026, 7:22:55 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 9,
+      "enrolled": 8,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -320,7 +320,7 @@ window.dashboardData = {
       "course": "IDSN 543 Augmented Intelligence",
       "section": "34198",
       "instructor": "Tamim Ahmed",
-      "enrolled": 24,
+      "enrolled": 25,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -648,7 +648,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -716,7 +716,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34102",
       "instructor": "SeoYoon Sung",
-      "enrolled": 10,
+      "enrolled": 11,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -761,7 +761,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34152",
       "instructor": "Thomas Dadourian",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 28,
       "waitlisted": 0,
       "metrics": true,
@@ -796,6 +796,48 @@ window.dashboardData = {
           ],
           "startTime": "16:00",
           "endTime": "18:50",
+          "sectionLocationSqNumber": 1
+        }
+      ]
+    },
+    {
+      "program": "Graduate IDSN",
+      "course": "IDSN 599 Special Topics",
+      "section": "34154",
+      "instructor": "Thanassis Rikakis",
+      "enrolled": 0,
+      "capacity": 9,
+      "waitlisted": 0,
+      "metrics": true,
+      "note": "HTI Lab Supervised Research",
+      "meetings": [
+        {
+          "dayCode": null,
+          "days": [],
+          "startTime": "TBA",
+          "endTime": "TBA",
+          "sectionLocationSqNumber": 1
+        }
+      ]
+    },
+    {
+      "program": "Graduate IDSN",
+      "course": "IDSN 599 Special Topics",
+      "section": "34155",
+      "instructor": "Thanassis Rikakis",
+      "enrolled": 0,
+      "capacity": 9,
+      "waitlisted": 0,
+      "metrics": true,
+      "note": "HTI Lab Supervised Research",
+      "meetings": [
+        {
+          "dayCode": "W",
+          "days": [
+            "Wed"
+          ],
+          "startTime": "08:00",
+          "endTime": "09:50",
           "sectionLocationSqNumber": 1
         }
       ]
@@ -939,7 +981,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10208",
       "instructor": "Chris Swain",
-      "enrolled": 5,
+      "enrolled": 8,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -952,7 +994,7 @@ window.dashboardData = {
             "Wed"
           ],
           "startTime": "12:00",
-          "endTime": "12:50",
+          "endTime": "13:50",
           "sectionLocationSqNumber": 1
         }
       ]
@@ -1211,7 +1253,7 @@ window.dashboardData = {
       "course": "ACAD 288 Constructing Digital Worlds",
       "section": "10249",
       "instructor": "Adam Hughes",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1256,7 +1298,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 113,
+      "enrolled": 114,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1278,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1517,6 +1559,69 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 8
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 543 Augmented Intelligence",
+      "section": "34198",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 5,
+      "current": 8
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 113,
+      "current": 114
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 16,
+      "current": 17
+    },
     {
       "date": "12/10/2026 AM",
       "course": "ACAD 181 Disruptive Innovation",
@@ -3482,23 +3587,90 @@ window.dashboardData = {
       "sectionsRemoved": [
         "10209"
       ]
+    },
+    {
+      "date": "December 11, 2026",
+      "snapshot": "12/11/2026, 7:22:55 AM PST",
+      "added": 10,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 819,
+        "Graduate IDSN": 659,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [
+        "34154",
+        "34155"
+      ],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/10/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10208",
-      "previous": 0,
-      "current": 5
+      "date": "12/11/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 8
     },
     {
-      "date": "12/10/2026 AM",
+      "date": "12/11/2026 AM",
+      "course": "IDSN 543 Augmented Intelligence",
+      "section": "34198",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 5,
+      "current": 8
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/11/2026 AM",
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
-      "previous": 112,
-      "current": 113
+      "previous": 113,
+      "current": 114
+    },
+    {
+      "date": "12/11/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 16,
+      "current": 17
     }
   ]
 };
@@ -3556,6 +3728,8 @@ window.sectionCredits = {
   "34151": 2,
   "34152": 2,
   "34153": 4,
+  "34154": 2,
+  "34155": 2,
   "34158": 2,
   "34171": 4,
   "34184": 4,
