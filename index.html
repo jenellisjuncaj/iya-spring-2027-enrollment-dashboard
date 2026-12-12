@@ -11784,7 +11784,7 @@ window.excelFacilityMeetingData = [
     const facultyRosterCategories = {
       &#x27;FT&#x27;: [&#x27;Tamim Ahmed&#x27;,&#x27;John Bruneau&#x27;,&#x27;Stephen Child&#x27;,&#x27;Grant Delgatty&#x27;,&#x27;Patrick Dent&#x27;,&#x27;Yihyun Lim&#x27;,&#x27;Matthew Manos&#x27;,&#x27;Thanassis Rikakis&#x27;,&#x27;Aaron Siegel&#x27;,&#x27;SeoYoon Sung&#x27;,&#x27;Chris Swain&#x27;,&#x27;Doug Thomas&#x27;,&#x27;Davina Wolter&#x27;],
       &#x27;FTE&#x27;: [&#x27;Carsten Becker&#x27;,&#x27;Thomas Dadourian&#x27;,&#x27;Keanan Duffty&#x27;,&#x27;Michael Kanazawa&#x27;,&#x27;Kia McCormick&#x27;,&#x27;Tina Sharkey&#x27;,&#x27;Olamiposi Somoye&#x27;,&#x27;Safir Bellali&#x27;],
-      &#x27;PT faculty&#x27;: [&#x27;Adam Hughes&#x27;,&#x27;Jake Spurlock&#x27;,&#x27;Eric Quick&#x27;,&#x27;Armine Lulejian&#x27;,&#x27;Douglas Hewitt&#x27;,&#x27;Sreejesh Moolayadukkam&#x27;,&#x27;Monica Pa Moye&#x27;]
+      &#x27;PT faculty&#x27;: [&#x27;Adam Hughes&#x27;,&#x27;Jake Spurlock&#x27;,&#x27;Eric Quick&#x27;,&#x27;Armine Lulejian&#x27;,&#x27;Douglas Hewitt&#x27;,&#x27;Sreejesh Moolayadukkam&#x27;,&#x27;Monica Pa Moye&#x27;,&#x27;Sue-Tze Tan&#x27;]
     };
     function facultyRosterCategory(name) {
       return Object.keys(facultyRosterCategories).find(k=&gt;facultyRosterCategories[k].includes(name)) || &#x27;Not categorized&#x27;;
@@ -11801,8 +11801,10 @@ window.excelFacilityMeetingData = [
       const av=facultyRosterValue(a,facultyRosterSort.key),bv=facultyRosterValue(b,facultyRosterSort.key);
       if(av===null &amp;&amp; bv!==null)return 1;
       if(bv===null &amp;&amp; av!==null)return -1;
+      const lastNameCompare=(x,y)=&gt;x.trim().split(/\s+/).at(-1).localeCompare(y.trim().split(/\s+/).at(-1),undefined,{sensitivity:&#x27;base&#x27;})||x.localeCompare(y,undefined,{sensitivity:&#x27;base&#x27;});
+      if(facultyRosterSort.key===&#x27;name&#x27;)return lastNameCompare(a.name,b.name)*facultyRosterSort.direction;
       const compare=typeof av===&#x27;number&#x27;?av-bv:String(av??&#x27;&#x27;).localeCompare(String(bv??&#x27;&#x27;));
-      return compare*facultyRosterSort.direction || a.name.localeCompare(b.name);
+      return compare*facultyRosterSort.direction || lastNameCompare(a.name,b.name);
     }
     function facultyRosterHeading() {
       return &#x27;&lt;div class=&quot;faculty-roster-heading&quot;&gt;&#x27;+[[&#x27;name&#x27;,&#x27;Faculty · expand for courses&#x27;],[&#x27;units&#x27;,&#x27;F26 teaching units&#x27;],[&#x27;students&#x27;,&#x27;Total students&#x27;],[&#x27;sections&#x27;,&#x27;Sections&#x27;],[&#x27;creditHours&#x27;,&#x27;Student credit hours&#x27;],[&#x27;ratio&#x27;,&#x27;Student Credit Hours per Teaching-Load Unit&#x27;],[&#x27;tuition&#x27;,&#x27;Est. gross tuition value&#x27;]].map(([key,label])=&gt;{
@@ -13236,7 +13238,7 @@ window.excelFacilityMeetingData = [
     const facultyRosterCategories = {
       'FT': ['Tamim Ahmed','John Bruneau','Stephen Child','Grant Delgatty','Patrick Dent','Yihyun Lim','Matthew Manos','Thanassis Rikakis','Aaron Siegel','SeoYoon Sung','Chris Swain','Doug Thomas','Davina Wolter'],
       'FTE': ['Carsten Becker','Thomas Dadourian','Keanan Duffty','Michael Kanazawa','Kia McCormick','Tina Sharkey','Olamiposi Somoye','Safir Bellali'],
-      'PT faculty': ['Adam Hughes','Jake Spurlock','Eric Quick','Armine Lulejian','Douglas Hewitt','Sreejesh Moolayadukkam','Monica Pa Moye']
+      'PT faculty': ['Adam Hughes','Jake Spurlock','Eric Quick','Armine Lulejian','Douglas Hewitt','Sreejesh Moolayadukkam','Monica Pa Moye','Sue-Tze Tan']
     };
     function facultyRosterCategory(name) {
       return Object.keys(facultyRosterCategories).find(k=>facultyRosterCategories[k].includes(name)) || 'Not categorized';
