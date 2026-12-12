@@ -1422,6 +1422,27 @@
 #facultyYearOverviewList thead button{font:inherit;font-weight:700;color:inherit;background:transparent;border:0;padding:0;text-align:inherit;white-space:normal;cursor:pointer;line-height:1.4;width:100%}#facultyYearOverviewList thead button:hover{text-decoration:underline}#facultyYearOverviewList thead button:focus-visible{outline:2px solid #990000;outline-offset:3px}
 
 #facultyYearOverviewList .faculty-year-table th.faculty-assistant-row-label{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+
+/* A calmer overview: readable labels, distinct faculty groups, and fixed references. */
+#facultyYearOverviewList .table-wrap{max-height:72vh;overflow:auto;border:1px solid #c8d1d8;border-radius:10px;background:#fff;scrollbar-gutter:stable;overscroll-behavior:contain}
+#facultyYearOverviewList .faculty-year-table{color:#203443;font-family:Arial,sans-serif;font-size:.95rem;line-height:1.5;font-variant-numeric:tabular-nums}
+#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{text-transform:none!important;letter-spacing:normal!important;padding:12px 14px;border:0;border-bottom:1px solid #dde3e7;white-space:normal}
+#facultyYearOverviewList .faculty-year-table thead th{position:sticky;top:0;z-index:5;background:#e8eef2;color:#203443;text-align:left;font-size:.85rem;line-height:1.4;box-shadow:0 2px 0 #b6c4ce;vertical-align:bottom}
+#facultyYearOverviewList .faculty-year-table thead th:first-child,#facultyYearOverviewList .faculty-year-table thead th:nth-child(2){z-index:7;background:#e8eef2}
+#facultyYearOverviewList .faculty-year-table th[rowspan]{background:#edf3f6!important;color:#183c51!important;border-left:4px solid #426d85;border-right:1px solid #c8d5de;font-size:1rem;font-weight:700;padding-top:18px}
+#facultyYearOverviewList .faculty-year-table th[scope="row"]{background:#fafbfc;color:#334b5b;font-size:.87rem;font-weight:600;box-shadow:2px 0 0 #d6dfe5}
+#facultyYearOverviewList .faculty-year-table td{background:#fff}
+#facultyYearOverviewList .faculty-year-table .faculty-year-start>*{border-top:10px solid #f3f5f7}
+#facultyYearOverviewList .faculty-year-table .faculty-year-total>*{background:#e4eff3!important;color:#173f54;border-top:2px solid #a9c2d0;font-weight:750;padding-top:14px;padding-bottom:14px}
+#facultyYearOverviewList .faculty-year-table tr:hover td{background:#f1f7fa}
+#facultyYearOverviewList .faculty-year-table .faculty-course-assistant-total td{background:#fbf8ef;color:#51472c;font-size:.85rem}
+#facultyYearOverviewList .faculty-course-assistant-total td>span:first-child{font-size:.8rem;line-height:1.5}
+#facultyYearOverviewList thead button{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+#facultyYearOverviewList button:focus-visible,#facultyYearOverviewList .table-wrap:focus-visible{outline:3px solid #176b9b;outline-offset:-3px;border-radius:3px}
+#facultyYearSearch{min-height:44px;font-size:1rem}
+#academicYearFacultyOverview>.collapsible-content>.faculty-units-panel{padding:20px}
+@media(max-width:650px){#facultyYearOverviewList .faculty-year-table{font-size:.87rem}#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{padding:10px}#academicYearFacultyOverview>.collapsible-content>.faculty-units-panel{padding:10px}}
+@media(prefers-reduced-motion:reduce){#academicYearFacultyOverview *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -13306,7 +13327,7 @@ window.excelFacilityMeetingData = [
       const names=[...new Set(allGroups.map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;const delta=typeof av==='number'?av-bv: String(av??'').localeCompare(String(bv??''));return delta*facultyYearSort.direction||a.localeCompare(b);});
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
       const headers=facultyYearSortHeadings();
-      target.innerHTML='<div class="table-wrap"><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>{
+      target.innerHTML='<div class="table-wrap" tabindex="0" role="region" aria-label="Faculty academic year comparison. Scroll vertically for faculty and horizontally for metrics."><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>{
         const semesters=[['F26',fall.find(g=>g.name===name)],['S27',spring.find(g=>g.name===name)],['Su27',null]];
         const available=semesters.map(([,g])=>g).filter(Boolean);
         const total=available.reduce((sum,g)=>({units:sum.units+g.units,students:sum.students+g.students,sections:sum.sections+g.rows.length,creditHours:sum.creditHours+g.creditHours,metricUnits:sum.metricUnits+g.metricUnits,unknown:sum.unknown+g.unknown,metricUnknown:sum.metricUnknown+g.metricUnknown}),{units:0,students:0,sections:0,creditHours:0,metricUnits:0,unknown:0,metricUnknown:0});
