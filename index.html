@@ -1520,6 +1520,12 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyYearOverviewList .assistant-detail-line{padding:10px 0}
 @media(max-width:650px){#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{padding:12px}#facultyYearOverviewList .faculty-year-table th[rowspan]{padding:18px 12px}}
 .spring-assistant-course-note{display:block;margin:8px 0 4px;padding:8px 10px;border-left:3px solid #397b98;border-radius:4px;background:#eaf3f8;color:#234d64;white-space:normal}.spring-assistant-course-note strong{font-size:.8rem}.spring-assistant-course-note small{display:block;font-size:.75rem;font-weight:400;line-height:1.5;margin-top:3px}
+
+#springFacultyRoster .faculty-roster{min-width:1400px}#springFacultyRoster .faculty-roster-heading,#springFacultyRoster .faculty-roster .faculty-unit-item>summary{grid-template-columns:minmax(230px,1.7fr) repeat(3,minmax(85px,.65fr)) minmax(110px,.85fr) minmax(130px,1fr) minmax(155px,1.1fr) minmax(180px,1.2fr)}
+.spring-projection-header{padding:12px!important;font-weight:700}.spring-projection-total{display:grid;grid-template-columns:1fr 160px;gap:12px;margin-top:16px;padding:16px;background:#edf3f6;border:1px solid #c8d5de;border-radius:8px}.spring-projection-total>span{border-bottom:1px solid #8d9da6}.spring-projection-total small{grid-column:1/-1;color:#526675}
+
+#springFacultyRoster .faculty-roster .faculty-unit-item>summary>.faculty-unit-name.spring-assistant-requester{color:#00655f}
+#springFacultyRoster .spring-request-summary{display:block;margin:5px 0 0 22px;color:#225e5a;font-size:.78rem;font-weight:600;line-height:1.5;white-space:normal}
 </style>
 </head>
 <body>
@@ -13344,10 +13350,10 @@ window.excelFacilityMeetingData = [
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
       const ratio=(hours,units)=>units>0?fmt(hours/units):'N/A';
       const groups=facultyUnitRows().filter(g=>categories.includes(facultyRosterCategory(g.name)));
-      const headings='<tr><th>Faculty</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr>';
+      const headings='<tr><th>Faculty</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th><th>Projected Spring assistant expense</th></tr>';
       const content=categories.map(category=>{
         const rows=groups.filter(g=>facultyRosterCategory(g.name)===category).sort(facultyRosterCompare);if(!rows.length)return '';
-        return `<h2>${esc(category)}</h2><table><thead>${headings}</thead><tbody>${rows.map(g=>`<tr><th scope="row">${esc(g.name)}</th><td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${ratio(g.creditHours,g.metricUnits)}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td></tr>`).join('')}</tbody></table>${includeCourses?rows.map(g=>`<h3>${esc(g.name)} — course details</h3><table><thead><tr><th>Course / section</th><th>Allocation</th><th>Class units</th><th>Teaching units</th><th>Enrolled</th><th>Attributed credit hours</th><th>Est. tuition value</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)} · ${esc(r.item.section)}${springAssistantCourseNote(g.name,r.item)}<small>${esc(courseAnnotation(r.item))}</small></td><td>${r.names.length>1?'Co-teaching: '+esc(r.names.join(', ')):'Sole instructor'}${r.hybridPair?'<small>Hybrid pair '+r.hybridPair.join(' + ')+' · pair counts once</small>':''}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td><td>${r.creditHours===null?'Unverified':fmt(r.creditHours)}</td><td>${r.creditHours===null?'Unverified':money(r.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr>`).join('')}</tbody></table>`).join(''):''}`;
+        return `<h2>${esc(category)}</h2><table><thead>${headings}</thead><tbody>${rows.map(g=>`<tr><th scope="row">${esc(g.name)}</th><td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${ratio(g.creditHours,g.metricUnits)}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td><td></td></tr>`).join('')}</tbody></table>${includeCourses?rows.map(g=>`<h3>${esc(g.name)} — course details</h3><table><thead><tr><th>Course / section</th><th>Allocation</th><th>Class units</th><th>Teaching units</th><th>Enrolled</th><th>Attributed credit hours</th><th>Est. tuition value</th><th>Projected assistant expense</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)} · ${esc(r.item.section)}${springAssistantCourseNote(g.name,r.item)}<small>${esc(courseAnnotation(r.item))}</small></td><td>${r.names.length>1?'Co-teaching: '+esc(r.names.join(', ')):'Sole instructor'}${r.hybridPair?'<small>Hybrid pair '+r.hybridPair.join(' + ')+' · pair counts once</small>':''}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td><td>${r.creditHours===null?'Unverified':fmt(r.creditHours)}</td><td>${r.creditHours===null?'Unverified':money(r.creditHours*FACULTY_TUITION_PER_UNIT)}</td><td></td></tr>`).join('')}</tbody></table>`).join(''):''}`;
       }).join('');
       return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IYA Spring 2027 — Faculty Units</title><style>@page{size:landscape;margin:12mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#182b38;margin:24px}h1{font-size:24px;margin-bottom:6px}h2{font-size:17px;background:#193c50;color:white;padding:9px;print-color-adjust:exact}h3{font-size:14px;margin-top:22px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0 20px}th,td{border:1px solid #ccc;padding:7px;text-align:right;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:26%}thead th{background:#eee8dc;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid}h2,h3{break-after:avoid}small{display:block;font-size:10px;margin-top:4px}p{line-height:1.5}.spring-assistant-course-note{display:block;margin:8px 0 4px;padding:8px 10px;border-left:3px solid #397b98;border-radius:4px;background:#eaf3f8;color:#234d64;white-space:normal}.spring-assistant-course-note strong{font-size:.8rem}.spring-assistant-course-note small{display:block;font-size:.75rem;font-weight:400;line-height:1.5;margin-top:3px}
 .tools{padding:12px;background:#f5f1e9;margin-bottom:20px}button{padding:10px;cursor:pointer}@media print{.tools{display:none}body{margin:0}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose “Save as PDF” in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units</h1><p>Spring 2027 · ${esc(categories.join(' / '))}<br>Enrollment snapshot: ${esc(dashboardData.currentSnapshot||'Current dashboard data')}<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${content}<p>* Known subtotals; unverified assignments excluded where applicable. Total students represents course enrollments, not unique students. Hybrid pairs count once toward teaching load; co-teaching allocations are split equally. Estimated tuition value uses $2,539 per credit unit and is a planning estimate, not actual revenue collected.</p></body></html>`;
@@ -13479,5 +13485,37 @@ window.excelFacilityMeetingData = [
       for(const item of document.querySelectorAll('header .quick-nav a'))item.removeAttribute('aria-current');link.setAttribute('aria-current','location');
       target.scrollIntoView({behavior:'instant',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
     });
+
+    const renderSpringFacultyBeforeExpense=renderFacultyUnits;
+    renderFacultyUnits=function(){
+      renderSpringFacultyBeforeExpense();
+      const root=document.getElementById('facultyUnitsList');
+      for(const item of root.querySelectorAll('.faculty-unit-item')) {
+        const label=item.querySelector('.faculty-unit-name');
+        const name=label.firstChild.textContent;
+        const requests=springCourseAssistantRequests[name]||[];
+        if(!requests.length)continue;
+        const classes=new Set(requests.flatMap(request=>request.courses.map(course=>course.split('|')[1]?.trim()).filter(Boolean))).size;
+        label.classList.add('spring-assistant-requester');
+        const note=document.createElement('small');note.className='spring-request-summary';
+        note.textContent=`Requested ${requests.length} course ${requests.length===1?'assistant':'assistants'} for ${classes} ${classes===1?'class':'classes'}${requests.some(request=>request.shared)?' · shared request':''}`;
+        label.append(note);
+      }
+
+      for(const heading of root.querySelectorAll('.faculty-roster-heading')){
+        const cell=document.createElement('span');cell.className='spring-projection-header';cell.textContent='Projected course assistant expense — Spring 2027';heading.append(cell);
+      }
+      for(const row of root.querySelectorAll('.faculty-unit-item>summary')){
+        const cell=document.createElement('span');cell.className='spring-projected-expense';cell.setAttribute('aria-label','Projected Spring assistant expense not provided');cell.innerHTML='&nbsp;';row.append(cell);
+      }
+      for(const table of root.querySelectorAll('.faculty-unit-body table')){
+        const head=document.createElement('th');head.scope='col';head.textContent='Projected course assistant expense';table.querySelector('thead tr').append(head);
+        for(const row of table.querySelectorAll('tbody tr,tfoot tr')){const cell=document.createElement('td');cell.setAttribute('aria-label','Projected expense not provided');row.append(cell);}
+      }
+    };
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',renderSpringFacultyBeforeExpense);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    document.getElementById('facultyUnitsList').insertAdjacentHTML('afterend','<div class="spring-projection-total"><strong>Total projected Spring course assistant expense</strong><span aria-label="Total projected expense not provided">&nbsp;</span><small>Projection inputs have not yet been provided. Blank amounts are not zero.</small></div>');
+    renderFacultyUnits();
 </script></body>
 </html>
