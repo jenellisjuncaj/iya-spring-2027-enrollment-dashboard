@@ -13314,7 +13314,7 @@ window.excelFacilityMeetingData = [
       if(!matches.length)return '';
       const candidates=[...new Set(matches.map(request=>request.candidate).filter(Boolean))];
       const eligibleCandidates=String(item.section)==='34113'?candidates.filter(candidate=>candidate!=='Steven Dang'):candidates;
-      return `<span class="spring-assistant-course-note"><strong>Course assistant requested</strong><small>${eligibleCandidates.length?'Proposed on request form: '+eligibleCandidates.map(facultyUnitsEscape).join(', '):'Candidate not confirmed'}${matches.some(request=>request.shared)?' · Joint request with co-instructor':''}${matches.length>1?' · '+matches.length+' overlapping submissions':''}</small><small>Request only; appointment and cost not confirmed.</small></span>`;
+      return `<span class="spring-assistant-course-note"><strong>1 course assistant requested for this course</strong><small>${eligibleCandidates.length?'Proposed on request form: '+eligibleCandidates.map(facultyUnitsEscape).join(', '):'Candidate not confirmed'}${matches.some(request=>request.shared)?' · Joint request with co-instructor':''}${matches.length>1?' · '+matches.length+' overlapping submissions':''}</small><small>Request only; appointment and cost not confirmed.</small></span>`;
     }
     function renderFacultyUnits() {
       const q = document.getElementById('facultyUnitsSearch').value.trim().toLowerCase();
@@ -13498,7 +13498,7 @@ window.excelFacilityMeetingData = [
         const classes=new Set(requests.flatMap(request=>request.courses.map(course=>course.split('|')[1]?.trim()).filter(Boolean))).size;
         label.classList.add('spring-assistant-requester');
         const note=document.createElement('small');note.className='spring-request-summary';
-        note.textContent=`Requested ${requests.length} course ${requests.length===1?'assistant':'assistants'} for ${classes} ${classes===1?'class':'classes'}${requests.some(request=>request.shared)?' · shared request':''}`;
+        note.textContent=`Requested ${classes} course ${classes===1?'assistant':'assistants'} — 1 per course${requests.some(request=>request.shared)?' · shared with co-instructor':''}`;
         label.append(note);
       }
 
