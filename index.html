@@ -1405,6 +1405,7 @@
 .faculty-pdf-options{margin:12px 0 18px;padding:12px 16px;border:1px solid #d9d1c5;border-radius:8px;background:#fff}.faculty-pdf-options summary{font-weight:700;cursor:pointer}.faculty-pdf-options fieldset{border:0;padding:12px 0;margin:0}.faculty-pdf-options label{display:inline-flex;gap:7px;align-items:center;margin:6px 16px 6px 0}.faculty-pdf-options input{width:18px;height:18px}.faculty-pdf-options button{padding:10px 16px;cursor:pointer}
 .combined-program-summary{margin-top:24px}.combined-program-summary>h2{font-size:1.5rem;margin:0 0 8px}.combined-program-summary>p{margin:0 0 14px}
 .faculty-semester{margin:14px 0}.faculty-semester h3{font-size:1.25rem;margin:0}.faculty-semester>.collapsible-content{padding-top:10px}
+.faculty-year-table{width:100%;min-width:1100px;border-collapse:collapse}.faculty-year-table th,.faculty-year-table td{padding:12px;border:1px solid #ded6c8;text-align:right}.faculty-year-table th:first-child{text-align:left}.faculty-year-table thead{background:#e8e1d4}.faculty-year-table th[rowspan]{background:#193c50;color:#fff;vertical-align:top;min-width:180px}.faculty-year-table .faculty-year-start>*{border-top:3px solid #b9aa91}.faculty-year-table tr:nth-child(3n){background:#f6f1e8}#facultyYearSearch{padding:10px;border:1px solid #ccc;border-radius:6px;max-width:100%}
 </style>
 </head>
 <body>
@@ -1517,14 +1518,14 @@
       </div>
     </details>
 
-    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><h3>Spring 2027 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
+    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="academicYearFacultyOverview"><summary><div class="section-head"><div><h3>Academic Year Faculty Overview — F26 / S27 / Su27</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel"><label for="facultyYearSearch">Find faculty</label> <input id="facultyYearSearch" type="search" placeholder="Search faculty name"><p class="faculty-unit-note">F26: existing Fall roster snapshot. S27: current Spring dashboard data. Su27: awaiting data. Student totals count course enrollments; unverified values are marked with an asterisk.</p><div id="facultyYearOverviewList"></div></div></div></details><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><h3>Spring 2027 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
         
         
         
         <div class="faculty-unit-tools"><label for="facultyUnitsSearch">Find faculty</label><input id="facultyUnitsSearch" type="search" placeholder="Search faculty name"><span id="facultyUnitsCount" role="status"></span></div>
         <details class="faculty-pdf-options"><summary>Print / Save faculty PDF</summary><fieldset><legend>Faculty categories</legend><label><input type="checkbox" id="facultyPdfAll" checked> All faculty</label><span id="facultyPdfCategories"></span></fieldset><label><input type="checkbox" id="facultyPdfCourses"> Include course and section details</label><p class="faculty-unit-note">Exports all faculty in the selected categories, regardless of the name search. Uses the current column sort.</p><button type="button" id="facultyPdfCreate">Open print-ready report</button><p id="facultyPdfStatus" role="status"></p></details>
         <div id="facultyUnitsList"></div>
-      </div></div></details><details class="collapsible-section faculty-semester" id="fallFacultyRoster"><summary><div class="section-head"><div><h3>Fall 2026 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><p class="faculty-unit-note">Fall 2026 roster snapshot from the existing Fall dashboard. Spring and Fall records are calculated separately.</p><iframe id="fallFacultyRosterFrame" title="Fall 2026 faculty roster USC schedule of classes" loading="lazy" style="width:100%;height:900px;border:0" srcdoc="&lt;!doctype html&gt;
+      </div></div></details><details class="collapsible-section faculty-semester" id="fallFacultyRoster"><summary><div class="section-head"><div><h3>Fall 2026 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><p class="faculty-unit-note">Fall 2026 roster snapshot from the existing Fall dashboard. Spring and Fall records are calculated separately.</p><iframe id="fallFacultyRosterFrame" title="Fall 2026 faculty roster USC schedule of classes" loading="eager" style="width:100%;height:900px;border:0" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -13259,5 +13260,22 @@ window.excelFacilityMeetingData = [
       report.opener=null;report.document.open();report.document.write(facultyPdfReport(selected,document.getElementById('facultyPdfCourses').checked));report.document.close();
       status.textContent='Report opened. Select Print / Save PDF in the report.';
     });
+
+    function renderFacultyYearOverview() {
+      const target=document.getElementById('facultyYearOverviewList');
+      const fallWindow=document.getElementById('fallFacultyRosterFrame').contentWindow;
+      if(!fallWindow || typeof fallWindow.facultyUnitRows!=='function'){target.textContent='Loading Fall roster for comparison…';return;}
+      const fall=fallWindow.facultyUnitRows(),spring=facultyUnitRows();
+      const query=document.getElementById('facultyYearSearch').value.trim().toLowerCase();
+      const names=[...new Set([...fall,...spring].map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>a.split(' ').at(-1).localeCompare(b.split(' ').at(-1))||a.localeCompare(b));
+      const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+      const headers='<thead><tr><th>Faculty</th><th>Semester</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr></thead>';
+      target.innerHTML='<div class="table-wrap"><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>[['F26',fall.find(g=>g.name===name)],['S27',spring.find(g=>g.name===name)],['Su27',null]].map(([term,g],i)=>`<tr class="${i===0?'faculty-year-start':''}">${i===0?`<th rowspan="3" scope="rowgroup">${esc(name)}</th>`:''}<th scope="row">${term}</th>${g?`<td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td>`:`<td colspan="6">${term==='Su27'?'Awaiting data':'No loaded assignments'}</td>`}</tr>`).join('')).join('')+'</tbody></table></div>';
+      if(!names.length)target.textContent='No faculty match your search.';
+    }
+    document.getElementById('facultyYearSearch').addEventListener('input',renderFacultyYearOverview);
+    document.getElementById('fallFacultyRosterFrame').addEventListener('load',renderFacultyYearOverview);
+    document.getElementById('academicYearFacultyOverview').addEventListener('toggle',event=>{if(event.target.open)renderFacultyYearOverview();});
+    renderFacultyYearOverview();
 </script></body>
 </html>
