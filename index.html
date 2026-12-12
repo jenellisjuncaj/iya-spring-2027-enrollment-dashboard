@@ -1526,6 +1526,7 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 
 #springFacultyRoster .faculty-roster .faculty-unit-item>summary>.faculty-unit-name.spring-assistant-requester{color:#00655f}
 #springFacultyRoster .spring-request-summary{display:block;margin:5px 0 0 22px;color:#225e5a;font-size:.78rem;font-weight:600;line-height:1.5;white-space:normal}
+.faculty-unit-body table th.course-load-ratio-column{white-space:normal!important;min-width:160px;max-width:190px;line-height:1.4;text-transform:none!important;overflow-wrap:normal}.faculty-unit-body table td.course-load-ratio-column{min-width:160px}
 </style>
 </head>
 <body>
@@ -3021,6 +3022,7 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 
 .faculty-unit-body .course-annotation{display:block;color:#087b79;font-size:.8rem;font-weight:700;margin-top:4px}
 body{background:#f6f2e9!important;margin:0!important}body&gt;header,body&gt;footer,body&gt;dialog,body&gt;.back-to-top{display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}main&gt;*{display:none!important}main&gt;#facultyUnitsSection{display:block!important}#facultyUnitsSection&gt;summary{display:none!important}.faculty-units-panel{padding:12px!important}#facultyUnitsSection{margin:0!important}
+.faculty-unit-body table th.course-load-ratio-column{white-space:normal!important;min-width:160px;max-width:190px;line-height:1.4;text-transform:none!important;overflow-wrap:normal}.faculty-unit-body table td.course-load-ratio-column{min-width:160px}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -11904,7 +11906,30 @@ window.excelFacilityMeetingData = [
     });
 
 &lt;/script&gt;
-&lt;script&gt;document.getElementById(&#x27;facultyUnitsSection&#x27;).open=true;&lt;/script&gt;&lt;/body&gt;
+&lt;script&gt;document.getElementById(&#x27;facultyUnitsSection&#x27;).open=true;&lt;/script&gt;&lt;script&gt;
+    function arrangeFacultyCourseColumns(){
+      for(const table of document.querySelectorAll(&#x27;#facultyUnitsList .faculty-unit-body table&#x27;)){
+        const heading=table.querySelector(&#x27;thead tr&#x27;);if(!heading)continue;
+        const labels=[...heading.children].map(c=&gt;c.textContent.trim());
+        const from=labels.findIndex(v=&gt;/Student Credit Hours per Teaching-Load Unit/i.test(v));
+        const to=labels.findIndex(v=&gt;/^Section$/i.test(v));
+        if(from&lt;0||to&lt;0||from===to-1)continue;
+        const ratio=heading.children[from];ratio.classList.add(&#x27;course-load-ratio-column&#x27;);ratio.innerHTML=&#x27;Student Credit Hours&lt;br&gt;per Teaching-Load Unit&#x27;;
+        heading.insertBefore(ratio,heading.children[to]);
+        for(const row of table.querySelectorAll(&#x27;tbody tr&#x27;)){const cell=row.children[from];if(cell){cell.classList.add(&#x27;course-load-ratio-column&#x27;);row.insertBefore(cell,row.children[to]);}}
+        for(const row of table.querySelectorAll(&#x27;tfoot tr&#x27;)){
+          const expanded=[];
+          for(const cell of [...row.children]){const span=cell.colSpan||1;cell.colSpan=1;expanded.push(cell);for(let i=1;i&lt;span;i++)expanded.push(document.createElement(&#x27;td&#x27;));}
+          const cell=expanded.splice(from,1)[0];if(cell){cell.classList.add(&#x27;course-load-ratio-column&#x27;);expanded.splice(to,0,cell);row.replaceChildren(...expanded);}
+        }
+      }
+    }
+    const facultyRenderBeforeColumnOrder=renderFacultyUnits;
+    renderFacultyUnits=function(){facultyRenderBeforeColumnOrder();arrangeFacultyCourseColumns();};
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,facultyRenderBeforeColumnOrder);
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
+    arrangeFacultyCourseColumns();
+&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
 "></iframe></div></details><details class="collapsible-section faculty-semester" id="summerFacultyRoster"><summary><div class="section-head"><div><div class="faculty-nav-title"><span class="faculty-nav-badge" aria-hidden="true">Su27</span><div><h3>Summer 2027</h3><p class="faculty-nav-subtitle">Faculty roster · USC Schedule of Classes</p></div></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="panel"><p>Summer 2027 faculty roster has not been loaded yet.</p></div></div></details></div></details>
@@ -13517,5 +13542,28 @@ window.excelFacilityMeetingData = [
     document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
     document.getElementById('facultyUnitsList').insertAdjacentHTML('afterend','<div class="spring-projection-total"><strong>Total projected Spring course assistant expense</strong><span aria-label="Total projected expense not provided">&nbsp;</span><small>Projection inputs have not yet been provided. Blank amounts are not zero.</small></div>');
     renderFacultyUnits();
+
+    function arrangeFacultyCourseColumns(){
+      for(const table of document.querySelectorAll('#facultyUnitsList .faculty-unit-body table')){
+        const heading=table.querySelector('thead tr');if(!heading)continue;
+        const labels=[...heading.children].map(c=>c.textContent.trim());
+        const from=labels.findIndex(v=>/Student Credit Hours per Teaching-Load Unit/i.test(v));
+        const to=labels.findIndex(v=>/^Section$/i.test(v));
+        if(from<0||to<0||from===to-1)continue;
+        const ratio=heading.children[from];ratio.classList.add('course-load-ratio-column');ratio.innerHTML='Student Credit Hours<br>per Teaching-Load Unit';
+        heading.insertBefore(ratio,heading.children[to]);
+        for(const row of table.querySelectorAll('tbody tr')){const cell=row.children[from];if(cell){cell.classList.add('course-load-ratio-column');row.insertBefore(cell,row.children[to]);}}
+        for(const row of table.querySelectorAll('tfoot tr')){
+          const expanded=[];
+          for(const cell of [...row.children]){const span=cell.colSpan||1;cell.colSpan=1;expanded.push(cell);for(let i=1;i<span;i++)expanded.push(document.createElement('td'));}
+          const cell=expanded.splice(from,1)[0];if(cell){cell.classList.add('course-load-ratio-column');expanded.splice(to,0,cell);row.replaceChildren(...expanded);}
+        }
+      }
+    }
+    const facultyRenderBeforeColumnOrder=renderFacultyUnits;
+    renderFacultyUnits=function(){facultyRenderBeforeColumnOrder();arrangeFacultyCourseColumns();};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',facultyRenderBeforeColumnOrder);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    arrangeFacultyCourseColumns();
 </script></body>
 </html>
