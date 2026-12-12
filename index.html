@@ -13220,8 +13220,9 @@ window.excelFacilityMeetingData = [
       const av=facultyRosterValue(a,facultyRosterSort.key),bv=facultyRosterValue(b,facultyRosterSort.key);
       if(av===null && bv!==null)return 1;
       if(bv===null && av!==null)return -1;
+      if(facultyRosterSort.key==='name')return facultyLastNameCompare(a.name,b.name)*facultyRosterSort.direction;
       const compare=typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));
-      return compare*facultyRosterSort.direction || a.name.localeCompare(b.name);
+      return compare*facultyRosterSort.direction || facultyLastNameCompare(a.name,b.name);
     }
     function facultyRosterHeading() {
       return '<div class="faculty-roster-heading">'+[['name','Faculty · expand for courses'],['units','S27 teaching units'],['students','Total students'],['sections','Sections'],['creditHours','Student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['tuition','Est. gross tuition value']].map(([key,label])=>{
@@ -13299,6 +13300,11 @@ window.excelFacilityMeetingData = [
     });
 
     const fallCourseAssistantFaculty = new Set(['Carsten Becker','John Bruneau','Stephen Child','Thomas Dadourian','Kia McCormick','Eric Quick','Tina Sharkey','Chris Swain','Doug Thomas']);
+    function facultyLastNameCompare(a,b) {
+      if(a==='Instructor not assigned')return b===a?0:1;
+      if(b==='Instructor not assigned')return -1;
+      return a.trim().split(/\s+/).at(-1).localeCompare(b.trim().split(/\s+/).at(-1),undefined,{sensitivity:'base'}) || a.localeCompare(b,undefined,{sensitivity:'base'});
+    }
     let facultyYearSort={key:'name',direction:1};
     function facultyYearTotals(name,groups) {
       return groups.filter(g=>g.name===name).reduce((t,g)=>({units:t.units+g.units,students:t.students+g.students,sections:t.sections+g.rows.length,creditHours:t.creditHours+g.creditHours,metricUnits:t.metricUnits+g.metricUnits}),{units:0,students:0,sections:0,creditHours:0,metricUnits:0});
@@ -13324,7 +13330,7 @@ window.excelFacilityMeetingData = [
       const query=document.getElementById('facultyYearSearch').value.trim().toLowerCase();
       const allGroups=[...fall,...spring];
       const value=name=>{if(facultyYearSort.key==='name')return name;const t=facultyYearTotals(name,allGroups);if(facultyYearSort.key==='ratio')return t.metricUnits>0?t.creditHours/t.metricUnits:null;if(facultyYearSort.key==='tuition')return t.creditHours*FACULTY_TUITION_PER_UNIT;return t[facultyYearSort.key];};
-      const names=[...new Set(allGroups.map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;const delta=typeof av==='number'?av-bv: String(av??'').localeCompare(String(bv??''));return delta*facultyYearSort.direction||a.localeCompare(b);});
+      const names=[...new Set(allGroups.map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;if(facultyYearSort.key==='name')return facultyLastNameCompare(a,b)*facultyYearSort.direction;const delta=typeof av==='number'?av-bv: String(av??'').localeCompare(String(bv??''));return delta*facultyYearSort.direction||facultyLastNameCompare(a,b);});
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
       const headers=facultyYearSortHeadings();
       target.innerHTML='<div class="table-wrap" tabindex="0" role="region" aria-label="Faculty academic year comparison. Scroll vertically for faculty and horizontally for metrics."><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>{
