@@ -1484,6 +1484,23 @@ header .quick-nav a:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
 #facultyUnitsSection .faculty-semester>summary:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
 #facultyUnitsSection .faculty-semester>.collapsible-content{padding:12px 0 0}
 @media(max-width:650px){#facultyUnitsSection>.collapsible-content{padding:8px}#facultyUnitsSection .faculty-semester>summary>.section-head{padding:12px;gap:8px}#facultyUnitsSection .faculty-nav-title{gap:9px}#facultyUnitsSection .faculty-nav-badge{flex-basis:42px;min-height:42px;font-size:.8rem}#facultyUnitsSection .faculty-semester h3{font-size:.95rem}#facultyUnitsSection .faculty-nav-subtitle{font-size:.76rem}#facultyUnitsSection .faculty-semester>summary .collapse-control{min-width:60px;padding:8px}}
+
+/* Consistent primary dashboard accordions. */
+main>details.collapsible-section{margin:12px 0;border:1px solid #ccd7de;border-radius:10px;box-shadow:none;background:transparent}
+main>details.collapsible-section>summary{list-style:none;background:#fff;border-radius:10px;cursor:pointer}
+main>details.collapsible-section>summary>.section-head,#facultyUnitsSection>summary>.section-head{margin:0;padding:16px 20px;min-height:86px;gap:18px;border:0;background:transparent;box-shadow:none}
+main>details.collapsible-section>summary:hover{background:#f4f8fa}
+main>details.collapsible-section[open]>summary{background:#edf4f7;border-bottom:1px solid #ccd7de;border-radius:10px 10px 0 0}
+main>details.collapsible-section>summary .main-section-label{display:flex;align-items:center;gap:14px}
+main>details.collapsible-section>summary .main-section-badge{display:flex;align-items:center;justify-content:center;flex:0 0 50px;min-height:46px;padding:8px;background:#e6eef3;color:#1c4b65;border:1px solid #c7d7e1;border-radius:8px;font:750 .8rem/1.2 Arial,sans-serif}
+main>details.collapsible-section>summary h2,#facultyUnitsSection>summary h2{font:700 1.2rem/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none;color:#203c4d;margin:0}
+main>details.collapsible-section>summary h2::before{display:none!important;content:none!important}
+main>details.collapsible-section>summary .section-head>div>p{font:400 .88rem/1.45 Arial,sans-serif;color:#526675;margin:5px 0 0 64px;max-width:950px}
+main>details.collapsible-section>summary .collapse-control{min-width:88px;padding:8px 12px;font:700 .8rem/1.3 Arial,sans-serif;background:#fff;border:1px solid #b9ccd8;border-radius:6px;color:#234e67}
+main>details.collapsible-section>summary:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
+main>details.collapsible-section>.collapsible-content{padding-top:12px}
+#facultyUnitsSection>summary .main-section-badge{background:#193c50;color:white;border-color:#193c50}
+@media(max-width:650px){main>details.collapsible-section>summary>.section-head,#facultyUnitsSection>summary>.section-head{padding:12px;gap:8px;min-height:74px}main>details.collapsible-section>summary h2,#facultyUnitsSection>summary h2{font-size:1rem}main>details.collapsible-section>summary .main-section-badge{flex-basis:40px;min-height:40px;font-size:.7rem}main>details.collapsible-section>summary .main-section-label{gap:10px}main>details.collapsible-section>summary .section-head>div>p{margin-left:50px;font-size:.78rem}main>details.collapsible-section>summary .collapse-control{min-width:60px}}
 </style>
 </head>
 <body>
@@ -1519,7 +1536,7 @@ header .quick-nav a:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="kpiTitle">KPIs</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">KPI</span><h2 id="kpiTitle">KPIs</h2></div>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
         </div>
@@ -1559,7 +1576,7 @@ header .quick-nav a:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="capacityTitle">Capacity Watch</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">CAP</span><h2 id="capacityTitle">Capacity Watch</h2></div>
             <p>Sections grouped by current enrollment pressure and planning attention.</p>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
@@ -1570,7 +1587,7 @@ header .quick-nav a:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
       </div>
     </details>
 
-    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="academicYearFacultyOverview"><summary><div class="section-head"><div><div class="faculty-nav-title"><span class="faculty-nav-badge" aria-hidden="true">AY</span><div><h3>Academic year overview</h3><p class="faculty-nav-subtitle">Compare Fall, Spring and Summer · annual totals and PDF</p></div></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel"><label for="facultyYearSearch">Find faculty</label> <input id="facultyYearSearch" type="search" placeholder="Search faculty name"><p class="faculty-unit-note">F26: existing Fall roster snapshot. S27: current Spring dashboard data. Su27: awaiting data. Student totals count course enrollments; unverified values are marked with an asterisk.</p><details class="faculty-pdf-options"><summary>Print / Save academic year PDF</summary><fieldset><legend>Faculty categories</legend><label><input type="checkbox" id="facultyYearPdfAll" checked> All faculty</label><span id="facultyYearPdfCategories"></span></fieldset><p class="faculty-unit-note">Includes F26, S27, Su27 and Academic Year Total rows for all faculty in the selected categories, regardless of the name search.</p><button type="button" id="facultyYearPdfCreate">Open print-ready report</button><p id="facultyYearPdfStatus" role="status"></p></details><div id="facultyYearOverviewList"></div></div></div></details><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><div class="faculty-nav-title"><span class="faculty-nav-badge" aria-hidden="true">S27</span><div><h3>Spring 2027</h3><p class="faculty-nav-subtitle">Faculty roster · USC Schedule of Classes</p></div></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
+    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><div class="main-section-label"><span class="main-section-badge" aria-hidden="true">AY</span><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="academicYearFacultyOverview"><summary><div class="section-head"><div><div class="faculty-nav-title"><span class="faculty-nav-badge" aria-hidden="true">AY</span><div><h3>Academic year overview</h3><p class="faculty-nav-subtitle">Compare Fall, Spring and Summer · annual totals and PDF</p></div></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel"><label for="facultyYearSearch">Find faculty</label> <input id="facultyYearSearch" type="search" placeholder="Search faculty name"><p class="faculty-unit-note">F26: existing Fall roster snapshot. S27: current Spring dashboard data. Su27: awaiting data. Student totals count course enrollments; unverified values are marked with an asterisk.</p><details class="faculty-pdf-options"><summary>Print / Save academic year PDF</summary><fieldset><legend>Faculty categories</legend><label><input type="checkbox" id="facultyYearPdfAll" checked> All faculty</label><span id="facultyYearPdfCategories"></span></fieldset><p class="faculty-unit-note">Includes F26, S27, Su27 and Academic Year Total rows for all faculty in the selected categories, regardless of the name search.</p><button type="button" id="facultyYearPdfCreate">Open print-ready report</button><p id="facultyYearPdfStatus" role="status"></p></details><div id="facultyYearOverviewList"></div></div></div></details><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><div class="faculty-nav-title"><span class="faculty-nav-badge" aria-hidden="true">S27</span><div><h3>Spring 2027</h3><p class="faculty-nav-subtitle">Faculty roster · USC Schedule of Classes</p></div></div></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
         
         
         
@@ -11871,7 +11888,7 @@ window.excelFacilityMeetingData = [
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="trendTitle">Enrollment Trend Log</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">LOG</span><h2 id="trendTitle">Enrollment Trend Log</h2></div>
             <p>Each dropdown represents one report run. Open a timeframe to see only the classes that changed during that update.</p>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
@@ -11888,7 +11905,7 @@ window.excelFacilityMeetingData = [
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="chartTitle">Enrollment Trend Chart</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">DATA</span><h2 id="chartTitle">Enrollment Trend Chart</h2></div>
             <p>Total enrollment by program from the earliest saved report through the latest update. Use the program filter above to focus the chart.</p>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
@@ -11911,7 +11928,7 @@ window.excelFacilityMeetingData = [
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="sectionsTitle">All Sections</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">ALL</span><h2 id="sectionsTitle">All Sections</h2></div>
             <p>Sortable master table for daily review. Use any column button to sort.</p>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
@@ -11968,7 +11985,7 @@ window.excelFacilityMeetingData = [
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="assistantsTitle">Course Assistant Hiring Needs</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">CA</span><h2 id="assistantsTitle">Course Assistant Hiring Needs</h2></div>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
         </div>
@@ -12000,7 +12017,7 @@ window.excelFacilityMeetingData = [
       <summary>
         <div class="section-head">
           <div>
-            <h2 id="facilitiesTitle">Facilities &amp; Space Utilization KPIs</h2>
+            <div class="main-section-label"><span class="main-section-badge" aria-hidden="true">SP</span><h2 id="facilitiesTitle">Facilities &amp; Space Utilization KPIs</h2></div>
             <p>Spring room assignments and capacities are awaiting verification.</p>
           </div>
           <span class="collapse-control" aria-hidden="true"></span>
