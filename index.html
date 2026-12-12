@@ -1406,6 +1406,19 @@
 .combined-program-summary{margin-top:24px}.combined-program-summary>h2{font-size:1.5rem;margin:0 0 8px}.combined-program-summary>p{margin:0 0 14px}
 .faculty-semester{margin:14px 0}.faculty-semester h3{font-size:1.25rem;margin:0}.faculty-semester>.collapsible-content{padding-top:10px}
 .faculty-year-table{width:100%;min-width:1100px;border-collapse:collapse}.faculty-year-table th,.faculty-year-table td{padding:12px;border:1px solid #ded6c8;text-align:right}.faculty-year-table th:first-child{text-align:left}.faculty-year-table thead{background:#e8e1d4}.faculty-year-table th[rowspan]{background:#193c50;color:#fff;vertical-align:top;min-width:180px}.faculty-year-table .faculty-year-start>*{border-top:3px solid #b9aa91}.faculty-year-table .faculty-year-total{background:#e6edf0;font-weight:750}.faculty-year-total small{display:block;font-size:.72rem;font-weight:400;margin-top:4px}#facultyYearSearch{padding:10px;border:1px solid #ccc;border-radius:6px;max-width:100%}
+.faculty-year-table th[scope="row"]{text-align:left}
+
+/* Keep identity columns visible while overview metrics scroll horizontally. */
+#facultyYearOverviewList .faculty-year-table{--faculty-freeze-width:200px;--semester-freeze-width:190px;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:1400px}
+#facultyYearOverviewList .faculty-year-table thead th:first-child{width:var(--faculty-freeze-width);min-width:var(--faculty-freeze-width);position:sticky;left:0;z-index:4;background:#e8e1d4}
+#facultyYearOverviewList .faculty-year-table thead th:nth-child(2){width:var(--semester-freeze-width);min-width:var(--semester-freeze-width);position:sticky;left:var(--faculty-freeze-width);z-index:4;background:#e8e1d4;box-shadow:3px 0 4px #0002}
+#facultyYearOverviewList .faculty-year-table th[rowspan]{position:sticky;left:0;z-index:3;width:var(--faculty-freeze-width);min-width:var(--faculty-freeze-width);background:#193c50}
+#facultyYearOverviewList .faculty-year-table th[scope="row"]{position:sticky;left:var(--faculty-freeze-width);z-index:2;background:#e8e1d4;text-align:left;box-shadow:3px 0 4px #0002;overflow-wrap:anywhere}
+#facultyYearOverviewList .faculty-year-table .faculty-year-total th[scope="row"]{background:#e6edf0}
+@media(max-width:650px){#facultyYearOverviewList .faculty-year-table{--faculty-freeze-width:140px;--semester-freeze-width:130px}#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{padding:9px;font-size:.8rem}}
+
+#facultyYearOverviewList .faculty-year-table thead th.faculty-load-ratio-heading{width:190px;max-width:190px;white-space:normal;overflow-wrap:normal;line-height:1.4}
+.faculty-course-assistant-total{background:#f5efe2}.faculty-course-assistant-total td{text-align:left!important}.faculty-course-assistant-total td>span:first-child{display:block;font-size:.8rem}.assistant-blank{display:block;border-bottom:1px solid #998e7a;min-height:22px;margin-top:5px;max-width:150px}
 </style>
 </head>
 <body>
@@ -1518,7 +1531,7 @@
       </div>
     </details>
 
-    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="academicYearFacultyOverview"><summary><div class="section-head"><div><h3>Academic Year Faculty Overview — F26 / S27 / Su27</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel"><label for="facultyYearSearch">Find faculty</label> <input id="facultyYearSearch" type="search" placeholder="Search faculty name"><p class="faculty-unit-note">F26: existing Fall roster snapshot. S27: current Spring dashboard data. Su27: awaiting data. Student totals count course enrollments; unverified values are marked with an asterisk.</p><div id="facultyYearOverviewList"></div></div></div></details><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><h3>Spring 2027 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
+    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection"><summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty Units 2026–2027</h2></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><details class="collapsible-section faculty-semester" id="academicYearFacultyOverview"><summary><div class="section-head"><div><h3>Academic Year Faculty Overview — F26 / S27 / Su27</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel"><label for="facultyYearSearch">Find faculty</label> <input id="facultyYearSearch" type="search" placeholder="Search faculty name"><p class="faculty-unit-note">F26: existing Fall roster snapshot. S27: current Spring dashboard data. Su27: awaiting data. Student totals count course enrollments; unverified values are marked with an asterisk.</p><details class="faculty-pdf-options"><summary>Print / Save academic year PDF</summary><fieldset><legend>Faculty categories</legend><label><input type="checkbox" id="facultyYearPdfAll" checked> All faculty</label><span id="facultyYearPdfCategories"></span></fieldset><p class="faculty-unit-note">Includes F26, S27, Su27 and Academic Year Total rows for all faculty in the selected categories, regardless of the name search.</p><button type="button" id="facultyYearPdfCreate">Open print-ready report</button><p id="facultyYearPdfStatus" role="status"></p></details><div id="facultyYearOverviewList"></div></div></div></details><details class="collapsible-section faculty-semester" id="springFacultyRoster"><summary><div class="section-head"><div><h3>Spring 2027 faculty roster USC schedule of classes</h3></div><span class="collapse-control" aria-hidden="true"></span></div></summary><div class="collapsible-content"><div class="faculty-units-panel">
         
         
         
@@ -13261,6 +13274,7 @@ window.excelFacilityMeetingData = [
       status.textContent='Report opened. Select Print / Save PDF in the report.';
     });
 
+    const fallCourseAssistantFaculty = new Set(['Carsten Becker','John Bruneau','Stephen Child','Thomas Dadourian','Kia McCormick','Eric Quick','Tina Sharkey','Chris Swain','Doug Thomas']);
     function renderFacultyYearOverview() {
       const target=document.getElementById('facultyYearOverviewList');
       const fallWindow=document.getElementById('fallFacultyRosterFrame').contentWindow;
@@ -13269,13 +13283,14 @@ window.excelFacilityMeetingData = [
       const query=document.getElementById('facultyYearSearch').value.trim().toLowerCase();
       const names=[...new Set([...fall,...spring].map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>a.split(' ').at(-1).localeCompare(b.split(' ').at(-1))||a.localeCompare(b));
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-      const headers='<thead><tr><th>Faculty</th><th>Semester</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr></thead>';
+      const headers='<thead><tr><th>Faculty</th><th>Semester</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th class="faculty-load-ratio-heading">Student Credit Hours<br>per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr></thead>';
       target.innerHTML='<div class="table-wrap"><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>{
         const semesters=[['F26',fall.find(g=>g.name===name)],['S27',spring.find(g=>g.name===name)],['Su27',null]];
         const available=semesters.map(([,g])=>g).filter(Boolean);
         const total=available.reduce((sum,g)=>({units:sum.units+g.units,students:sum.students+g.students,sections:sum.sections+g.rows.length,creditHours:sum.creditHours+g.creditHours,metricUnits:sum.metricUnits+g.metricUnits,unknown:sum.unknown+g.unknown,metricUnknown:sum.metricUnknown+g.metricUnknown}),{units:0,students:0,sections:0,creditHours:0,metricUnits:0,unknown:0,metricUnknown:0});
-        const rows=semesters.map(([term,g],i)=>`<tr class="${i===0?'faculty-year-start':''}">${i===0?`<th rowspan="4" scope="rowgroup">${esc(name)}</th>`:''}<th scope="row">${term}</th>${g?`<td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td>`:`<td colspan="6">${term==='Su27'?'Awaiting data':'No loaded assignments'}</td>`}</tr>`).join('');
-        return rows+`<tr class="faculty-year-total"><th scope="row">Academic Year Total<small>Available data · Summer pending</small></th><td>${fmt(total.units)}${total.unknown?'*':''}</td><td>${fmt(total.students)}</td><td>${total.sections}</td><td>${fmt(total.creditHours)}${total.metricUnknown?'*':''}</td><td>${total.metricUnits>0?fmt(total.creditHours/total.metricUnits):'N/A'}</td><td>${money(total.creditHours*FACULTY_TUITION_PER_UNIT)}${total.metricUnknown?'*':''}</td></tr>`;
+        const assistantRow=fallCourseAssistantFaculty.has(name)?'<tr class="faculty-course-assistant-total"><th scope="row">F26 Course Assistant Total</th><td colspan="3"><span>Number of course assistants</span><span class="assistant-blank" aria-label="Number of course assistants not provided">&nbsp;</span></td><td colspan="3"><span>Course assistant cost</span><span class="assistant-blank" aria-label="Course assistant cost not provided">&nbsp;</span></td></tr>':'';
+        const rows=semesters.map(([term,g],i)=>`<tr class="${i===0?'faculty-year-start':''}">${i===0?`<th rowspan="${assistantRow?5:4}" scope="rowgroup">${esc(name)}</th>`:''}<th scope="row">${term}</th>${g?`<td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td>`:`<td colspan="6">${term==='Su27'?'Awaiting data':'No loaded assignments'}</td>`}</tr>${term==='F26'?assistantRow:''}`).join('');
+        return rows+`<tr class="faculty-year-total"><th scope="row">Academic Year Total</th><td>${fmt(total.units)}${total.unknown?'*':''}</td><td>${fmt(total.students)}</td><td>${total.sections}</td><td>${fmt(total.creditHours)}${total.metricUnknown?'*':''}</td><td>${total.metricUnits>0?fmt(total.creditHours/total.metricUnits):'N/A'}</td><td>${money(total.creditHours*FACULTY_TUITION_PER_UNIT)}${total.metricUnknown?'*':''}</td></tr>`;
       }).join('')+'</tbody></table></div>';
       if(!names.length)target.textContent='No faculty match your search.';
     }
@@ -13283,5 +13298,43 @@ window.excelFacilityMeetingData = [
     document.getElementById('fallFacultyRosterFrame').addEventListener('load',renderFacultyYearOverview);
     document.getElementById('academicYearFacultyOverview').addEventListener('toggle',event=>{if(event.target.open)renderFacultyYearOverview();});
     renderFacultyYearOverview();
+
+    const facultyYearPdfCategoryNames=[...Object.keys(facultyRosterCategories),'Not categorized'];
+    document.getElementById('facultyYearPdfCategories').innerHTML=facultyYearPdfCategoryNames.map((category,i)=>`<label><input type="checkbox" data-year-pdf-category="${i}" checked> ${facultyUnitsEscape(category)}</label>`).join('');
+    document.getElementById('facultyYearPdfAll').addEventListener('change',event=>{
+      for(const box of document.querySelectorAll('[data-year-pdf-category]'))box.checked=event.target.checked;
+      event.target.indeterminate=false;
+    });
+    document.getElementById('facultyYearPdfCategories').addEventListener('change',()=>{
+      const boxes=[...document.querySelectorAll('[data-year-pdf-category]')],count=boxes.filter(b=>b.checked).length,all=document.getElementById('facultyYearPdfAll');all.checked=count===boxes.length;all.indeterminate=count>0&&count<boxes.length;
+    });
+    function facultyYearPrintReport(categories) {
+      const search=document.getElementById('facultyYearSearch'),saved=search.value;
+      let table;
+      try {
+        search.value='';renderFacultyYearOverview();
+        table=document.querySelector('#facultyYearOverviewList table')?.cloneNode(true);
+      } finally {search.value=saved;renderFacultyYearOverview();}
+      if(!table)return null;
+      let included=0;
+      for(const first of [...table.querySelectorAll('th[rowspan]')]) {
+        const category=facultyRosterCategory(first.textContent);
+        const rows=[first.parentElement];for(let i=1;i<first.rowSpan;i++)rows.push(rows[i-1].nextElementSibling);
+        if(!categories.includes(category)){rows.forEach(row=>row.remove());continue;}
+        included++;
+        const note=document.createElement('small');note.textContent=category;first.append(note);
+      }
+      if(!included)return null;
+      const esc=facultyUnitsEscape;
+      return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IYA Faculty Units — Academic Year 2026–2027</title><style>@page{size:landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#182b38;margin:22px}h1{font-size:23px}p{line-height:1.5}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #c9c5bd;padding:7px;text-align:right;overflow-wrap:anywhere}th[scope=row],th[scope=rowgroup]{text-align:left}thead th{background:#e9e2d5;print-color-adjust:exact}thead{display:table-header-group}thead th:first-child{width:17%}thead th:nth-child(2){width:17%}th[rowspan]{background:#edf1f3;vertical-align:top;print-color-adjust:exact}small{display:block;font-size:9px;margin-top:4px}.faculty-year-total{font-weight:bold;background:#e6edf0;print-color-adjust:exact}.faculty-year-start>*{border-top:2px solid #8b8171}tr{break-inside:avoid}.faculty-course-assistant-total td{text-align:left;background:#f5efe2}.assistant-blank{display:block;min-height:16px;border-bottom:1px solid #998e7a;max-width:130px}.tools{padding:12px;background:#f5f1e9;margin-bottom:18px}button{padding:10px;cursor:pointer}@media print{body{margin:0}.tools{display:none}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${table.outerHTML}<p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected.</p></body></html>`;
+    }
+    document.getElementById('facultyYearPdfCreate').addEventListener('click',()=>{
+      const selected=[...document.querySelectorAll('[data-year-pdf-category]:checked')].map(box=>facultyYearPdfCategoryNames[Number(box.dataset.yearPdfCategory)]),status=document.getElementById('facultyYearPdfStatus');
+      if(!selected.length){status.textContent='Select at least one faculty category.';return;}
+      const html=facultyYearPrintReport(selected);
+      if(!html){status.textContent='The roster is still loading or no faculty match these categories. Please try again after the overview loads.';return;}
+      const report=window.open('','_blank');if(!report){status.textContent='Allow pop-ups for this dashboard to open the report.';return;}
+      report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent='Report opened. Select Print / Save PDF in the report.';
+    });
 </script></body>
 </html>
