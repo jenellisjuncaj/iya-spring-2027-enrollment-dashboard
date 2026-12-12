@@ -1504,6 +1504,21 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 .assistant-person{display:block;margin-top:6px;font-weight:600}.assistant-person small{display:block;font-weight:400;font-size:.75rem;color:#526675}.assistant-cost{display:block;font-size:1.05rem;margin:6px 0}.faculty-course-assistant-total td>small{display:block;font-size:.75rem;margin-top:4px}
 #facultyYearOverviewList .faculty-year-table{min-width:1640px}.allocated-assistant-expense{color:#9b1c24;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.assistant-allocation-details>summary{cursor:pointer;font-weight:650;min-height:44px;align-content:center;color:#294f64}.assistant-allocation-details p{font-size:.8rem;margin:8px 0;color:#526675}.assistant-detail-line{display:flex;justify-content:space-between;gap:20px;padding:7px 0;border-top:1px solid #e1daca}.assistant-detail-line small{display:block;font-size:.75rem;margin-top:3px}
 .student-worker-summary{margin-top:20px;padding:18px;border:1px solid #c8d5de;border-radius:8px;background:#fff}.student-worker-summary h4{margin:0 0 12px;font:700 1.05rem Arial,sans-serif}.student-worker-summary dl{margin:0}.student-worker-summary dl>div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #e0e6ea}.student-worker-summary dd{margin:0;min-width:130px;text-align:right}.student-worker-summary small{display:block;font-size:.78rem;color:#526675;margin-top:4px}.student-worker-summary .worker-expense-grand-total{font-weight:750;background:#edf3f6;padding:12px 8px}
+
+/* Each faculty row group reads as one card without breaking frozen columns. */
+#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{padding:15px 16px}
+#facultyYearOverviewList .faculty-year-table .faculty-year-start>*{border-top:18px solid #f0f3f5;box-shadow:inset 0 1px 0 #b8cad6}
+#facultyYearOverviewList .faculty-year-table th[rowspan]{border-left:4px solid #426d85;border-right:1px solid #c5d3dd;border-bottom:2px solid #b8cad6;border-radius:12px 0 0 12px;padding:22px 18px;background:#eaf1f5!important;box-shadow:inset 0 1px 0 #b8cad6;vertical-align:top}
+#facultyYearOverviewList .faculty-year-table .faculty-year-start>th[scope="row"]{padding-top:19px}
+#facultyYearOverviewList .faculty-year-table .faculty-year-start>td:last-child{border-radius:0 12px 0 0}
+#facultyYearOverviewList .faculty-year-table tbody tr>td:last-child{border-right:2px solid #b8cad6;padding-right:20px}
+#facultyYearOverviewList .faculty-year-table .faculty-year-total>*{border-bottom:2px solid #b8cad6;padding-top:17px;padding-bottom:17px}
+#facultyYearOverviewList .faculty-year-table .faculty-year-total>td:last-child{border-radius:0 0 12px 0}
+#facultyYearOverviewList .faculty-year-table .faculty-course-assistant-total td{padding:10px 16px}
+#facultyYearOverviewList .assistant-allocation-details{padding:4px 0}
+#facultyYearOverviewList .assistant-allocation-details>summary{padding:7px 0;line-height:1.5}
+#facultyYearOverviewList .assistant-detail-line{padding:10px 0}
+@media(max-width:650px){#facultyYearOverviewList .faculty-year-table th,#facultyYearOverviewList .faculty-year-table td{padding:12px}#facultyYearOverviewList .faculty-year-table th[rowspan]{padding:18px 12px}}
 </style>
 </head>
 <body>
