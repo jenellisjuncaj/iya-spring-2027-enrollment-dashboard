@@ -1419,6 +1419,9 @@
 
 #facultyYearOverviewList .faculty-year-table thead th.faculty-load-ratio-heading{width:190px;max-width:190px;white-space:normal;overflow-wrap:normal;line-height:1.4}
 .faculty-course-assistant-total{background:#f5efe2}.faculty-course-assistant-total td{text-align:left!important}.faculty-course-assistant-total td>span:first-child{display:block;font-size:.8rem}.assistant-blank{display:block;border-bottom:1px solid #998e7a;min-height:22px;margin-top:5px;max-width:150px}
+#facultyYearOverviewList thead button{font:inherit;font-weight:700;color:inherit;background:transparent;border:0;padding:0;text-align:inherit;white-space:normal;cursor:pointer;line-height:1.4;width:100%}#facultyYearOverviewList thead button:hover{text-decoration:underline}#facultyYearOverviewList thead button:focus-visible{outline:2px solid #990000;outline-offset:3px}
+
+#facultyYearOverviewList .faculty-year-table th.faculty-assistant-row-label{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
 </style>
 </head>
 <body>
@@ -13275,21 +13278,40 @@ window.excelFacilityMeetingData = [
     });
 
     const fallCourseAssistantFaculty = new Set(['Carsten Becker','John Bruneau','Stephen Child','Thomas Dadourian','Kia McCormick','Eric Quick','Tina Sharkey','Chris Swain','Doug Thomas']);
+    let facultyYearSort={key:'name',direction:1};
+    function facultyYearTotals(name,groups) {
+      return groups.filter(g=>g.name===name).reduce((t,g)=>({units:t.units+g.units,students:t.students+g.students,sections:t.sections+g.rows.length,creditHours:t.creditHours+g.creditHours,metricUnits:t.metricUnits+g.metricUnits}),{units:0,students:0,sections:0,creditHours:0,metricUnits:0});
+    }
+    function facultyYearSortHeadings() {
+      return '<thead><tr>'+[['name','Faculty'],[null,'Semester'],['units','Teaching units'],['students','Total students'],['sections','Sections'],['creditHours','Student credit hours'],['ratio','Student Credit Hours<br>per Teaching-Load Unit'],['tuition','Est. gross tuition value']].map(([key,label])=>{
+        if(!key)return '<th>Semester</th>';
+        const active=facultyYearSort.key===key,state=active?(facultyYearSort.direction===1?'ascending':'descending'):'none';
+        return `<th${key==='ratio'?' class="faculty-load-ratio-heading"':''} aria-sort="${state}"><button type="button" data-year-sort="${key}" aria-label="Sort ${label.replace('<br>',' ')} by academic year total ${active&&facultyYearSort.direction===1?'descending':'ascending'}">${label} <span aria-hidden="true">${active?(facultyYearSort.direction===1?'↑':'↓'):'↕'}</span></button></th>`;
+      }).join('')+'</tr></thead>';
+    }
+    document.getElementById('facultyYearOverviewList').addEventListener('click',event=>{
+      const button=event.target.closest('[data-year-sort]');if(!button)return;
+      const key=button.dataset.yearSort,top=button.getBoundingClientRect().top,wrap=document.querySelector('#facultyYearOverviewList .table-wrap'),left=wrap.scrollLeft;
+      facultyYearSort={key,direction:facultyYearSort.key===key?-facultyYearSort.direction:1};renderFacultyYearOverview();
+      const restored=document.querySelector(`[data-year-sort="${key}"]`);document.querySelector('#facultyYearOverviewList .table-wrap').scrollLeft=left;restored.focus({preventScroll:true});window.scrollBy({top:restored.getBoundingClientRect().top-top,left:0,behavior:'instant'});
+    });
     function renderFacultyYearOverview() {
       const target=document.getElementById('facultyYearOverviewList');
       const fallWindow=document.getElementById('fallFacultyRosterFrame').contentWindow;
       if(!fallWindow || typeof fallWindow.facultyUnitRows!=='function'){target.textContent='Loading Fall roster for comparison…';return;}
       const fall=fallWindow.facultyUnitRows(),spring=facultyUnitRows();
       const query=document.getElementById('facultyYearSearch').value.trim().toLowerCase();
-      const names=[...new Set([...fall,...spring].map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>a.split(' ').at(-1).localeCompare(b.split(' ').at(-1))||a.localeCompare(b));
+      const allGroups=[...fall,...spring];
+      const value=name=>{if(facultyYearSort.key==='name')return name;const t=facultyYearTotals(name,allGroups);if(facultyYearSort.key==='ratio')return t.metricUnits>0?t.creditHours/t.metricUnits:null;if(facultyYearSort.key==='tuition')return t.creditHours*FACULTY_TUITION_PER_UNIT;return t[facultyYearSort.key];};
+      const names=[...new Set(allGroups.map(g=>g.name))].filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;const delta=typeof av==='number'?av-bv: String(av??'').localeCompare(String(bv??''));return delta*facultyYearSort.direction||a.localeCompare(b);});
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-      const headers='<thead><tr><th>Faculty</th><th>Semester</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th class="faculty-load-ratio-heading">Student Credit Hours<br>per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr></thead>';
+      const headers=facultyYearSortHeadings();
       target.innerHTML='<div class="table-wrap"><table class="faculty-year-table">'+headers+'<tbody>'+names.map(name=>{
         const semesters=[['F26',fall.find(g=>g.name===name)],['S27',spring.find(g=>g.name===name)],['Su27',null]];
         const available=semesters.map(([,g])=>g).filter(Boolean);
         const total=available.reduce((sum,g)=>({units:sum.units+g.units,students:sum.students+g.students,sections:sum.sections+g.rows.length,creditHours:sum.creditHours+g.creditHours,metricUnits:sum.metricUnits+g.metricUnits,unknown:sum.unknown+g.unknown,metricUnknown:sum.metricUnknown+g.metricUnknown}),{units:0,students:0,sections:0,creditHours:0,metricUnits:0,unknown:0,metricUnknown:0});
-        const assistantRow=fallCourseAssistantFaculty.has(name)?'<tr class="faculty-course-assistant-total"><th scope="row">F26 Course Assistant Total</th><td colspan="3"><span>Number of course assistants</span><span class="assistant-blank" aria-label="Number of course assistants not provided">&nbsp;</span></td><td colspan="3"><span>Course assistant cost</span><span class="assistant-blank" aria-label="Course assistant cost not provided">&nbsp;</span></td></tr>':'';
-        const rows=semesters.map(([term,g],i)=>`<tr class="${i===0?'faculty-year-start':''}">${i===0?`<th rowspan="${assistantRow?5:4}" scope="rowgroup">${esc(name)}</th>`:''}<th scope="row">${term}</th>${g?`<td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td>`:`<td colspan="6">${term==='Su27'?'Awaiting data':'No loaded assignments'}</td>`}</tr>${term==='F26'?assistantRow:''}`).join('');
+        const assistantRow=fallCourseAssistantFaculty.has(name)?'<tr class="faculty-course-assistant-total"><th scope="row" class="faculty-assistant-row-label">F26 Course<br>Assistant Total</th><td colspan="3"><span>Number of course assistants</span><span class="assistant-blank" aria-label="Number of course assistants not provided">&nbsp;</span></td><td colspan="3"><span>Course assistant cost</span><span class="assistant-blank" aria-label="Course assistant cost not provided">&nbsp;</span></td></tr>':'';
+        const rows=semesters.map(([term,g],i)=>`<tr class="${i===0?'faculty-year-start':''}">${i===0?`<th rowspan="${assistantRow?5:4}" scope="rowgroup">${esc(name)}</th>`:''}<th scope="row">${term}</th>${g?`<td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td>`:`<td colspan="6">${term==='Su27'?'':'No loaded assignments'}</td>`}</tr>${term==='F26'?assistantRow:''}`).join('');
         return rows+`<tr class="faculty-year-total"><th scope="row">Academic Year Total</th><td>${fmt(total.units)}${total.unknown?'*':''}</td><td>${fmt(total.students)}</td><td>${total.sections}</td><td>${fmt(total.creditHours)}${total.metricUnknown?'*':''}</td><td>${total.metricUnits>0?fmt(total.creditHours/total.metricUnits):'N/A'}</td><td>${money(total.creditHours*FACULTY_TUITION_PER_UNIT)}${total.metricUnknown?'*':''}</td></tr>`;
       }).join('')+'</tbody></table></div>';
       if(!names.length)target.textContent='No faculty match your search.';
@@ -13316,6 +13338,7 @@ window.excelFacilityMeetingData = [
         table=document.querySelector('#facultyYearOverviewList table')?.cloneNode(true);
       } finally {search.value=saved;renderFacultyYearOverview();}
       if(!table)return null;
+      for(const button of table.querySelectorAll('[data-year-sort]'))button.replaceWith(document.createTextNode(button.textContent.replace(/[↑↓↕]/g,'').trim()));
       let included=0;
       for(const first of [...table.querySelectorAll('th[rowspan]')]) {
         const category=facultyRosterCategory(first.textContent);
