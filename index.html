@@ -12299,9 +12299,9 @@ window.excelFacilityMeetingData = [
       }
     }
     function researchInstructorNote(item) {
-      const showInstructor = sectionInstructorOverrides[String(item.section)] || courseInstructorOverrides[instructorCourseCode(item)] ||
-        (/^IDSN\s+590(?=\s|$)/.test(item.course) && researchInstructors[String(item.section)]);
-      return showInstructor ? `<small class="research-instructor">Instructor: ${item.instructor}</small>` : "";
+      const instructor = String(item.instructor || "").trim();
+      const label = instructor && !/^(tbd|tba|none|null|undefined)$/i.test(instructor) ? instructor : "Not assigned";
+      return `<small class="research-instructor">Instructor: ${escapeHeatmapText(label)}</small>`;
     }
 
     function courseAnnotation(item) {
