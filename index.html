@@ -13699,7 +13699,10 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       }
       if(!included)return null;
       const facultyPageTables=[...table.querySelectorAll('th[rowspan]')].map(first=>{
-        const pageTable=table.cloneNode(false);pageTable.append(table.querySelector('thead').cloneNode(true));
+        const pageTable=table.cloneNode(false);
+        const columns=document.createElement('colgroup');
+        [10,10,24,7,5,9,12,11,12].forEach(width=>{const column=document.createElement('col');column.style.width=width+'%';columns.append(column);});
+        pageTable.append(columns,table.querySelector('thead').cloneNode(true));
         const body=document.createElement('tbody');let row=first.parentElement;
         for(let i=0;i<first.rowSpan;i++){body.append(row.cloneNode(true));row=row.nextElementSibling;}
         pageTable.append(body);return '<section class="faculty-print-page">'+pageTable.outerHTML+'</section>';
@@ -13724,7 +13727,18 @@ details{min-width:0!important;max-width:100%!important;white-space:normal!import
 .allocated-assistant-expense{white-space:normal!important}
 thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid;page-break-inside:avoid}h2,h3{break-after:avoid}section{break-inside:auto}
 @media print{body{margin:0!important}th,td{font-size:9px!important}a{overflow-wrap:anywhere}.tools{display:none!important}}
-@media print{.faculty-print-page + .faculty-print-page{break-before:page;page-break-before:always}.faculty-print-page{break-inside:auto}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${facultyPageTables}<h2>Course assistant expense recorded through October 2026</h2><p><strong>Total recorded expense${allCategories?'':' for selected faculty'}: <span class="allocated-assistant-expense">(${expenseText})</span></strong><br>Selected highlighted payroll amounts through October 2026.<br>Approved student worker budget: ____________________</p><p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected. Allocated assistant expense includes highlighted payroll amounts through October 2026 only. Blank expenses are unknown, not zero; annual recorded expenses currently include Fall amounts only.</p></body></html>`;
+@media print{.faculty-print-page + .faculty-print-page{break-before:page;page-break-before:always}.faculty-print-page{break-inside:auto}}
+/* Reserve space for the teaching-load explanation rather than empty name columns. */
+.faculty-print-page table{table-layout:fixed!important}
+.faculty-print-page thead th{width:auto!important;padding:10px 7px!important;height:auto!important;font-size:10px;line-height:1.45!important}
+.faculty-print-page tbody th,.faculty-print-page tbody td{padding:10px 7px!important;line-height:1.45!important}
+.faculty-print-page th[rowspan]{vertical-align:top!important;padding-top:16px!important}
+.faculty-print-page .faculty-coteaching-note{margin:8px 0!important;max-width:100%!important;width:100%;font-size:10px;line-height:1.45!important}
+.faculty-print-page .faculty-coteaching-note summary{padding:3px 0!important;font-size:10px;line-height:1.45!important}
+.faculty-print-page .faculty-coteaching-note small{font-size:9px!important;line-height:1.45!important;margin:7px 0!important}
+.faculty-print-page .assistant-allocation-details{margin:0!important;line-height:1.45!important}
+@media print{.faculty-print-page th,.faculty-print-page td{font-size:9px!important}.faculty-print-page .faculty-coteaching-note small{font-size:9px!important}}
+</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${facultyPageTables}<h2>Course assistant expense recorded through October 2026</h2><p><strong>Total recorded expense${allCategories?'':' for selected faculty'}: <span class="allocated-assistant-expense">(${expenseText})</span></strong><br>Selected highlighted payroll amounts through October 2026.<br>Approved student worker budget: ____________________</p><p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected. Allocated assistant expense includes highlighted payroll amounts through October 2026 only. Blank expenses are unknown, not zero; annual recorded expenses currently include Fall amounts only.</p></body></html>`;
     }
     document.getElementById('facultyYearPdfCreate').addEventListener('click',()=>{
       const selected=[...document.querySelectorAll('[data-year-pdf-category]:checked')].map(box=>facultyYearPdfCategoryNames[Number(box.dataset.yearPdfCategory)]),status=document.getElementById('facultyYearPdfStatus');
