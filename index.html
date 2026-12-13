@@ -1659,7 +1659,7 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyYearOverviewList .faculty-course-assistant-total td,#facultyYearOverviewList .faculty-spring-assistant-request td{padding:20px!important;vertical-align:middle!important}
 #facultyYearOverviewList .faculty-course-assistant-total .assistant-allocation-details,#facultyYearOverviewList .faculty-spring-assistant-request .assistant-allocation-details{width:calc(var(--teaching-column-width,260px) - 40px);max-width:calc(var(--teaching-column-width,260px) - 40px)!important;margin:0!important;padding:0 4px;text-align:center;line-height:1.55}
 #facultyYearOverviewList .assistant-allocation-details summary{padding:12px 0!important;text-align:center;white-space:normal!important;overflow-wrap:anywhere;line-height:1.55}
-</style><style>.ca-individual-pdf-controls{padding:16px 20px;margin:16px 0;border:1px solid #b8ceda;border-radius:8px;background:#f4f8fb}.ca-individual-pdf-controls legend{font-weight:700;padding:0 6px}.ca-individual-pdf-controls label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px}.ca-individual-pdf-controls select{padding:10px;max-width:100%;font:inherit}.ca-people-options{max-height:280px;overflow:auto;margin-top:12px}.ca-people-options input{width:19px;height:19px;accent-color:#245e80}.ca-people-options[hidden],.ca-full-pdf-categories[hidden]{display:none!important}.faculty-card-print-tools{padding:14px 0;line-height:1.5}.faculty-card-print-tools button{padding:12px 18px;background:#193e50;color:white;border:1px solid #193e50;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}.faculty-card-print-tools p{font-size:14px;margin:10px 0}.faculty-card-print-tools [role=status]{display:block;margin-top:8px}.faculty-card-print-tools button:focus-visible,.ca-individual-pdf-controls input:focus-visible{outline:3px solid #31718c;outline-offset:3px}</style></head>
+</style><style>.ca-individual-pdf-controls{padding:16px 20px;margin:16px 0;border:1px solid #b8ceda;border-radius:8px;background:#f4f8fb}.ca-individual-pdf-controls legend{font-weight:700;padding:0 6px}.ca-individual-pdf-controls label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px}.ca-individual-pdf-controls select{padding:10px;max-width:100%;font:inherit}.ca-people-options{max-height:280px;overflow:auto;margin-top:12px}.ca-people-options input{width:19px;height:19px;accent-color:#245e80}.ca-people-options[hidden],.ca-full-pdf-categories[hidden]{display:none!important}.faculty-card-print-tools{padding:14px 0;line-height:1.5}.faculty-card-print-tools button{padding:12px 18px;background:#193e50;color:white;border:1px solid #193e50;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}.faculty-card-print-tools p{font-size:14px;margin:10px 0}.faculty-card-print-tools [role=status]{display:block;margin-top:8px}.faculty-card-print-tools button:focus-visible,.ca-individual-pdf-controls input:focus-visible{outline:3px solid #31718c;outline-offset:3px}</style><style>.semester-card-print-toolbar{padding:8px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.semester-card-print-toolbar button{padding:12px 18px;border:1px solid #193e50;border-radius:6px;background:#193e50;color:#fff;font:inherit;font-weight:600;cursor:pointer}.semester-card-print-toolbar button:focus-visible{outline:3px solid #31718c;outline-offset:3px}.semester-card-print-toolbar [role=status]{font-size:14px}</style></head>
 <body>
   <header>
     <div class="wrap hero">
@@ -3209,7 +3209,7 @@ body{background:#f6f2e9!important;margin:0!important}body&gt;header,body&gt;foot
 #facultyAssistantHiring .table-wrap:focus-visible{outline:3px solid #245e80;outline-offset:-3px;border-radius:4px}
 #facultyAssistantHiring .ca-planning-table tbody tr:hover td{box-shadow:inset 0 0 0 9999px #245e8009}
 @media(max-width:700px){#facultyAssistantHiring .ca-planning-table th,#facultyAssistantHiring .ca-planning-table td{padding:14px 12px!important}}
- .faculty-unit-body table th,.faculty-unit-body table td{white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}.faculty-unit-body table th button{max-width:100%;white-space:normal!important}&lt;/style&gt;&lt;/head&gt;
+ .faculty-unit-body table th,.faculty-unit-body table td{white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}.faculty-unit-body table th button{max-width:100%;white-space:normal!important}&lt;/style&gt;&lt;style&gt;.semester-card-print-toolbar{padding:8px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.semester-card-print-toolbar button{padding:12px 18px;border:1px solid #193e50;border-radius:6px;background:#193e50;color:#fff;font:inherit;font-weight:600;cursor:pointer}.semester-card-print-toolbar button:focus-visible{outline:3px solid #31718c;outline-offset:3px}.semester-card-print-toolbar [role=status]{font-size:14px}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;header&gt;
     &lt;div class=&quot;wrap hero&quot;&gt;
@@ -12069,10 +12069,10 @@ window.excelFacilityMeetingData = [
       const boxes=[...document.querySelectorAll(&#x27;[data-pdf-category]&#x27;)],count=boxes.filter(b=&gt;b.checked).length,all=document.getElementById(&#x27;facultyPdfAll&#x27;);
       all.checked=count===boxes.length;all.indeterminate=count&gt;0&amp;&amp;count&lt;boxes.length;
     });
-    function facultyPdfReport(categories,includeCourses) {
+    function facultyPdfReport(categories,includeCourses,facultyNames=null) {
       const esc=facultyUnitsEscape,fmt=n=&gt;n.toLocaleString(&#x27;en-US&#x27;,{maximumFractionDigits:2}),money=n=&gt;n.toLocaleString(&#x27;en-US&#x27;,{style:&#x27;currency&#x27;,currency:&#x27;USD&#x27;,maximumFractionDigits:0});
       const ratio=(hours,units)=&gt;units&gt;0?fmt(hours/units):&#x27;N/A&#x27;;
-      const groups=facultyUnitRows().filter(g=&gt;categories.includes(facultyRosterCategory(g.name)));
+      const groups=facultyUnitRows().filter(g=&gt;categories.includes(facultyRosterCategory(g.name))&amp;&amp;(!facultyNames||facultyNames.includes(g.name)));
       const headings=&#x27;&lt;tr&gt;&lt;th&gt;Faculty&lt;/th&gt;&lt;th&gt;Teaching units&lt;/th&gt;&lt;th&gt;Total students&lt;/th&gt;&lt;th&gt;Sections&lt;/th&gt;&lt;th&gt;Student credit hours&lt;/th&gt;&lt;th&gt;Student Credit Hours per Teaching-Load Unit&lt;/th&gt;&lt;th&gt;Est. gross tuition value&lt;/th&gt;&lt;/tr&gt;&#x27;;
       const content=categories.map(category=&gt;{
         const rows=groups.filter(g=&gt;facultyRosterCategory(g.name)===category).sort(facultyRosterCompare);if(!rows.length)return &#x27;&#x27;;
@@ -12128,6 +12128,24 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,facultyRenderBeforeColumnOrder);
     document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
     arrangeFacultyCourseColumns();
+
+    function ensureIndividualSemesterPrintButtons(){
+      for(const item of document.querySelectorAll(&#x27;#facultyUnitsList .faculty-unit-item&#x27;)){
+        const body=item.querySelector(&#x27;.faculty-unit-body&#x27;);if(!body||body.querySelector(&#x27;[data-semester-card-print]&#x27;))continue;
+        const name=item.querySelector(&#x27;.faculty-unit-name&#x27;)?.firstChild.textContent.trim();if(!name)continue;
+        const toolbar=document.createElement(&#x27;div&#x27;);toolbar.className=&#x27;semester-card-print-toolbar&#x27;;
+        const button=document.createElement(&#x27;button&#x27;);button.type=&#x27;button&#x27;;button.dataset.semesterCardPrint=name;button.textContent=&#x27;Print / Save this faculty load card&#x27;;
+        const status=document.createElement(&#x27;span&#x27;);status.setAttribute(&#x27;role&#x27;,&#x27;status&#x27;);toolbar.append(button,status);body.prepend(toolbar);
+      }
+    }
+    document.getElementById(&#x27;facultyUnitsList&#x27;).addEventListener(&#x27;click&#x27;,event=&gt;{
+      const button=event.target.closest(&#x27;[data-semester-card-print]&#x27;);if(!button)return;event.stopPropagation();
+      const name=button.dataset.semesterCardPrint,html=facultyPdfReport([facultyRosterCategory(name)],true,[name]);
+      const report=window.open(&#x27;&#x27;,&#x27;_blank&#x27;);if(!report){button.nextElementSibling.textContent=&#x27;Allow pop-ups to open the faculty load card.&#x27;;return;}
+      report.opener=null;report.document.open();report.document.write(html);report.document.close();button.nextElementSibling.textContent=&#x27;Load card opened for &#x27;+name+&#x27;.&#x27;;
+    });
+    ensureIndividualSemesterPrintButtons();
+    new MutationObserver(ensureIndividualSemesterPrintButtons).observe(document.getElementById(&#x27;facultyUnitsList&#x27;),{childList:true,subtree:true});
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -13543,10 +13561,10 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const boxes=[...document.querySelectorAll('[data-pdf-category]')],count=boxes.filter(b=>b.checked).length,all=document.getElementById('facultyPdfAll');
       all.checked=count===boxes.length;all.indeterminate=count>0&&count<boxes.length;
     });
-    function facultyPdfReport(categories,includeCourses) {
+    function facultyPdfReport(categories,includeCourses,facultyNames=null) {
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
       const ratio=(hours,units)=>units>0?fmt(hours/units):'N/A';
-      const groups=facultyUnitRows().filter(g=>categories.includes(facultyRosterCategory(g.name)));
+      const groups=facultyUnitRows().filter(g=>categories.includes(facultyRosterCategory(g.name))&&(!facultyNames||facultyNames.includes(g.name)));
       const headings='<tr><th>Faculty</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th><th>Projected Spring assistant expense</th></tr>';
       const content=categories.map(category=>{
         const rows=groups.filter(g=>facultyRosterCategory(g.name)===category).sort(facultyRosterCompare);if(!rows.length)return '';
@@ -13678,6 +13696,12 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
         const note=document.createElement('small');note.textContent=category;first.append(note);
       }
       if(!included)return null;
+      const facultyPageTables=[...table.querySelectorAll('th[rowspan]')].map(first=>{
+        const pageTable=table.cloneNode(false);pageTable.append(table.querySelector('thead').cloneNode(true));
+        const body=document.createElement('tbody');let row=first.parentElement;
+        for(let i=0;i<first.rowSpan;i++){body.append(row.cloneNode(true));row=row.nextElementSibling;}
+        pageTable.append(body);return '<section class="faculty-print-page">'+pageTable.outerHTML+'</section>';
+      }).join('');
       const selectedNames=[...table.querySelectorAll('th[rowspan]')].map(cell=>cell.firstChild.textContent);
       const allocatedCents=selectedNames.reduce((sum,name)=>sum+(fallCourseAssistantCosts[name]||[]).reduce((n,row)=>n+row.costCents,0),0);
       const allCategories=categories.length===facultyYearPdfCategoryNames.length;
@@ -13698,7 +13722,7 @@ details{min-width:0!important;max-width:100%!important;white-space:normal!import
 .allocated-assistant-expense{white-space:normal!important}
 thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid;page-break-inside:avoid}h2,h3{break-after:avoid}section{break-inside:auto}
 @media print{body{margin:0!important}th,td{font-size:9px!important}a{overflow-wrap:anywhere}.tools{display:none!important}}
-</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${table.outerHTML}<h2>Course assistant expense recorded through October 2026</h2><p><strong>Total recorded expense${allCategories?'':' for selected faculty'}: <span class="allocated-assistant-expense">(${expenseText})</span></strong><br>Selected highlighted payroll amounts through October 2026.<br>Approved student worker budget: ____________________</p><p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected. Allocated assistant expense includes highlighted payroll amounts through October 2026 only. Blank expenses are unknown, not zero; annual recorded expenses currently include Fall amounts only.</p></body></html>`;
+@media print{.faculty-print-page + .faculty-print-page{break-before:page;page-break-before:always}.faculty-print-page{break-inside:auto}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${facultyPageTables}<h2>Course assistant expense recorded through October 2026</h2><p><strong>Total recorded expense${allCategories?'':' for selected faculty'}: <span class="allocated-assistant-expense">(${expenseText})</span></strong><br>Selected highlighted payroll amounts through October 2026.<br>Approved student worker budget: ____________________</p><p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected. Allocated assistant expense includes highlighted payroll amounts through October 2026 only. Blank expenses are unknown, not zero; annual recorded expenses currently include Fall amounts only.</p></body></html>`;
     }
     document.getElementById('facultyYearPdfCreate').addEventListener('click',()=>{
       const selected=[...document.querySelectorAll('[data-year-pdf-category]:checked')].map(box=>facultyYearPdfCategoryNames[Number(box.dataset.yearPdfCategory)]),status=document.getElementById('facultyYearPdfStatus');
@@ -13835,7 +13859,7 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     document.getElementById('facultyUnitsSearch').removeEventListener('input',renderSpringBeforeComments);
     document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
     const springPdfBeforeComments=facultyPdfReport;
-    facultyPdfReport=function(categories,includeCourses){let html=springPdfBeforeComments(categories,includeCourses);const names=Object.keys(springFacultyRequestComments).filter(name=>categories.includes(facultyRosterCategory(name)));const comments=names.map(name=>`<section><h3>${facultyUnitsEscape(name)} — faculty request comments</h3>${springFacultyCommentsHtml(name).replace('<details class="spring-faculty-comments">','<details class="spring-faculty-comments" open>')}</section>`).join('');return html.replace('</body>',comments+'</body>');};
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){let html=springPdfBeforeComments(categories,includeCourses,facultyNames);const names=Object.keys(springFacultyRequestComments).filter(name=>categories.includes(facultyRosterCategory(name))&&(!facultyNames||facultyNames.includes(name)));const comments=names.map(name=>`<section><h3>${facultyUnitsEscape(name)} — faculty request comments</h3>${springFacultyCommentsHtml(name).replace('<details class="spring-faculty-comments">','<details class="spring-faculty-comments" open>')}</section>`).join('');return html.replace('</body>',comments+'</body>');};
     const renderCaBeforeComments=renderCaPlanning;
     renderCaPlanning=function(){renderCaBeforeComments();const table=document.querySelector('#caSpringPlanningTable table');if(!table)return;const th=document.createElement('th');th.textContent='Faculty comments';table.querySelector('thead tr').append(th);for(const row of table.querySelectorAll('tbody tr')){const faculty=row.children[0].textContent.split(' / '),section=row.children[2].textContent;const texts=[...new Set(faculty.flatMap(name=>(springFacultyRequestComments[name]||[]).filter(entry=>entry.courses.some(course=>course.split('|')[1]?.trim()===section)).map(entry=>entry.text)))];const td=document.createElement('td');td.className='faculty-comment-text';if(texts.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Read faculty comments';details.append(summary);for(const text of texts){const para=document.createElement('p');para.textContent=text;details.append(para);}td.append(details);}row.append(td);}};
     renderFacultyUnits();renderCaPlanning();
@@ -14028,5 +14052,23 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const html=facultyYearPrintReport(facultyYearPdfCategoryNames,names);if(!html){status.textContent='The faculty data is loading. Please try again.';return;}
       const report=window.open('','_blank');if(!report){status.textContent='Allow pop-ups to open the faculty card report.';return;}report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent=names.length+' faculty card(s) included.';
     });
+
+    function ensureIndividualSemesterPrintButtons(){
+      for(const item of document.querySelectorAll('#facultyUnitsList .faculty-unit-item')){
+        const body=item.querySelector('.faculty-unit-body');if(!body||body.querySelector('[data-semester-card-print]'))continue;
+        const name=item.querySelector('.faculty-unit-name')?.firstChild.textContent.trim();if(!name)continue;
+        const toolbar=document.createElement('div');toolbar.className='semester-card-print-toolbar';
+        const button=document.createElement('button');button.type='button';button.dataset.semesterCardPrint=name;button.textContent='Print / Save this faculty load card';
+        const status=document.createElement('span');status.setAttribute('role','status');toolbar.append(button,status);body.prepend(toolbar);
+      }
+    }
+    document.getElementById('facultyUnitsList').addEventListener('click',event=>{
+      const button=event.target.closest('[data-semester-card-print]');if(!button)return;event.stopPropagation();
+      const name=button.dataset.semesterCardPrint,html=facultyPdfReport([facultyRosterCategory(name)],true,[name]);
+      const report=window.open('','_blank');if(!report){button.nextElementSibling.textContent='Allow pop-ups to open the faculty load card.';return;}
+      report.opener=null;report.document.open();report.document.write(html);report.document.close();button.nextElementSibling.textContent='Load card opened for '+name+'.';
+    });
+    ensureIndividualSemesterPrintButtons();
+    new MutationObserver(ensureIndividualSemesterPrintButtons).observe(document.getElementById('facultyUnitsList'),{childList:true,subtree:true});
 </script></body>
 </html>
