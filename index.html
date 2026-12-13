@@ -1530,6 +1530,12 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyAssistantHiring .faculty-nav-badge{background:#193c50!important;color:#fff!important;border-color:#193c50!important}
 .ca-planning-panel{padding:16px}.ca-term-panel{border:1px solid #c8d6df;border-radius:8px;margin:12px 0;background:#fff}.ca-term-panel>summary{padding:16px;font:700 1rem Arial,sans-serif;color:#254c62;cursor:pointer;min-height:48px}.ca-term-panel>div,.ca-term-panel>p{margin:12px}.ca-planning-table{width:100%;min-width:1250px;border-collapse:collapse;font:400 .9rem/1.5 Arial,sans-serif}.ca-planning-table th,.ca-planning-table td{padding:12px;text-align:left;border-bottom:1px solid #dce3e7;white-space:normal;min-width:110px;vertical-align:top}.ca-planning-table th{background:#e7eef2;color:#203f52}.ca-planning-table button{font:inherit;font-weight:700;white-space:normal;background:transparent;border:0;color:inherit;min-height:44px;text-align:left;cursor:pointer}.ca-planning-table th:nth-child(2){min-width:230px}.ca-planning-table tr:nth-child(even){background:#f7fafb}.ca-planning-count{font-weight:650}.ca-planning-count .assistant-blank{display:inline-block;width:120px}.ca-planning-table button:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
 .spring-faculty-comments{margin:12px 0 18px;padding:12px 16px;border:1px solid #c9d7df;border-radius:8px;background:#f0f6f9}.spring-faculty-comments>summary{font-weight:700;min-height:44px;align-content:center;cursor:pointer;color:#244f65}.spring-faculty-comments article+article{border-top:1px solid #ccd9e1;margin-top:12px;padding-top:8px}.faculty-comment-course{font-size:.8rem;color:#526675;line-height:1.5}.faculty-comment-text{white-space:pre-wrap;line-height:1.6;margin-top:8px}.ca-planning-table td.faculty-comment-text{min-width:260px}
+
+/* A consistent focal column, without implying a performance rating. */
+#facultyAssistantHiring .ca-planning-table th.leadership-load-metric-header,#facultyUnitsList table th.leadership-load-metric-header{min-width:210px;width:210px;max-width:230px;padding:20px 22px!important;background:#193c50!important;color:#fff!important;border-left:2px solid #557c91;border-right:2px solid #557c91;vertical-align:middle}
+#facultyAssistantHiring .leadership-load-metric-header button{color:#fff;line-height:1.5;font-size:.95rem;white-space:normal}
+#facultyAssistantHiring .ca-planning-table td.leadership-load-metric-value,#facultyUnitsList table td.leadership-load-metric-value{min-width:210px;padding:20px 24px!important;background:#edf4f8!important;color:#173f55;font-weight:750;font-size:1.15rem;text-align:center;border-left:2px solid #c0d2df;border-right:2px solid #c0d2df;font-variant-numeric:tabular-nums;vertical-align:middle}
+#facultyAssistantHiring .leadership-load-metric-header button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -13572,8 +13578,8 @@ window.excelFacilityMeetingData = [
     }
     function renderCaPlanning(){
       const spring=caSpringPlanningRows();
-      document.getElementById('caSpringPlanningTable').innerHTML=`<p class="ca-planning-count">${spring.length} requested positions across ${spring.length} distinct course sections · projected total: <span class="assistant-blank" aria-label="Projected total not provided">&nbsp;</span></p>`+caPlanningTable('spring',spring,[['faculty','Faculty'],['course','Course / class name'],['section','Section'],['candidate','Proposed assistants'],['positions','Requested positions'],['enrolled','Enrolled students'],['units','Allocated teaching units'],['sch','Attributed student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['projected','Projected cost'],['status','Status']]);
-      document.getElementById('caFallPlanningTable').innerHTML=caPlanningTable('fall',caFallPlanningRows(),[['faculty','Faculty'],['candidate','Course assistant'],['courses','Faculty course context'],['ratio','Faculty Student Credit Hours per Teaching-Load Unit'],['expense','Recorded allocated expense'],['projected','Projected cost'],['status','Status']]);
+      document.getElementById('caSpringPlanningTable').innerHTML=`<p class="ca-planning-count">${spring.length} requested positions across ${spring.length} distinct course sections · projected total: <span class="assistant-blank" aria-label="Projected total not provided">&nbsp;</span></p>`+caPlanningTable('spring',spring,[['faculty','Faculty'],['course','Course / class name'],['section','Section'],['candidate','Proposed assistants'],['positions','Requested positions'],['enrolled','Enrolled students'],['units','Allocated teaching units'],['sch','Attributed student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['projected','Projected cost']]);
+      document.getElementById('caFallPlanningTable').innerHTML=caPlanningTable('fall',caFallPlanningRows(),[['faculty','Faculty'],['candidate','Course assistant'],['courses','Faculty course context'],['ratio','Faculty Student Credit Hours per Teaching-Load Unit'],['expense','Recorded allocated expense'],['projected','Projected cost']]);
       document.getElementById('caSummerPlanningTable').innerHTML='<div class="table-wrap"><table class="ca-planning-table"><thead><tr><th>Faculty</th><th>Course / section</th><th>Proposed assistant</th><th>Requested positions</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Projected cost</th></tr></thead><tbody><tr><td colspan="6">No Summer 2027 requests have been provided.</td></tr></tbody></table></div>';
     }
     document.getElementById('facultyAssistantHiring').addEventListener('click',event=>{
@@ -13597,5 +13603,24 @@ window.excelFacilityMeetingData = [
     const renderCaBeforeComments=renderCaPlanning;
     renderCaPlanning=function(){renderCaBeforeComments();const table=document.querySelector('#caSpringPlanningTable table');if(!table)return;const th=document.createElement('th');th.textContent='Faculty comments';table.querySelector('thead tr').append(th);for(const row of table.querySelectorAll('tbody tr')){const faculty=row.children[0].textContent.split(' / '),section=row.children[2].textContent;const texts=[...new Set(faculty.flatMap(name=>(springFacultyRequestComments[name]||[]).filter(entry=>entry.courses.some(course=>course.split('|')[1]?.trim()===section)).map(entry=>entry.text)))];const td=document.createElement('td');td.className='faculty-comment-text';if(texts.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Read faculty comments';details.append(summary);for(const text of texts){const para=document.createElement('p');para.textContent=text;details.append(para);}td.append(details);}row.append(td);}};
     renderFacultyUnits();renderCaPlanning();
+
+    function emphasizeCourseLoadMetric(){
+      for(const table of document.querySelectorAll('#facultyAssistantHiring table,#facultyUnitsList .faculty-unit-body table')){
+        const headers=[...table.querySelectorAll('thead tr:first-child>th')];
+        const index=headers.findIndex(h=>/credit\s*hours\s*per\s*teaching[\s-]*load\s*unit/i.test(h.textContent.replace(/\s+/g,' ')));
+        if(index<0)continue;headers[index].classList.add('leadership-load-metric-header');
+        for(const row of table.querySelectorAll('tbody tr,tfoot tr')){
+          if([...row.children].some(c=>c.colSpan>1))continue;
+          row.children[index]?.classList.add('leadership-load-metric-value');
+        }
+      }
+    }
+    const facultyRenderBeforeMetricEmphasis=renderFacultyUnits;
+    renderFacultyUnits=function(){facultyRenderBeforeMetricEmphasis();emphasizeCourseLoadMetric();};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',facultyRenderBeforeMetricEmphasis);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    const hiringRenderBeforeMetricEmphasis=renderCaPlanning;
+    renderCaPlanning=function(){hiringRenderBeforeMetricEmphasis();emphasizeCourseLoadMetric();};
+    emphasizeCourseLoadMetric();
 </script></body>
 </html>
