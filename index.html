@@ -1745,6 +1745,25 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 /* Shorter KPI cards and a cooler, compact program comparison. */
 .executive-metric{padding:14px}.executive-metric h4{min-height:0;margin-bottom:10px;font-size:14px}.executive-metric>strong{font-size:30px}.executive-metric p{margin-top:8px;font-size:12px}.executive-attention{padding:14px;margin-top:14px}.executive-status{padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;background:#f2f7fa}.executive-status strong{font-size:23px;margin:0;grid-column:2;grid-row:1}.executive-status>span{align-self:center;font-size:13px}.executive-status small{grid-column:1/-1;font-size:11px}.combined-program-summary{margin-top:20px}.combined-program-summary>h2{font-size:20px;margin-bottom:6px}.combined-program-summary>p{margin-top:0;font-size:13px}.combined-program-summary .panel{padding:0;box-shadow:none;background:#fff}.combined-program-summary .table-wrap{border:1px solid #bed0dd;border-radius:7px}.combined-program-summary table thead th{background:#234d63!important;color:#fff!important;font-size:12px;text-transform:none!important;letter-spacing:0!important;padding:10px 12px!important;line-height:1.4}.combined-program-summary table thead button{color:#fff!important;font-size:12px!important;min-height:32px;background:transparent!important}.combined-program-summary table thead .sort-label,.combined-program-summary table thead span{color:#e3eef4!important}.combined-program-summary tbody td{padding:10px 12px!important;background:#fff;font-size:14px;line-height:1.5;border-color:#d5e1e8}.combined-program-summary tbody tr:nth-child(even) td{background:#eef5f9}.combined-program-summary tbody td:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}.combined-program-summary tbody td:first-child{font-weight:500;color:#234d63}.combined-program-summary .faculty-unit-note{font-size:12px}
 @media(max-width:1000px){.capacity-view-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.capacity-executive-list{grid-template-columns:1fr}.capacity-view-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.capacity-filter-tools{display:grid;grid-template-columns:1fr}.capacity-filter-tools input{width:100%}.capacity-course-top h5{font-size:15px}}
+</style><style>.capacity-print-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 14px;margin:0 0 16px;background:#f2f7fa;border:1px solid #d0dfe8;border-radius:7px}.capacity-print-toolbar label{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;font-weight:600}.capacity-print-toolbar select{min-height:44px;padding:9px 12px;border:1px solid #a4bdcc;border-radius:6px;background:white;color:#203d4e;font:inherit;font-weight:400;max-width:100%}.capacity-print-toolbar button{background:#193e50;color:white;border:1px solid #193e50;font-weight:600}.capacity-print-hint{flex:1 1 250px;margin:0;font-size:12px;color:#486171;line-height:1.5}.capacity-print-status{flex-basis:100%;font-size:13px}.capacity-print-status:empty{display:none}@media(max-width:600px){.capacity-print-toolbar{align-items:stretch}.capacity-print-toolbar label{width:100%}.capacity-print-toolbar select{width:100%}.capacity-print-toolbar button{width:100%}}</style><style>
+.combined-program-summary .sort-button,.combined-program-summary .sort-button:hover,.combined-program-summary .sort-button:focus-visible{color:#fff!important;opacity:1}
+.combined-program-summary .sort-button::after{content:" ↕";color:#fff!important;font-size:14px;font-weight:600;opacity:1;margin-left:5px}
+.combined-program-summary th[aria-sort="ascending"] .sort-button::after{content:" ↑"}
+.combined-program-summary th[aria-sort="descending"] .sort-button::after{content:" ↓"}
+.combined-program-summary .sort-button:hover{background:#315e75!important;border-radius:4px}
+.combined-program-summary .sort-button:focus-visible{outline:3px solid #fff!important;outline-offset:2px;border-radius:4px;background:#315e75!important}
+@media print{.combined-program-summary .sort-button::after{content:""}}
+</style><style>
+.accessible-sort-control,.accessible-sort-control:hover,.accessible-sort-control:focus-visible{color:var(--accessible-sort-color,#193e50)!important;opacity:1!important}
+.accessible-sort-control span,.accessible-sort-control small{color:var(--accessible-sort-color,#193e50)!important;opacity:1!important}
+.sort-button.accessible-sort-control::after{content:" ↕";color:var(--accessible-sort-color,#193e50)!important;opacity:1!important;font-size:14px;font-weight:700;margin-left:6px}
+th[aria-sort="ascending"] .sort-button.accessible-sort-control::after{content:" ↑"}
+th[aria-sort="descending"] .sort-button.accessible-sort-control::after{content:" ↓"}
+.accessible-sort-control:focus-visible{outline:3px solid var(--accessible-sort-focus,#245e80)!important;outline-offset:2px;border-radius:4px}
+.accessible-sort-control:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sort-button.accessible-sort-control::after{content:""}}
+</style><style>
+.capacity-layout-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:14px;font-weight:600}.capacity-layout-control select{font:inherit;font-weight:400;min-height:44px;padding:9px 12px;background:white;color:#203d4e;border:1px solid #a4bdcc;border-radius:6px}.capacity-layout-control small{font-size:12px;font-weight:400;color:#486171}.capacity-category-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.capacity-category-column{background:#f5f8fa;border:1px solid #c7d9e4;border-radius:7px;min-width:0;overflow:hidden}.capacity-category-column>h4{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin:0;background:#234d63;color:white;font-size:14px;line-height:1.4}.capacity-category-column>h4 strong{font-size:18px;font-variant-numeric:tabular-nums}.capacity-category-column>.column-help{font-size:11px;line-height:1.5;color:#486171;padding:0 12px;margin:10px 0}.capacity-category-column ul{display:grid;grid-template-columns:1fr!important;gap:0;padding:0 10px 10px;list-style:none;margin:0}.capacity-category-column .capacity-executive-course{padding:12px 0;border:0;border-top:1px solid #d6e2e9;border-radius:0;background:transparent}.capacity-category-column .capacity-course-top{gap:8px}.capacity-category-column .capacity-course-top h5{font-size:13px;line-height:1.5}.capacity-category-column .capacity-enrollment strong{font-size:17px}.capacity-category-column .capacity-enrollment strong span{font-size:12px}.capacity-category-column .capacity-enrollment small{font-size:10px}.capacity-category-column .capacity-course-meta{font-size:11px;line-height:1.5;margin:8px 0 0}.capacity-category-column .capacity-course-action{display:none}.capacity-category-column .capacity-course-context{padding:7px 8px;font-size:11px;margin-top:8px}.capacity-category-column .capacity-course-note{font-size:11px;margin-top:7px}.capacity-category-column .capacity-empty{font-size:12px;padding:10px 0;border:0}.capacity-compact-table-wrap{overflow:auto;border:1px solid #bed0dd;border-radius:6px}.capacity-compact-table{border-collapse:collapse;width:100%;min-width:860px;table-layout:fixed}.capacity-compact-table th{background:#234d63;color:white;text-align:left;font-size:12px;padding:12px 10px;line-height:1.5}.capacity-compact-table td{padding:12px 10px;border-top:1px solid #d2e0e8;vertical-align:top;line-height:1.55;font-size:13px;white-space:normal;overflow-wrap:anywhere}.capacity-compact-table tbody tr:nth-child(even){background:#eff6fa}.capacity-compact-table th:nth-child(1){width:27%}.capacity-compact-table th:nth-child(2){width:17%}.capacity-compact-table th:nth-child(3){width:8%}.capacity-compact-table th:nth-child(4){width:11%}.capacity-compact-table th:nth-child(5){width:12%}.capacity-compact-table th:nth-child(6){width:25%}.capacity-compact-table td:nth-child(3),.capacity-compact-table td:nth-child(4){text-align:center;font-variant-numeric:tabular-nums}.capacity-compact-table td .capacity-course-context{margin:0;padding:0;border:0;background:transparent;font-size:12px}.capacity-executive-overview[data-capacity-layout=columns] .capacity-view-tabs button{min-height:52px;padding:8px 10px}.capacity-executive-overview[data-capacity-layout=columns] .capacity-view-tabs small{display:none}@media(max-width:1050px){.capacity-category-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.capacity-category-columns{grid-template-columns:1fr}.capacity-layout-control{align-items:flex-start}.capacity-layout-control select{max-width:100%}}@media print{.capacity-layout-control{display:none}.capacity-category-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.capacity-category-column{overflow:visible;break-inside:auto}.capacity-category-column li{break-inside:avoid}.capacity-compact-table{min-width:0;font-size:10px}.capacity-compact-table td,.capacity-compact-table th{font-size:10px;padding:10px 8px}.capacity-compact-table-wrap{overflow:visible}}
 </style></head>
 <body>
   <header>
@@ -3328,6 +3347,15 @@ body{background:#f6f2e9!important;margin:0!important}body&gt;header,body&gt;foot
 .teaching-arrangement .arrangement-note{padding-top:6px;border-top:1px solid #d8e3e9}
 .units-display-heading small{display:block;margin-top:5px;font-weight:400;font-size:11px;line-height:1.4}
 @media print{.teaching-unit-pair{gap:6px}.teaching-unit-pair .unit-pair-line{padding:6px 7px;break-inside:avoid}.teaching-unit-pair .unit-label{font-size:9px!important}.teaching-unit-pair .unit-value{font-size:12px!important}.teaching-arrangement .arrangement-label{font-size:10px!important}.teaching-arrangement .arrangement-names,.teaching-arrangement .arrangement-note{font-size:9px!important;margin:0!important}.units-display-heading small{font-size:9px!important;margin-top:5px!important}}
+&lt;/style&gt;&lt;style&gt;
+.accessible-sort-control,.accessible-sort-control:hover,.accessible-sort-control:focus-visible{color:var(--accessible-sort-color,#193e50)!important;opacity:1!important}
+.accessible-sort-control span,.accessible-sort-control small{color:var(--accessible-sort-color,#193e50)!important;opacity:1!important}
+.sort-button.accessible-sort-control::after{content:&quot; ↕&quot;;color:var(--accessible-sort-color,#193e50)!important;opacity:1!important;font-size:14px;font-weight:700;margin-left:6px}
+th[aria-sort=&quot;ascending&quot;] .sort-button.accessible-sort-control::after{content:&quot; ↑&quot;}
+th[aria-sort=&quot;descending&quot;] .sort-button.accessible-sort-control::after{content:&quot; ↓&quot;}
+.accessible-sort-control:focus-visible{outline:3px solid var(--accessible-sort-focus,#245e80)!important;outline-offset:2px;border-radius:4px}
+.accessible-sort-control:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sort-button.accessible-sort-control::after{content:&quot;&quot;}}
 &lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;header&gt;
@@ -12458,6 +12486,25 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
     document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,renderBeforeClearUnits);
     document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
     clarifyFacultyTeachingUnits(document.getElementById(&#x27;facultyUnitsList&#x27;));
+
+    function improveSortControlContrast(){
+      const buttons=document.querySelectorAll(&#x27;.sort-button,[data-faculty-sort],[data-year-sort],[data-ca-sort]&#x27;);
+      for(const button of buttons){
+        if(!button.classList.contains(&#x27;accessible-sort-control&#x27;))button.classList.add(&#x27;accessible-sort-control&#x27;);
+        let node=button,color=[255,255,255];
+        while(node&amp;&amp;node.nodeType===1){const raw=getComputedStyle(node).backgroundColor,parts=raw.match(/[\d.]+/g)?.map(Number);if(parts&amp;&amp;parts.length&gt;=3&amp;&amp;(parts.length&lt;4||parts[3]&gt;=0.9)){color=parts.slice(0,3);break;}node=node.parentElement;}
+        const rgb=color.map(v=&gt;{v/=255;return v&lt;=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}),lum=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+        const dark=lum&lt;.24,foreground=dark?&#x27;#ffffff&#x27;:&#x27;#193e50&#x27;,focus=dark?&#x27;#ffffff&#x27;:&#x27;#245e80&#x27;;
+        if(button.style.getPropertyValue(&#x27;--accessible-sort-color&#x27;)!==foreground)button.style.setProperty(&#x27;--accessible-sort-color&#x27;,foreground);
+        if(button.style.getPropertyValue(&#x27;--accessible-sort-focus&#x27;)!==focus)button.style.setProperty(&#x27;--accessible-sort-focus&#x27;,focus);
+        const th=button.closest(&#x27;th&#x27;);
+        if(button.classList.contains(&#x27;sort-button&#x27;)&amp;&amp;th){const table=th.closest(&#x27;table&#x27;),index=[...th.parentElement.children].indexOf(th),active=table?.dataset.sortColumn===String(index);th.setAttribute(&#x27;aria-sort&#x27;,active?(table.dataset.sortDirection===&#x27;asc&#x27;?&#x27;ascending&#x27;:&#x27;descending&#x27;):&#x27;none&#x27;);}
+      }
+    }
+    improveSortControlContrast();
+    let sortContrastQueued=false;
+    new MutationObserver(()=&gt;{if(sortContrastQueued)return;sortContrastQueued=true;queueMicrotask(()=&gt;{sortContrastQueued=false;improveSortControlContrast();});}).observe(document.body,{childList:true,subtree:true});
+    document.addEventListener(&#x27;click&#x27;,event=&gt;{if(event.target.closest(&#x27;.sort-button,[data-faculty-sort],[data-year-sort],[data-ca-sort]&#x27;))improveSortControlContrast();});
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -14707,5 +14754,109 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     capacityRoot.addEventListener('change',event=>{if(!event.target.matches('[data-capacity-sort]'))return;window.executiveCapacityState.sort=event.target.value;renderCapacityCards();capacityRoot.querySelector('[data-capacity-sort]').focus({preventScroll:true});});
     capacityRoot.addEventListener('input',event=>{if(!event.target.matches('[data-capacity-search]'))return;const pos=event.target.selectionStart;window.executiveCapacityState.query=event.target.value;renderCapacityCards();const input=capacityRoot.querySelector('[data-capacity-search]');input.focus({preventScroll:true});try{input.setSelectionRange(pos,pos)}catch{}});
     renderCapacityCards();
+
+    const capacityRenderBeforePrintControls=renderCapacityCards;
+    renderCapacityCards=function(){
+      capacityRenderBeforePrintControls();const state=window.executiveCapacityState,root=document.querySelector('.capacity-executive-overview');if(!root)return;
+      const bar=document.createElement('div');bar.className='capacity-print-toolbar';
+      bar.innerHTML='<label>PDF scope <select data-capacity-print-scope><option value="selected">Selected category / search results</option><option value="all">All courses in selected program</option></select></label><button type="button" data-capacity-print>Print / Save PDF</button><p class="capacity-print-hint"></p><span class="capacity-print-status" role="status"></span>';
+      bar.querySelector('select').value=state.printScope||'selected';
+      bar.querySelector('.capacity-print-hint').textContent=(state.printScope||'selected')==='all'?'Includes all categories. Ignores the course search; keeps the program filter.':'Uses the current category, course search and sort order.';
+      root.querySelector('.capacity-filter-tools').after(bar);
+    };
+    function capacityWatchPrintReport(scope='selected'){
+      const saved={...window.executiveCapacityState};let overview;
+      try{
+        window.executiveCapacityState={...saved,...(scope==='all'?{group:'all',query:''}:{})};renderCapacityCards();
+        overview=document.querySelector('.capacity-executive-overview').cloneNode(true);
+      }finally{window.executiveCapacityState=saved;renderCapacityCards();}
+      for(const element of overview.querySelectorAll('.capacity-view-tabs,.capacity-filter-tools,.capacity-print-toolbar'))element.remove();
+      const esc=facultyUnitsEscape,label={low:'Low enrollment',full:'Full',near:'Near capacity',healthy:'Healthy',all:'All courses'};
+      const scopeText=scope==='all'?'All courses in selected program':(label[saved.group]||'Selected category')+(saved.query?' · Search: '+saved.query:'');
+      const sortText={enrolled:'Enrollment: lowest first',highest:'Enrollment: highest first',course:'Course name',instructor:'Instructor name'}[saved.sort]||'Current order';
+      const heading=overview.querySelector('.capacity-overview-heading h3');heading.textContent='Capacity Watch';
+      return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IYA — Capacity Watch</title><style>
+      @page{size:landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,sans-serif;line-height:1.5;color:#203d4e;margin:20px}h1{font-size:21px;margin:0 0 12px}.capacity-overview-heading h3{font-size:19px;margin:0}.capacity-overview-heading p{margin:4px 0 10px;color:#486171}.report-scope{padding:10px 12px;background:#edf4f8;border:1px solid #c9dce7;border-radius:5px;margin-bottom:14px;line-height:1.6}.capacity-priority-note{padding:10px 12px;background:#f0f5f8;border-radius:5px;font-size:11px}.capacity-result-heading{display:flex;gap:12px;align-items:center;margin:14px 0 6px}.capacity-result-heading h4{font-size:15px;margin:0}.capacity-result-heading span{color:#486171;font-size:11px}.capacity-rule-note{font-size:10px;line-height:1.6;color:#486171;margin:8px 0 12px}.capacity-executive-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.capacity-executive-course{padding:14px;border:1px solid #c6d9e4;border-radius:6px;break-inside:avoid;page-break-inside:avoid;background:white;min-width:0}.capacity-course-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.capacity-course-top h5{font-size:12px;font-weight:600;line-height:1.5;margin:0;overflow-wrap:anywhere}.capacity-enrollment{flex:0 0 auto;text-align:right;line-height:1.3}.capacity-enrollment strong{font-size:18px;font-variant-numeric:tabular-nums}.capacity-enrollment strong span{font-size:12px;font-weight:400}.capacity-enrollment small{display:block;font-size:9px;color:#486171;margin-top:3px}.capacity-course-meta{font-size:10px;line-height:1.6;color:#486171;margin:9px 0}.capacity-course-meta span{display:block}.capacity-course-action{font-size:10px;line-height:1.6;margin:0;font-weight:500}.capacity-course-context{padding:9px 10px;background:#f0f6f9;border-left:3px solid #b7cfdc;font-size:10px;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}.capacity-course-note{font-size:10px;line-height:1.6;color:#486171;margin:9px 0 0;overflow-wrap:anywhere}.capacity-empty{grid-column:1/-1;padding:14px;border:1px solid #c6d9e4}.tools{padding:10px;background:#edf3f6;margin-bottom:14px}.tools button{padding:10px 14px;min-height:44px;cursor:pointer}button:focus-visible{outline:3px solid #31718c;outline-offset:3px}@media print{body{margin:0}.tools{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+      </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Landscape layout recommended.</div><h1>USC Iovine and Young Academy</h1><div class="report-scope"><strong>${esc(scopeText)}</strong><br>Sort: ${esc(sortText)}<br>Data snapshot: ${esc(dashboardData.currentSnapshot||'Current dashboard data')}</div>${overview.outerHTML}</body></html>`;
+    }
+    capacityRoot.addEventListener('change',event=>{
+      if(!event.target.matches('[data-capacity-print-scope]'))return;window.executiveCapacityState.printScope=event.target.value;
+      event.target.closest('.capacity-print-toolbar').querySelector('.capacity-print-hint').textContent=event.target.value==='all'?'Includes all categories. Ignores the course search; keeps the program filter.':'Uses the current category, course search and sort order.';
+    });
+    capacityRoot.addEventListener('click',event=>{
+      const button=event.target.closest('[data-capacity-print]');if(!button)return;
+      const html=capacityWatchPrintReport(window.executiveCapacityState.printScope||'selected');const report=window.open('','_blank');
+      const status=capacityRoot.querySelector('.capacity-print-status');if(!report){status.textContent='Allow pop-ups to open the Capacity Watch report.';return;}
+      report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent='Report opened. Choose Print / Save PDF in the report.';
+    });
+    renderCapacityCards();
+
+    function updateProgramSortAccessibility(){
+      const table=document.querySelector('.combined-program-summary table');if(!table)return;
+      for(const [index,th] of [...table.querySelectorAll('thead th')].entries()){
+        const active=table.dataset.sortColumn===String(index),direction=active?(table.dataset.sortDirection==='asc'?'ascending':'descending'):'none';
+        th.setAttribute('aria-sort',direction);const button=th.querySelector('button');if(button){const label=button.textContent.trim();button.setAttribute('aria-label','Sort '+label+(direction==='none'?'':'; currently '+direction));}
+      }
+    }
+    document.querySelector('.combined-program-summary table').addEventListener('click',updateProgramSortAccessibility);
+    updateProgramSortAccessibility();
+
+    function improveSortControlContrast(){
+      const buttons=document.querySelectorAll('.sort-button,[data-faculty-sort],[data-year-sort],[data-ca-sort]');
+      for(const button of buttons){
+        if(!button.classList.contains('accessible-sort-control'))button.classList.add('accessible-sort-control');
+        let node=button,color=[255,255,255];
+        while(node&&node.nodeType===1){const raw=getComputedStyle(node).backgroundColor,parts=raw.match(/[\d.]+/g)?.map(Number);if(parts&&parts.length>=3&&(parts.length<4||parts[3]>=0.9)){color=parts.slice(0,3);break;}node=node.parentElement;}
+        const rgb=color.map(v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}),lum=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+        const dark=lum<.24,foreground=dark?'#ffffff':'#193e50',focus=dark?'#ffffff':'#245e80';
+        if(button.style.getPropertyValue('--accessible-sort-color')!==foreground)button.style.setProperty('--accessible-sort-color',foreground);
+        if(button.style.getPropertyValue('--accessible-sort-focus')!==focus)button.style.setProperty('--accessible-sort-focus',focus);
+        const th=button.closest('th');
+        if(button.classList.contains('sort-button')&&th){const table=th.closest('table'),index=[...th.parentElement.children].indexOf(th),active=table?.dataset.sortColumn===String(index);th.setAttribute('aria-sort',active?(table.dataset.sortDirection==='asc'?'ascending':'descending'):'none');}
+      }
+    }
+    improveSortControlContrast();
+    let sortContrastQueued=false;
+    new MutationObserver(()=>{if(sortContrastQueued)return;sortContrastQueued=true;queueMicrotask(()=>{sortContrastQueued=false;improveSortControlContrast();});}).observe(document.body,{childList:true,subtree:true});
+    document.addEventListener('click',event=>{if(event.target.closest('.sort-button,[data-faculty-sort],[data-year-sort],[data-ca-sort]'))improveSortControlContrast();});
+    const CAPACITY_VIEW_OPTIONS_CSS="\n.capacity-layout-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:14px;font-weight:600}.capacity-layout-control select{font:inherit;font-weight:400;min-height:44px;padding:9px 12px;background:white;color:#203d4e;border:1px solid #a4bdcc;border-radius:6px}.capacity-layout-control small{font-size:12px;font-weight:400;color:#486171}.capacity-category-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.capacity-category-column{background:#f5f8fa;border:1px solid #c7d9e4;border-radius:7px;min-width:0;overflow:hidden}.capacity-category-column>h4{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin:0;background:#234d63;color:white;font-size:14px;line-height:1.4}.capacity-category-column>h4 strong{font-size:18px;font-variant-numeric:tabular-nums}.capacity-category-column>.column-help{font-size:11px;line-height:1.5;color:#486171;padding:0 12px;margin:10px 0}.capacity-category-column ul{display:grid;grid-template-columns:1fr!important;gap:0;padding:0 10px 10px;list-style:none;margin:0}.capacity-category-column .capacity-executive-course{padding:12px 0;border:0;border-top:1px solid #d6e2e9;border-radius:0;background:transparent}.capacity-category-column .capacity-course-top{gap:8px}.capacity-category-column .capacity-course-top h5{font-size:13px;line-height:1.5}.capacity-category-column .capacity-enrollment strong{font-size:17px}.capacity-category-column .capacity-enrollment strong span{font-size:12px}.capacity-category-column .capacity-enrollment small{font-size:10px}.capacity-category-column .capacity-course-meta{font-size:11px;line-height:1.5;margin:8px 0 0}.capacity-category-column .capacity-course-action{display:none}.capacity-category-column .capacity-course-context{padding:7px 8px;font-size:11px;margin-top:8px}.capacity-category-column .capacity-course-note{font-size:11px;margin-top:7px}.capacity-category-column .capacity-empty{font-size:12px;padding:10px 0;border:0}.capacity-compact-table-wrap{overflow:auto;border:1px solid #bed0dd;border-radius:6px}.capacity-compact-table{border-collapse:collapse;width:100%;min-width:860px;table-layout:fixed}.capacity-compact-table th{background:#234d63;color:white;text-align:left;font-size:12px;padding:12px 10px;line-height:1.5}.capacity-compact-table td{padding:12px 10px;border-top:1px solid #d2e0e8;vertical-align:top;line-height:1.55;font-size:13px;white-space:normal;overflow-wrap:anywhere}.capacity-compact-table tbody tr:nth-child(even){background:#eff6fa}.capacity-compact-table th:nth-child(1){width:27%}.capacity-compact-table th:nth-child(2){width:17%}.capacity-compact-table th:nth-child(3){width:8%}.capacity-compact-table th:nth-child(4){width:11%}.capacity-compact-table th:nth-child(5){width:12%}.capacity-compact-table th:nth-child(6){width:25%}.capacity-compact-table td:nth-child(3),.capacity-compact-table td:nth-child(4){text-align:center;font-variant-numeric:tabular-nums}.capacity-compact-table td .capacity-course-context{margin:0;padding:0;border:0;background:transparent;font-size:12px}.capacity-executive-overview[data-capacity-layout=columns] .capacity-view-tabs button{min-height:52px;padding:8px 10px}.capacity-executive-overview[data-capacity-layout=columns] .capacity-view-tabs small{display:none}@media(max-width:1050px){.capacity-category-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.capacity-category-columns{grid-template-columns:1fr}.capacity-layout-control{align-items:flex-start}.capacity-layout-control select{max-width:100%}}@media print{.capacity-layout-control{display:none}.capacity-category-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.capacity-category-column{overflow:visible;break-inside:auto}.capacity-category-column li{break-inside:avoid}.capacity-compact-table{min-width:0;font-size:10px}.capacity-compact-table td,.capacity-compact-table th{font-size:10px;padding:10px 8px}.capacity-compact-table-wrap{overflow:visible}}\n";
+
+    const capacityRenderBeforeViewOptions=renderCapacityCards;
+    renderCapacityCards=function(){
+      const state=window.executiveCapacityState||(window.executiveCapacityState={group:'all',query:'',sort:'enrolled'});
+      if(!state.layout){
+        let savedLayout=null;try{savedLayout=localStorage.getItem('iya-spring2027-capacity-layout');}catch{}
+        state.layout=['columns','cards','table'].includes(savedLayout)?savedLayout:'columns';
+        if(state.layout==='columns')state.group='all';
+      }
+      capacityRenderBeforeViewOptions();const root=document.querySelector('.capacity-executive-overview');root.dataset.capacityLayout=state.layout;
+      const control=document.createElement('div');control.className='capacity-layout-control';control.innerHTML='<label for="capacityLayoutChoice">View</label><select id="capacityLayoutChoice" data-capacity-layout><option value="columns">Category columns — overview</option><option value="cards">Focus cards</option><option value="table">Compact table</option></select><small>Choose the layout that is easiest to scan.</small>';control.querySelector('select').value=state.layout;root.querySelector('.capacity-priority-note').after(control);
+      const list=root.querySelector('.capacity-executive-list'),cards=[...list.querySelectorAll('.capacity-executive-course')];
+      const sources=new Map(metricSections(filteredSections()).map(r=>[String(r.section),r]));
+      const sectionFor=card=>card.querySelector('.capacity-course-meta')?.textContent.match(/Section\s+(\d+)/)?.[1];
+      const groupLabels={low:'Low enrollment',full:'Full',near:'Near capacity',healthy:'Healthy'};
+      if(state.layout==='columns'){
+        const columns=document.createElement('div');columns.className='capacity-category-columns';
+        const order=['full','near','healthy','low'];const keys=state.group==='all'?order:order.filter(k=>k===state.group);
+        const help={full:'At capacity; more than 15 enrolled.',near:'Monitor the remaining seats.',healthy:'Routine monitoring.',low:'0–15 enrolled. Check combined hybrid totals.'};
+        for(const key of keys){const column=document.createElement('section');column.className='capacity-category-column';const items=cards.filter(card=>statusFor(sources.get(sectionFor(card))||{}).className===key);column.innerHTML='<h4>'+groupLabels[key]+'<strong>'+items.length+'</strong></h4><p class="column-help">'+help[key]+'</p>';const ul=document.createElement('ul');items.forEach(card=>ul.append(card));if(!items.length)ul.innerHTML='<li class="capacity-empty">No matching sections</li>';column.append(ul);columns.append(column);}
+        list.replaceWith(columns);
+      }else if(state.layout==='table'){
+        const wrap=document.createElement('div');wrap.className='capacity-compact-table-wrap';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Capacity Watch compact course table; scroll horizontally for all columns');
+        const table=document.createElement('table');table.className='capacity-compact-table';table.innerHTML='<thead><tr><th scope="col">Course</th><th scope="col">Instructor</th><th scope="col">Section</th><th scope="col">Enrolled / seats</th><th scope="col">Category</th><th scope="col">Course notes / hybrid total</th></tr></thead><tbody></tbody>';
+        for(const card of cards){const id=sectionFor(card),item=sources.get(id),tr=table.querySelector('tbody').insertRow();if(!item)continue;const values=[shortCourse(item.course),item.instructor||'Not assigned',id,item.enrolled+' / '+item.capacity,groupLabels[statusFor(item).className]];values.forEach(value=>tr.insertCell().textContent=value);const notes=tr.insertCell();if(card.querySelector('.capacity-course-context'))notes.append(card.querySelector('.capacity-course-context').cloneNode(true));if(item.note){const p=document.createElement('p');p.className='capacity-course-note';p.textContent=item.note;notes.append(p);}}
+        if(!cards.length){const cell=table.querySelector('tbody').insertRow().insertCell();cell.colSpan=6;cell.textContent='No sections match this view.';}wrap.append(table);list.replaceWith(wrap);
+      }
+    };
+    capacityRoot.addEventListener('change',event=>{if(!event.target.matches('[data-capacity-layout]'))return;const state=window.executiveCapacityState;state.layout=event.target.value;if(state.layout==='columns')state.group='all';renderCapacityCards();capacityRoot.querySelector('[data-capacity-layout]').focus({preventScroll:true});});
+    const capacityPrintBeforeViewOptions=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPrintBeforeViewOptions(scope);const doc=new DOMParser().parseFromString(raw,'text/html');const style=doc.createElement('style');style.textContent=CAPACITY_VIEW_OPTIONS_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    renderCapacityCards();
+
+    capacityRoot.addEventListener('change',event=>{
+      if(!event.target.matches('[data-capacity-layout]'))return;
+      const layout=event.target.value;if(!['columns','cards','table'].includes(layout))return;
+      try{localStorage.setItem('iya-spring2027-capacity-layout',layout);}catch{}
+    });
 </script></body>
 </html>
