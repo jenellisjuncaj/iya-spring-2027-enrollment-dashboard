@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/12/2026, 1:47:15 PM PST",
+  "currentSnapshot": "12/13/2026, 9:42:46 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -588,7 +588,7 @@ window.dashboardData = {
       "course": "IDSN 585 Capstone",
       "section": "34171",
       "instructor": "Matthew Manos",
-      "enrolled": 11,
+      "enrolled": 12,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -1003,7 +1003,7 @@ window.dashboardData = {
       "course": "ACAD 181 Disruptive Innovation",
       "section": "10208",
       "instructor": "Chris Swain",
-      "enrolled": 8,
+      "enrolled": 9,
       "capacity": 76,
       "waitlisted": 0,
       "metrics": true,
@@ -1275,7 +1275,7 @@ window.dashboardData = {
       "course": "ACAD 288 Constructing Digital Worlds",
       "section": "10249",
       "instructor": "Adam Hughes",
-      "enrolled": 21,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1298,7 +1298,7 @@ window.dashboardData = {
       "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
       "section": "10252",
       "instructor": "Keanan Duffty",
-      "enrolled": 29,
+      "enrolled": 28,
       "capacity": 93,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 19,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1433,7 +1433,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10259",
       "instructor": "Chris Swain",
-      "enrolled": 14,
+      "enrolled": 13,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -1495,7 +1495,7 @@ window.dashboardData = {
       "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
       "section": "10279",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -1581,6 +1581,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/13/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34171",
+      "previous": 11,
+      "current": 12
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 8,
+      "current": 9
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 21,
+      "current": 20
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 29,
+      "current": 28
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 14,
+      "current": 13
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 20,
+      "current": 21
+    },
     {
       "date": "12/12/2026 PM",
       "course": "IDSN 518 Innovation Practicum",
@@ -3784,149 +3833,73 @@ window.dashboardData = {
         "34170"
       ],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 13, 2026",
+      "snapshot": "12/13/2026, 9:42:46 AM PST",
+      "added": 3,
+      "dropped": 4,
+      "totals": {
+        "Undergraduate ACAD": 829,
+        "Graduate IDSN": 658,
+        "Product Innovation (PRIN)": 10
+      },
+      "fullSections": 8,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 518 Innovation Practicum",
-      "section": "34094",
-      "previous": 10,
-      "current": 11
+      "date": "12/13/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34171",
+      "previous": 11,
+      "current": 12
     },
     {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34077",
-      "previous": 36,
-      "current": 37
+      "date": "12/13/2026 AM",
+      "course": "ACAD 181 Disruptive Innovation",
+      "section": "10208",
+      "previous": 8,
+      "current": 9
     },
     {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
-      "section": "34086",
+      "date": "12/13/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 21,
+      "current": 20
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 29,
+      "current": 28
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
       "previous": 19,
       "current": 18
     },
     {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 530 Technology Essentials",
-      "section": "34093",
-      "previous": 40,
-      "current": 39
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34098",
-      "previous": 13,
-      "current": 12
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 551 Design Strategy for Innovation",
-      "section": "34101",
-      "previous": 25,
-      "current": 23
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34151",
-      "previous": 35,
-      "current": 34
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 585 Capstone",
-      "section": "34171",
-      "previous": 10,
-      "current": 11
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34090",
-      "previous": 32,
-      "current": 31
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34154",
-      "previous": 0,
-      "current": 1
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 174 Innovators Forum",
-      "section": "10200",
-      "previous": 69,
-      "current": 70
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 176 Rapid Visualization",
-      "section": "10201",
-      "previous": 18,
-      "current": 17
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 177 Digital Toolbox: Design",
-      "section": "10204",
-      "previous": 8,
-      "current": 10
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 245 Fundamentals of Product Design",
-      "section": "10232",
-      "previous": 18,
-      "current": 17
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 260 Introduction to Healthcare Innovation",
-      "section": "10235",
-      "previous": 28,
-      "current": 29
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 281 Constructing Experiences",
-      "section": "10247",
-      "previous": 36,
-      "current": 37
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
-      "section": "10252",
-      "previous": 26,
-      "current": 29
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 114,
-      "current": 117
-    },
-    {
-      "date": "12/12/2026 PM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 17,
-      "current": 19
-    },
-    {
-      "date": "12/12/2026 PM",
+      "date": "12/13/2026 AM",
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 27,
-      "current": 28
+      "section": "10259",
+      "previous": 14,
+      "current": 13
+    },
+    {
+      "date": "12/13/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 20,
+      "current": 21
     }
   ]
 };
