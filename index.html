@@ -1676,6 +1676,15 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyYearOverviewList .faculty-course-assistant-total .assistant-detail-line{display:block!important;text-align:left!important;margin-top:14px;line-height:1.55}
 #facultyYearOverviewList .faculty-course-assistant-total .assistant-detail-line>span{display:block;text-align:left!important;margin-top:5px;white-space:normal!important;overflow-wrap:anywhere}
 #facultyYearOverviewList .faculty-course-assistant-total .assistant-metric-spacer{background:#fff!important;padding:0!important}
+</style><style>
+#facultyYearOverviewList .faculty-coteaching-note{width:100%;min-width:0;max-width:100%;margin:12px 0 0!important;padding:0;text-align:left!important;font-size:14px;font-weight:400;line-height:1.55}
+#facultyYearOverviewList .faculty-coteaching-note summary{padding:4px 0!important;text-align:left!important;font-weight:600;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+#facultyYearOverviewList .faculty-coteaching-note small{display:block;margin:12px 0 0!important;text-align:left!important;font-size:13px;line-height:1.6;white-space:normal;overflow-wrap:anywhere;color:#334e5d}
+</style><style>
+#facultyAssistantHiring .ca-planning-table td.faculty-comment-text{padding:18px 20px!important;text-align:left!important;vertical-align:top;line-height:1.6}
+#facultyAssistantHiring .ca-planning-table td.faculty-comment-text details,#facultyAssistantHiring .ca-planning-table td.faculty-comment-text summary,#facultyAssistantHiring .ca-planning-table td.faculty-comment-text p{text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;max-width:100%;line-height:1.6;font-weight:400}
+#facultyAssistantHiring .ca-planning-table td.faculty-comment-text summary{padding:4px 0!important;font-weight:600;font-size:14px}
+#facultyAssistantHiring .ca-planning-table td.faculty-comment-text p{margin:12px 0 0;font-size:14px}
 </style></head>
 <body>
   <header>
@@ -13765,6 +13774,17 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
 .faculty-print-page .faculty-course-assistant-total .assistant-detail-line{display:block!important;text-align:left!important;margin-top:10px}
 .faculty-print-page .faculty-course-assistant-total .assistant-detail-line>span{display:block!important;text-align:left!important;white-space:normal!important;margin-top:4px}
 .faculty-print-page .faculty-course-assistant-total .assistant-metric-spacer{background:white!important;border-left:0!important}
+
+.faculty-print-page .faculty-coteaching-note{width:100%;max-width:100%!important;min-width:0!important;margin:10px 0 0!important;padding:0;text-align:left!important;font-size:9px!important;font-weight:normal;line-height:1.5!important}
+.faculty-print-page .faculty-coteaching-note summary{padding:3px 0!important;text-align:left!important;font-size:9px!important;font-weight:600;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere}
+.faculty-print-page .faculty-coteaching-note small{display:block;margin:10px 0 0!important;text-align:left!important;font-size:9px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere}
+
+.faculty-print-page thead th{padding:14px 10px!important}
+.faculty-print-page tbody th,.faculty-print-page tbody td{padding:16px 10px!important;line-height:1.6!important}
+.faculty-print-page .faculty-spring-assistant-request td.teaching-assistant-request-cell,.faculty-print-page .faculty-course-assistant-total td.teaching-fall-support-cell{padding:18px 14px!important}
+.faculty-print-page .faculty-coteaching-note{margin-top:14px!important}
+.faculty-print-page .faculty-coteaching-note small{margin-top:12px!important;line-height:1.6!important}
+.faculty-print-page .assistant-allocation-details p{margin:12px 0 0!important;line-height:1.6!important}
 </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units 2026–2027</h1><p>Academic Year Overview · ${esc(categories.join(' / '))}<br>${included} faculty / assignment groups<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${facultyPageTables}<h2>Course assistant expense recorded through October 2026</h2><p><strong>Total recorded expense${allCategories?'':' for selected faculty'}: <span class="allocated-assistant-expense">(${expenseText})</span></strong><br>Selected highlighted payroll amounts through October 2026.<br>Approved student worker budget: ____________________</p><p>Academic year totals combine available F26 and S27 records; Summer 2027 is pending. F26 is the saved Fall roster snapshot; Spring snapshot: ${esc(dashboardData.currentSnapshot||'current dashboard data')}. Total students counts course enrollments across classes and semesters, not unique students. * Known subtotals exclude unverified units where applicable. Annual credit hours per teaching-load unit is calculated from combined credit hours and combined verified teaching load. Estimated tuition value uses $2,539 per unit and is a planning estimate, not actual revenue collected. Allocated assistant expense includes highlighted payroll amounts through October 2026 only. Blank expenses are unknown, not zero; annual recorded expenses currently include Fall amounts only.</p></body></html>`;
     }
     document.getElementById('facultyYearPdfCreate').addEventListener('click',()=>{
@@ -14016,7 +14036,13 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const note=term==='spring'?'Requested course assistant support only. Appointments and projected costs are not confirmed. Blank projected costs mean no estimate has been provided. Request numbering identifies each course within a faculty request group.':term==='fall'?'Recorded allocations through October 2026. Faculty course context does not confirm an assistant-to-course assignment.':'No Summer 2027 requests have been provided.';
       return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title} — Full Course Assistant Hiring Needs</title><style>
       @page{size:landscape;margin:10mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#203c4d;margin:20px;line-height:1.5}h1{font-size:21px;margin-bottom:4px}h2{font-size:16px}p{line-height:1.5}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{position:static!important;padding:10px 7px;border:1px solid #c9d6de;vertical-align:middle;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums;min-width:0!important;max-width:100%;box-shadow:none!important}th{background:#e6eef3;color:#203c4d;font-weight:700}td.print-text-cell{text-align:left}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}tbody tr:nth-child(even){background:#f4f8fb}small,span,summary,p,details{max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere!important}summary{font-weight:600;margin-bottom:7px}details p{margin:7px 0}.leadership-load-metric-header{background:#193e50;color:#fff}.leadership-load-metric-value{background:#eaf3f8;font-weight:bold;font-size:12px}.allocated-assistant-expense{color:#a31b27;font-weight:bold}.tools{padding:12px;background:#edf3f6;margin-bottom:18px}button{padding:12px;cursor:pointer}button:focus-visible{outline:3px solid #245e80}@media print{body{margin:0}.tools{display:none}th,td{font-size:9px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-      </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF. Landscape orientation recommended.</div><h1>USC Iovine and Young Academy</h1><h2>${title} — Course Assistant Hiring Needs</h2><p>${facultyUnitsEscape(note)}</p><p>Full table · ${facultyUnitsEscape([...selected].join(" / "))} · current sort order · comments expanded</p>${table.outerHTML}</body></html>`;
+      
+.ca-planning-table th,.ca-planning-table td{padding:16px 10px!important;line-height:1.6!important}
+.ca-planning-table td.faculty-comment-text,.ca-planning-table td.faculty-comment-text details,.ca-planning-table td.faculty-comment-text summary,.ca-planning-table td.faculty-comment-text p{text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.6!important;font-weight:normal}
+.ca-planning-table td.faculty-comment-text{vertical-align:top!important}
+.ca-planning-table td.faculty-comment-text summary{font-weight:600;padding:0 0 6px;margin:0}
+.ca-planning-table td.faculty-comment-text p{margin:10px 0 0}
+</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF. Landscape orientation recommended.</div><h1>USC Iovine and Young Academy</h1><h2>${title} — Course Assistant Hiring Needs</h2><p>${facultyUnitsEscape(note)}</p><p>Full table · ${facultyUnitsEscape([...selected].join(" / "))} · current sort order · comments expanded</p>${table.outerHTML}</body></html>`;
     }
     const caPlanningBeforeFullTablePrint=renderCaPlanning;
     renderCaPlanning=function(){caPlanningBeforeFullTablePrint();for(const [term,id] of [['spring','caSpringPlanningTable'],['fall','caFallPlanningTable'],['summer','caSummerPlanningTable']]){const toolbar=document.querySelector('#'+id+' .ca-course-print-toolbar');if(toolbar)toolbar.insertAdjacentHTML('beforeend',`<button type="button" data-ca-full-print="${term}" style="margin:8px">Print / Save PDF — Full Table</button><span class="ca-full-print-status" role="status"></span>`);}};
