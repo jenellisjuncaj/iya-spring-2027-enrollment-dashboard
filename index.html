@@ -12303,6 +12303,71 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
     new MutationObserver(updateSemesterPrintPreview).observe(document.getElementById(&#x27;facultyUnitsList&#x27;),{childList:true,subtree:true});
     semesterPanel.querySelector(&#x27;[data-sem-clear]&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{semesterSearch.value=&#x27;&#x27;;semesterSearch.dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}));semesterSearch.focus();});
     semesterPanel.querySelector(&#x27;[data-sem-create]&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const {mode,names,categories}=semesterPrintSelection();const status=semesterPanel.querySelector(&#x27;.compact-print-result&#x27;);if(!categories.length||(mode===&#x27;searched&#x27;&amp;&amp;!names.length))return;const html=facultyPdfReport(categories,true,mode===&#x27;searched&#x27;?names:null);const report=window.open(&#x27;&#x27;,&#x27;_blank&#x27;);if(!report){status.textContent=&#x27;Allow pop-ups to open the report.&#x27;;return;}report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent=&#x27;Report opened. Choose Print / Save PDF in the report.&#x27;;});updateSemesterPrintPreview();
+
+    const semesterPdfBeforeCombinedUnits=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){
+      const raw=semesterPdfBeforeCombinedUnits(categories,includeCourses,facultyNames);if(!raw)return raw;
+      const doc=new DOMParser().parseFromString(raw,&#x27;text/html&#x27;);
+      for(const page of doc.querySelectorAll(&#x27;.semester-faculty-print-page&#x27;)){
+        const tables=[...page.querySelectorAll(&#x27;:scope &gt; table&#x27;)];
+        const summary=tables[0];
+        if(summary){
+          const heads=[...summary.querySelectorAll(&#x27;thead th&#x27;)];
+          const ratioIndex=heads.findIndex(h=&gt;/per Teaching-Load Unit/i.test(h.textContent));
+          if(ratioIndex&gt;=0){heads[ratioIndex].textContent=&#x27;Avg. student credit hours per teaching-load unit&#x27;;
+            if(includeCourses&amp;&amp;ratioIndex===2)for(const row of summary.querySelectorAll(&#x27;tr&#x27;)){const cells=[...row.children];row.insertBefore(cells[3],cells[2]);}
+          }
+        }
+        for(const table of tables.slice(1)){
+          const header=table.querySelector(&#x27;thead tr&#x27;);if(!header)continue;
+          const labels=[...header.children].map(h=&gt;h.textContent.trim());
+          const classIndex=labels.indexOf(&#x27;Class units&#x27;),teachIndex=labels.indexOf(&#x27;Teaching units&#x27;),schIndex=labels.indexOf(&#x27;Total student credit hours&#x27;);
+          if(classIndex&lt;0||teachIndex&lt;0||schIndex&lt;0)continue;
+          header.children[classIndex].textContent=&#x27;Class Units/Teaching Units&#x27;;header.children[teachIndex].textContent=&#x27;Student credit hours per teaching-load unit&#x27;;
+          for(const row of table.querySelectorAll(&#x27;tbody tr&#x27;)){
+            const classCell=row.children[classIndex],teachCell=row.children[teachIndex],sch=row.children[schIndex];
+            const load=Number(teachCell.textContent.replace(/,/g,&#x27;&#x27;)),hours=Number(sch.textContent.replace(/,/g,&#x27;&#x27;));
+            classCell.textContent=classCell.textContent.trim()+&#x27;/&#x27;+teachCell.textContent.trim();
+            teachCell.textContent=Number.isFinite(load)&amp;&amp;load&gt;0&amp;&amp;Number.isFinite(hours)?(hours/load).toLocaleString(&#x27;en-US&#x27;,{maximumFractionDigits:2}):&#x27;N/A&#x27;;
+          }
+        }
+      }
+      return &#x27;&lt;!doctype html&gt;&#x27;+doc.documentElement.outerHTML;
+    };
+    function combineSemesterScreenUnits(){
+      for(const heading of document.querySelectorAll(&#x27;#facultyUnitsList .faculty-roster-heading&#x27;)){
+        const button=heading.querySelector(&#x27;[data-faculty-sort=&quot;ratio&quot;]&#x27;);if(button){const arrow=button.querySelector(&#x27;span&#x27;)?.outerHTML||&#x27;&#x27;;button.innerHTML=&#x27;Avg. student credit hours per teaching-load unit &#x27;+arrow;}
+      }
+      const baseWidths=[320,100,220,130,200,130,140,160];
+      const projection=!!document.querySelector(&#x27;#facultyUnitsList .spring-projection-header&#x27;);const widths=projection?[...baseWidths,160]:baseWidths;
+      const template=widths.map(w=&gt;w+&#x27;px&#x27;).join(&#x27; &#x27;),total=widths.reduce((a,b)=&gt;a+b,0);
+      const roster=document.querySelector(&#x27;#facultyUnitsList .faculty-roster&#x27;);if(!roster)return;roster.style.setProperty(&#x27;width&#x27;,total+&#x27;px&#x27;,&#x27;important&#x27;);roster.style.setProperty(&#x27;min-width&#x27;,total+&#x27;px&#x27;,&#x27;important&#x27;);
+      const positions={name:1,sections:2,units:4,ratio:5,students:6,creditHours:7,tuition:8};
+      for(const heading of roster.querySelectorAll(&#x27;.faculty-roster-heading&#x27;)){heading.style.setProperty(&#x27;grid-template-columns&#x27;,template,&#x27;important&#x27;);for(const span of heading.children){const key=span.querySelector(&#x27;[data-faculty-sort]&#x27;)?.dataset.facultySort;span.style.gridColumn=positions[key]||9;}}
+      for(const item of roster.querySelectorAll(&#x27;.faculty-unit-item&#x27;)){
+        const summary=item.querySelector(&#x27;:scope &gt; summary&#x27;);summary.style.setProperty(&#x27;grid-template-columns&#x27;,template,&#x27;important&#x27;);const keys=[&#x27;name&#x27;,&#x27;units&#x27;,&#x27;students&#x27;,&#x27;sections&#x27;,&#x27;creditHours&#x27;,&#x27;ratio&#x27;,&#x27;tuition&#x27;,&#x27;projected&#x27;];[...summary.children].forEach((c,i)=&gt;c.style.gridColumn=positions[keys[i]]||9);
+        for(const table of item.querySelectorAll(&#x27;.faculty-unit-body table&#x27;)){
+          const header=table.querySelector(&#x27;thead tr&#x27;);if(!header)continue;const labels=[...header.children].map(c=&gt;c.textContent.trim());
+          const cl=labels.indexOf(&#x27;Class units&#x27;),tu=labels.indexOf(&#x27;Teaching units&#x27;),ra=labels.findIndex(t=&gt;/per Teaching-Load Unit/i.test(t));
+          if(cl&lt;0||tu&lt;0||ra&lt;0)continue;
+          // Keep existing section, allocation and numeric values; merge the two unit cells.
+          for(const row of table.querySelectorAll(&#x27;thead tr,tbody tr,tfoot tr&#x27;)){
+            const cells=[...row.children];if(cells.length!==labels.length)continue;
+            const combined=cells[cl];if(row.parentElement.tagName===&#x27;THEAD&#x27;)combined.textContent=&#x27;Class Units/Teaching Units&#x27;;
+            else combined.textContent=(cells[cl].textContent.trim()||&#x27;—&#x27;)+&#x27;/&#x27;+cells[tu].textContent.trim();
+            const order=[0,2,4,cl,ra,6,7,8,9];const seen=new Set();const result=[];
+            for(const i of order){if(i===tu||!cells[i]||seen.has(i))continue;seen.add(i);result.push(cells[i]);}
+            row.replaceChildren(...result);
+          }
+          table.querySelectorAll(&#x27;colgroup&#x27;).forEach(g=&gt;g.remove());const group=document.createElement(&#x27;colgroup&#x27;);widths.forEach(w=&gt;{const col=document.createElement(&#x27;col&#x27;);col.style.width=w+&#x27;px&#x27;;group.append(col)});table.prepend(group);
+        }
+      }
+    }
+    const renderBeforeCombinedUnits=renderFacultyUnits;
+    renderFacultyUnits=function(){renderBeforeCombinedUnits();combineSemesterScreenUnits();};
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,renderBeforeCombinedUnits);
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
+    combineSemesterScreenUnits();
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -14425,5 +14490,70 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       if(!event.target.matches('[data-ca-person-search]'))return;const query=event.target.value.trim().toLowerCase();
       for(const label of event.target.closest('.ca-compact-people').querySelectorAll('.ca-person-checklist label'))label.hidden=!label.textContent.toLowerCase().includes(query);
     });
+
+    const semesterPdfBeforeCombinedUnits=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){
+      const raw=semesterPdfBeforeCombinedUnits(categories,includeCourses,facultyNames);if(!raw)return raw;
+      const doc=new DOMParser().parseFromString(raw,'text/html');
+      for(const page of doc.querySelectorAll('.semester-faculty-print-page')){
+        const tables=[...page.querySelectorAll(':scope > table')];
+        const summary=tables[0];
+        if(summary){
+          const heads=[...summary.querySelectorAll('thead th')];
+          const ratioIndex=heads.findIndex(h=>/per Teaching-Load Unit/i.test(h.textContent));
+          if(ratioIndex>=0){heads[ratioIndex].textContent='Avg. student credit hours per teaching-load unit';
+            if(includeCourses&&ratioIndex===2)for(const row of summary.querySelectorAll('tr')){const cells=[...row.children];row.insertBefore(cells[3],cells[2]);}
+          }
+        }
+        for(const table of tables.slice(1)){
+          const header=table.querySelector('thead tr');if(!header)continue;
+          const labels=[...header.children].map(h=>h.textContent.trim());
+          const classIndex=labels.indexOf('Class units'),teachIndex=labels.indexOf('Teaching units'),schIndex=labels.indexOf('Total student credit hours');
+          if(classIndex<0||teachIndex<0||schIndex<0)continue;
+          header.children[classIndex].textContent='Class Units/Teaching Units';header.children[teachIndex].textContent='Student credit hours per teaching-load unit';
+          for(const row of table.querySelectorAll('tbody tr')){
+            const classCell=row.children[classIndex],teachCell=row.children[teachIndex],sch=row.children[schIndex];
+            const load=Number(teachCell.textContent.replace(/,/g,'')),hours=Number(sch.textContent.replace(/,/g,''));
+            classCell.textContent=classCell.textContent.trim()+'/'+teachCell.textContent.trim();
+            teachCell.textContent=Number.isFinite(load)&&load>0&&Number.isFinite(hours)?(hours/load).toLocaleString('en-US',{maximumFractionDigits:2}):'N/A';
+          }
+        }
+      }
+      return '<!doctype html>'+doc.documentElement.outerHTML;
+    };
+    function combineSemesterScreenUnits(){
+      for(const heading of document.querySelectorAll('#facultyUnitsList .faculty-roster-heading')){
+        const button=heading.querySelector('[data-faculty-sort="ratio"]');if(button){const arrow=button.querySelector('span')?.outerHTML||'';button.innerHTML='Avg. student credit hours per teaching-load unit '+arrow;}
+      }
+      const baseWidths=[320,100,220,130,200,130,140,160];
+      const projection=!!document.querySelector('#facultyUnitsList .spring-projection-header');const widths=projection?[...baseWidths,160]:baseWidths;
+      const template=widths.map(w=>w+'px').join(' '),total=widths.reduce((a,b)=>a+b,0);
+      const roster=document.querySelector('#facultyUnitsList .faculty-roster');if(!roster)return;roster.style.setProperty('width',total+'px','important');roster.style.setProperty('min-width',total+'px','important');
+      const positions={name:1,sections:2,units:4,ratio:5,students:6,creditHours:7,tuition:8};
+      for(const heading of roster.querySelectorAll('.faculty-roster-heading')){heading.style.setProperty('grid-template-columns',template,'important');for(const span of heading.children){const key=span.querySelector('[data-faculty-sort]')?.dataset.facultySort;span.style.gridColumn=positions[key]||9;}}
+      for(const item of roster.querySelectorAll('.faculty-unit-item')){
+        const summary=item.querySelector(':scope > summary');summary.style.setProperty('grid-template-columns',template,'important');const keys=['name','units','students','sections','creditHours','ratio','tuition','projected'];[...summary.children].forEach((c,i)=>c.style.gridColumn=positions[keys[i]]||9);
+        for(const table of item.querySelectorAll('.faculty-unit-body table')){
+          const header=table.querySelector('thead tr');if(!header)continue;const labels=[...header.children].map(c=>c.textContent.trim());
+          const cl=labels.indexOf('Class units'),tu=labels.indexOf('Teaching units'),ra=labels.findIndex(t=>/per Teaching-Load Unit/i.test(t));
+          if(cl<0||tu<0||ra<0)continue;
+          // Keep existing section, allocation and numeric values; merge the two unit cells.
+          for(const row of table.querySelectorAll('thead tr,tbody tr,tfoot tr')){
+            const cells=[...row.children];if(cells.length!==labels.length)continue;
+            const combined=cells[cl];if(row.parentElement.tagName==='THEAD')combined.textContent='Class Units/Teaching Units';
+            else combined.textContent=(cells[cl].textContent.trim()||'—')+'/'+cells[tu].textContent.trim();
+            const order=[0,2,4,cl,ra,6,7,8,9];const seen=new Set();const result=[];
+            for(const i of order){if(i===tu||!cells[i]||seen.has(i))continue;seen.add(i);result.push(cells[i]);}
+            row.replaceChildren(...result);
+          }
+          table.querySelectorAll('colgroup').forEach(g=>g.remove());const group=document.createElement('colgroup');widths.forEach(w=>{const col=document.createElement('col');col.style.width=w+'px';group.append(col)});table.prepend(group);
+        }
+      }
+    }
+    const renderBeforeCombinedUnits=renderFacultyUnits;
+    renderFacultyUnits=function(){renderBeforeCombinedUnits();combineSemesterScreenUnits();};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',renderBeforeCombinedUnits);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    combineSemesterScreenUnits();
 </script></body>
 </html>
