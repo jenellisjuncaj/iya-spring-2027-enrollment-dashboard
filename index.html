@@ -1854,7 +1854,7 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
 .annual-spring-card .annual-course-detail-table .spring-assistant-course-note small{font-size:12px;line-height:1.6;margin-top:10px}
 .annual-spring-card .annual-spring-scroll{margin:0}
 @media print{.annual-spring-card{margin:0}.annual-spring-category{font-size:17px;padding:9px 12px;margin-bottom:14px}.annual-spring-table,.annual-course-detail-table{min-width:0!important;width:100%!important;table-layout:fixed;margin:0 0 20px}.annual-spring-table th,.annual-spring-table td,.annual-course-detail-table th,.annual-course-detail-table td{padding:16px 10px!important;font-size:9px!important;position:static!important}.annual-spring-summary tbody th,.annual-spring-summary tbody td{font-size:10px!important}.annual-spring-card .annual-year-course-block>summary,.annual-spring-card details.annual-semester-details>summary{display:block;list-style:none;font-size:12px;padding:18px 0 12px}.annual-year-course-block>summary::-webkit-details-marker,.annual-semester-details>summary::-webkit-details-marker{display:none}.annual-spring-card .annual-course-detail-table .spring-assistant-course-note strong,.annual-spring-card .annual-course-detail-table .spring-assistant-course-note small{font-size:9px!important}}
-</style></head>
+</style><style>.annual-spring-card .annual-totals-heading{font-size:15px;margin:18px 0 12px;line-height:1.5;color:#203d4e;font-weight:600}</style></head>
 <body>
   <header>
     <div class="wrap hero">
@@ -15129,6 +15129,21 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     const annualPdfBeforeExactSpringStyle=facultyYearPrintReport;
     facultyYearPrintReport=function(categories,facultyNames=null){const raw=annualPdfBeforeExactSpringStyle(categories,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');matchAnnualCardsToSpring(doc,doc);const style=doc.createElement('style');style.textContent=ANNUAL_EXACT_SPRING_STYLE;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
     document.getElementById('facultyYearSearch').removeEventListener('input',annualRenderBeforeExactSpringStyle);document.getElementById('facultyYearSearch').addEventListener('input',renderFacultyYearOverview);
+    renderFacultyYearOverview();
+
+    function simplifyAnnualFacultyReport(root,doc=document){
+      for(const card of root.querySelectorAll('.annual-spring-card')){
+        card.querySelector(':scope > .annual-semester-details')?.remove();
+        const summary=card.querySelector('.annual-spring-summary');if(!summary)continue;
+        summary.setAttribute('aria-label','Academic year totals 2026–2027');
+        if(!card.querySelector('.annual-totals-heading')){const heading=doc.createElement('h4');heading.className='annual-totals-heading';heading.textContent='Academic year totals — 2026–2027';summary.closest('.annual-spring-scroll').before(heading);}
+      }
+    }
+    const annualRenderBeforeCleanTotals=renderFacultyYearOverview;
+    renderFacultyYearOverview=function(){annualRenderBeforeCleanTotals();simplifyAnnualFacultyReport(document.getElementById('facultyYearOverviewList'));};
+    const annualPdfBeforeCleanTotals=facultyYearPrintReport;
+    facultyYearPrintReport=function(categories,facultyNames=null){const raw=annualPdfBeforeCleanTotals(categories,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');simplifyAnnualFacultyReport(doc,doc);const style=doc.createElement('style');style.textContent='.annual-totals-heading{font:600 15px Arial,sans-serif;color:#203d4e;margin:18px 0 12px;line-height:1.5}@media print{.annual-totals-heading{font-size:12px;break-after:avoid}}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    document.getElementById('facultyYearSearch').removeEventListener('input',annualRenderBeforeCleanTotals);document.getElementById('facultyYearSearch').addEventListener('input',renderFacultyYearOverview);
     renderFacultyYearOverview();
 </script></body>
 </html>
