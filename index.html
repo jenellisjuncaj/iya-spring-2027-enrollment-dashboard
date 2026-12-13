@@ -1654,6 +1654,11 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyAssistantHiring .table-wrap:focus-visible{outline:3px solid #245e80;outline-offset:-3px;border-radius:4px}
 #facultyAssistantHiring .ca-planning-table tbody tr:hover td{box-shadow:inset 0 0 0 9999px #245e8009}
 @media(max-width:700px){#facultyAssistantHiring .ca-planning-table th,#facultyAssistantHiring .ca-planning-table td{padding:14px 12px!important}}
+</style><style>
+.ca-full-pdf-categories{display:flex;flex-wrap:wrap;gap:10px 20px;border:1px solid #b8ceda;border-radius:8px;padding:14px 18px;margin:16px 0;background:#f4f8fb;color:#203e50}.ca-full-pdf-categories legend{padding:0 6px;font-weight:700}.ca-full-pdf-categories label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;cursor:pointer}.ca-full-pdf-categories input{width:19px;height:19px;accent-color:#245e80}.ca-full-pdf-categories input:focus-visible{outline:3px solid #245e80;outline-offset:3px}
+#facultyYearOverviewList .faculty-course-assistant-total td,#facultyYearOverviewList .faculty-spring-assistant-request td{padding:20px!important;vertical-align:middle!important}
+#facultyYearOverviewList .faculty-course-assistant-total .assistant-allocation-details,#facultyYearOverviewList .faculty-spring-assistant-request .assistant-allocation-details{width:calc(var(--teaching-column-width,260px) - 40px);max-width:calc(var(--teaching-column-width,260px) - 40px)!important;margin:0!important;padding:0 4px;text-align:center;line-height:1.55}
+#facultyYearOverviewList .assistant-allocation-details summary{padding:12px 0!important;text-align:center;white-space:normal!important;overflow-wrap:anywhere;line-height:1.55}
 </style></head>
 <body>
   <header>
@@ -13911,11 +13916,21 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     });
     renderCaPlanning();
 
+    const caHiringPdfSelections={spring:new Set(facultyYearPdfCategoryNames),fall:new Set(facultyYearPdfCategoryNames),summer:new Set(facultyYearPdfCategoryNames)};
     function caFullHiringPrintReport(term) {
       ensureCaFullPrintControls();
       const id={spring:'caSpringPlanningTable',fall:'caFallPlanningTable',summer:'caSummerPlanningTable'}[term];
       const source=document.querySelector('#'+id+' table');if(!source)return null;
+      const selected=caHiringPdfSelections[term]||new Set(facultyYearPdfCategoryNames);
+      if(!selected.size)return null;
       const table=source.cloneNode(true);
+      for(const row of [...table.querySelectorAll('tbody tr')]){
+        if(row.children[0]?.colSpan>1){row.remove();continue;}
+        const names=row.children[0].textContent.trim().split(/\s+\/\s+/);
+        if(!names.some(name=>selected.has(facultyRosterCategory(name.trim()))))row.remove();
+      }
+      if(!table.querySelector('tbody tr')){const row=table.querySelector('tbody').insertRow(),cell=row.insertCell();cell.colSpan=table.querySelectorAll('thead th').length;cell.textContent='No course assistant records for the selected faculty categories.';}
+
       for(const detail of table.querySelectorAll('details'))detail.open=true;
       for(const button of table.querySelectorAll('button'))button.replaceWith(document.createTextNode(button.textContent.replace(/[\u2191\u2193\u2195]/g,'').trim()));
       for(const element of [table,...table.querySelectorAll('*')]){element.removeAttribute('style');element.removeAttribute('id');}
@@ -13931,13 +13946,13 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const note=term==='spring'?'Requested course assistant support only. Appointments and projected costs are not confirmed. Blank projected costs mean no estimate has been provided. Request numbering identifies each course within a faculty request group.':term==='fall'?'Recorded allocations through October 2026. Faculty course context does not confirm an assistant-to-course assignment.':'No Summer 2027 requests have been provided.';
       return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title} — Full Course Assistant Hiring Needs</title><style>
       @page{size:landscape;margin:10mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#203c4d;margin:20px;line-height:1.5}h1{font-size:21px;margin-bottom:4px}h2{font-size:16px}p{line-height:1.5}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{position:static!important;padding:10px 7px;border:1px solid #c9d6de;vertical-align:middle;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums;min-width:0!important;max-width:100%;box-shadow:none!important}th{background:#e6eef3;color:#203c4d;font-weight:700}td.print-text-cell{text-align:left}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}tbody tr:nth-child(even){background:#f4f8fb}small,span,summary,p,details{max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere!important}summary{font-weight:600;margin-bottom:7px}details p{margin:7px 0}.leadership-load-metric-header{background:#193e50;color:#fff}.leadership-load-metric-value{background:#eaf3f8;font-weight:bold;font-size:12px}.allocated-assistant-expense{color:#a31b27;font-weight:bold}.tools{padding:12px;background:#edf3f6;margin-bottom:18px}button{padding:12px;cursor:pointer}button:focus-visible{outline:3px solid #245e80}@media print{body{margin:0}.tools{display:none}th,td{font-size:9px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-      </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF. Landscape orientation recommended.</div><h1>USC Iovine and Young Academy</h1><h2>${title} — Course Assistant Hiring Needs</h2><p>${facultyUnitsEscape(note)}</p><p>Full table · current sort order · comments expanded</p>${table.outerHTML}</body></html>`;
+      </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF. Landscape orientation recommended.</div><h1>USC Iovine and Young Academy</h1><h2>${title} — Course Assistant Hiring Needs</h2><p>${facultyUnitsEscape(note)}</p><p>Full table · ${facultyUnitsEscape([...selected].join(" / "))} · current sort order · comments expanded</p>${table.outerHTML}</body></html>`;
     }
     const caPlanningBeforeFullTablePrint=renderCaPlanning;
     renderCaPlanning=function(){caPlanningBeforeFullTablePrint();for(const [term,id] of [['spring','caSpringPlanningTable'],['fall','caFallPlanningTable'],['summer','caSummerPlanningTable']]){const toolbar=document.querySelector('#'+id+' .ca-course-print-toolbar');if(toolbar)toolbar.insertAdjacentHTML('beforeend',`<button type="button" data-ca-full-print="${term}" style="margin:8px">Print / Save PDF — Full Table</button><span class="ca-full-print-status" role="status"></span>`);}};
     document.getElementById('facultyAssistantHiring').addEventListener('click',event=>{
       const button=event.target.closest('[data-ca-full-print]');if(!button)return;
-      const html=caFullHiringPrintReport(button.dataset.caFullPrint);if(!html){button.nextElementSibling.textContent='The table is loading. Please try again.';return;}
+      const html=caFullHiringPrintReport(button.dataset.caFullPrint);if(!html){button.nextElementSibling.textContent='Select at least one faculty category, or wait for the table to finish loading.';return;}
       const report=window.open('','_blank');if(!report){button.nextElementSibling.textContent='Allow pop-ups to open the full-table report.';return;}
       report.opener=null;report.document.open();report.document.write(html);report.document.close();
     });
@@ -13946,6 +13961,14 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     function ensureCaFullPrintControls(){
       for(const [term,id] of [['spring','caSpringPlanningTable'],['fall','caFallPlanningTable'],['summer','caSummerPlanningTable']]){
         const target=document.getElementById(id);if(!target?.querySelector('table'))continue;
+        if(!target.querySelector('.ca-full-pdf-categories')){
+          const fieldset=document.createElement('fieldset');fieldset.className='ca-full-pdf-categories';fieldset.dataset.term=term;
+          fieldset.innerHTML='<legend>Full-table PDF: select faculty categories</legend><label><input type="checkbox" data-ca-pdf-all checked> All faculty</label>'+facultyYearPdfCategoryNames.map((category,i)=>`<label><input type="checkbox" data-ca-pdf-category="${i}" checked> ${facultyUnitsEscape(category)}</label>`).join('');
+          const selected=caHiringPdfSelections[term];fieldset.querySelectorAll('[data-ca-pdf-category]').forEach(box=>box.checked=selected.has(facultyYearPdfCategoryNames[Number(box.dataset.caPdfCategory)]));
+          const all=fieldset.querySelector('[data-ca-pdf-all]');all.checked=selected.size===facultyYearPdfCategoryNames.length;all.indeterminate=selected.size>0&&!all.checked;
+          target.prepend(fieldset);
+        }
+
         if(!target.querySelector('[data-ca-full-print]'))target.insertAdjacentHTML('afterbegin',`<div class="ca-course-print-toolbar"><button type="button" data-ca-full-print="${term}">Print / Save PDF — Full Table</button><span class="ca-full-print-status" role="status"></span></div>`);
       }
       const table=document.querySelector('#caSpringPlanningTable table');if(!table)return;
@@ -13961,5 +13984,21 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     }
     ensureCaFullPrintControls();
     new MutationObserver(ensureCaFullPrintControls).observe(document.getElementById('facultyAssistantHiring'),{childList:true,subtree:true});
+
+    document.getElementById('facultyAssistantHiring').addEventListener('change',event=>{
+      const fieldset=event.target.closest('.ca-full-pdf-categories');if(!fieldset)return;
+      const term=fieldset.dataset.term,boxes=[...fieldset.querySelectorAll('[data-ca-pdf-category]')],all=fieldset.querySelector('[data-ca-pdf-all]');
+      if(event.target===all)boxes.forEach(box=>box.checked=all.checked);
+      caHiringPdfSelections[term]=new Set(boxes.filter(box=>box.checked).map(box=>facultyYearPdfCategoryNames[Number(box.dataset.caPdfCategory)]));
+      all.checked=boxes.every(box=>box.checked);all.indeterminate=boxes.some(box=>box.checked)&&!all.checked;
+    });
+    function alignAnnualAssistantSummaries(){
+      const table=document.querySelector('#facultyYearOverviewList table');if(!table)return;
+      const heading=table.querySelector('thead th:nth-child(3)');if(heading && heading.getBoundingClientRect().width>0)table.style.setProperty('--teaching-column-width',heading.getBoundingClientRect().width+'px');
+    }
+    new MutationObserver(alignAnnualAssistantSummaries).observe(document.getElementById('facultyYearOverviewList'),{childList:true,subtree:true});
+    window.addEventListener('resize',alignAnnualAssistantSummaries);
+    document.getElementById('facultyUnitsSection').addEventListener('toggle',()=>requestAnimationFrame(alignAnnualAssistantSummaries),true);
+    alignAnnualAssistantSummaries();
 </script></body>
 </html>
