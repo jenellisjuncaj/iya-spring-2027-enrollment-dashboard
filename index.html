@@ -12202,6 +12202,20 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
         const page=document.createElement(&#x27;section&#x27;);page.className=&#x27;semester-faculty-print-page&#x27;;page.setAttribute(&#x27;aria-label&#x27;,name+&#x27; faculty load card&#x27;);
         let contentStarted=false;
         for(const node of [...single.body.children]){if(node.matches(&#x27;h2,table,section&#x27;))contentStarted=true;if(contentStarted)page.append(node.cloneNode(true));}
+        if(includeCourses){
+          const summary=page.querySelector(&#x27;table&#x27;);
+          const order=[0,3,5,1,2,4,6,7];
+          if(summary)for(const row of summary.querySelectorAll(&#x27;tr&#x27;)){
+            const cells=[...row.children];for(const index of order)if(cells[index])row.append(cells[index]);
+          }
+          // Both tables use the same columns: load, enrollment, credit hours and tuition align.
+          const tables=[...page.querySelectorAll(&#x27;:scope &gt; table&#x27;)];
+          for(const table of tables){
+            const count=table.querySelectorAll(&#x27;thead tr:first-child &gt; th&#x27;).length;
+            const cols=document.createElement(&#x27;colgroup&#x27;);
+            for(let index=0;index&lt;count;index++){const col=document.createElement(&#x27;col&#x27;);col.style.width=(index===0?26:74/(count-1))+&#x27;%&#x27;;cols.append(col);}table.prepend(cols);
+          }
+        }
         report.body.append(page);
       }
       const style=report.createElement(&#x27;style&#x27;);style.textContent=&#x27;.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}&#x27;;report.head.append(style);
@@ -14244,6 +14258,20 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
         const page=document.createElement('section');page.className='semester-faculty-print-page';page.setAttribute('aria-label',name+' faculty load card');
         let contentStarted=false;
         for(const node of [...single.body.children]){if(node.matches('h2,table,section'))contentStarted=true;if(contentStarted)page.append(node.cloneNode(true));}
+        if(includeCourses){
+          const summary=page.querySelector('table');
+          const order=[0,3,5,1,2,4,6,7];
+          if(summary)for(const row of summary.querySelectorAll('tr')){
+            const cells=[...row.children];for(const index of order)if(cells[index])row.append(cells[index]);
+          }
+          // Both tables use the same columns: load, enrollment, credit hours and tuition align.
+          const tables=[...page.querySelectorAll(':scope > table')];
+          for(const table of tables){
+            const count=table.querySelectorAll('thead tr:first-child > th').length;
+            const cols=document.createElement('colgroup');
+            for(let index=0;index<count;index++){const col=document.createElement('col');col.style.width=(index===0?26:74/(count-1))+'%';cols.append(col);}table.prepend(cols);
+          }
+        }
         report.body.append(page);
       }
       const style=report.createElement('style');style.textContent='.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}';report.head.append(style);
