@@ -12118,6 +12118,20 @@ details{min-width:0!important;max-width:100%!important;white-space:normal!import
 .allocated-assistant-expense{white-space:normal!important}
 thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid;page-break-inside:avoid}h2,h3{break-after:avoid}section{break-inside:auto}
 @media print{body{margin:0!important}th,td{font-size:9px!important}a{overflow-wrap:anywhere}.tools{display:none!important}}
+
+/* Comfortable semester load-card print spacing. */
+thead th{padding:14px 10px!important;line-height:1.55!important}
+tbody td,tbody th,tfoot td,tfoot th{padding:16px 10px!important;line-height:1.6!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}
+tbody td{text-align:center!important;font-variant-numeric:tabular-nums}
+tbody td:first-child{text-align:left!important}
+tbody tr:has(th[scope=row]) td{text-align:center!important}
+tbody th[scope=row]{text-align:left!important}
+small{margin-top:10px!important;line-height:1.6!important;white-space:normal!important;overflow-wrap:anywhere!important}
+tbody td:first-child small,tbody td:first-child .spring-assistant-course-note{text-align:left!important}
+.spring-assistant-course-note{padding:14px 12px!important;margin:12px 0 6px!important;line-height:1.6!important}
+.spring-assistant-course-note strong,.spring-assistant-course-note small{line-height:1.6!important;font-size:10px!important}
+h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24px!important}
+@media print{thead th{padding:14px 10px!important}tbody td,tbody th,tfoot td,tfoot th{padding:16px 10px!important}tr{break-inside:avoid;page-break-inside:avoid}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button onclick=&quot;window.print()&quot;&gt;Print / Save PDF&lt;/button&gt; Choose “Save as PDF” in the print dialog. Landscape layout recommended.&lt;/div&gt;&lt;h1&gt;USC Iovine and Young Academy — Faculty Units&lt;/h1&gt;&lt;p&gt;Fall 2026 · ${esc(categories.join(&#x27; / &#x27;))}&lt;br&gt;Enrollment snapshot: ${esc(dashboardData.currentSnapshot||&#x27;Current dashboard data&#x27;)}&lt;br&gt;Prepared: ${esc(new Date().toLocaleString(&#x27;en-US&#x27;,{timeZone:&#x27;America/Los_Angeles&#x27;,timeZoneName:&#x27;short&#x27;}))}&lt;/p&gt;${content}&lt;p&gt;* Known subtotals; unverified assignments excluded where applicable. Total students represents course enrollments, not unique students. Hybrid pairs count once toward teaching load; co-teaching allocations are split equally. Estimated tuition value uses $2,539 per credit unit and is a planning estimate, not actual revenue collected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;`;
     }
     document.getElementById(&#x27;facultyPdfCreate&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
@@ -13611,6 +13625,20 @@ details{min-width:0!important;max-width:100%!important;white-space:normal!import
 .allocated-assistant-expense{white-space:normal!important}
 thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid;page-break-inside:avoid}h2,h3{break-after:avoid}section{break-inside:auto}
 @media print{body{margin:0!important}th,td{font-size:9px!important}a{overflow-wrap:anywhere}.tools{display:none!important}}
+
+/* Comfortable semester load-card print spacing. */
+thead th{padding:14px 10px!important;line-height:1.55!important}
+tbody td,tbody th,tfoot td,tfoot th{padding:16px 10px!important;line-height:1.6!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}
+tbody td{text-align:center!important;font-variant-numeric:tabular-nums}
+tbody td:first-child{text-align:left!important}
+tbody tr:has(th[scope=row]) td{text-align:center!important}
+tbody th[scope=row]{text-align:left!important}
+small{margin-top:10px!important;line-height:1.6!important;white-space:normal!important;overflow-wrap:anywhere!important}
+tbody td:first-child small,tbody td:first-child .spring-assistant-course-note{text-align:left!important}
+.spring-assistant-course-note{padding:14px 12px!important;margin:12px 0 6px!important;line-height:1.6!important}
+.spring-assistant-course-note strong,.spring-assistant-course-note small{line-height:1.6!important;font-size:10px!important}
+h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24px!important}
+@media print{thead th{padding:14px 10px!important}tbody td,tbody th,tfoot td,tfoot th{padding:16px 10px!important}tr{break-inside:avoid;page-break-inside:avoid}}
 </style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose “Save as PDF” in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units</h1><p>Spring 2027 · ${esc(categories.join(' / '))}<br>Enrollment snapshot: ${esc(dashboardData.currentSnapshot||'Current dashboard data')}<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${content}<p>* Known subtotals; unverified assignments excluded where applicable. Total students represents course enrollments, not unique students. Hybrid pairs count once toward teaching load; co-teaching allocations are split equally. Estimated tuition value uses $2,539 per credit unit and is a planning estimate, not actual revenue collected.</p></body></html>`;
     }
     document.getElementById('facultyPdfCreate').addEventListener('click',()=>{
