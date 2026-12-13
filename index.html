@@ -12186,6 +12186,27 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
     });
     ensureIndividualSemesterPrintButtons();
     new MutationObserver(ensureIndividualSemesterPrintButtons).observe(document.getElementById(&#x27;facultyUnitsList&#x27;),{childList:true,subtree:true});
+
+    const semesterPdfBeforeFacultyPageBreaks=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){
+      const original=semesterPdfBeforeFacultyPageBreaks(categories,includeCourses,facultyNames);
+      if(!original)return original;
+      const parser=new DOMParser(),report=parser.parseFromString(original,&#x27;text/html&#x27;);
+      const names=[...new Set([...report.querySelectorAll(&#x27;tbody th[scope=&quot;row&quot;]&#x27;)].map(cell=&gt;cell.textContent.trim()))];
+      if(!names.length)return original;
+      const headingNodes=[];
+      for(const node of [...report.body.children]){if(node.matches(&#x27;h2,table,section&#x27;))break;headingNodes.push(node.cloneNode(true));}
+      report.body.replaceChildren(...headingNodes);
+      for(const name of names){
+        const single=parser.parseFromString(semesterPdfBeforeFacultyPageBreaks([facultyRosterCategory(name)],includeCourses,[name]),&#x27;text/html&#x27;);
+        const page=document.createElement(&#x27;section&#x27;);page.className=&#x27;semester-faculty-print-page&#x27;;page.setAttribute(&#x27;aria-label&#x27;,name+&#x27; faculty load card&#x27;);
+        let contentStarted=false;
+        for(const node of [...single.body.children]){if(node.matches(&#x27;h2,table,section&#x27;))contentStarted=true;if(contentStarted)page.append(node.cloneNode(true));}
+        report.body.append(page);
+      }
+      const style=report.createElement(&#x27;style&#x27;);style.textContent=&#x27;.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}&#x27;;report.head.append(style);
+      return &#x27;&lt;!doctype html&gt;&#x27;+report.documentElement.outerHTML;
+    };
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -14207,5 +14228,26 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const report=window.open('','_blank');if(!report){status.textContent='Allow pop-ups to open your report.';return;}report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent='Report opened. Choose Print / Save PDF in the report.';
     });
     updateYearPrintPreview();
+
+    const semesterPdfBeforeFacultyPageBreaks=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){
+      const original=semesterPdfBeforeFacultyPageBreaks(categories,includeCourses,facultyNames);
+      if(!original)return original;
+      const parser=new DOMParser(),report=parser.parseFromString(original,'text/html');
+      const names=[...new Set([...report.querySelectorAll('tbody th[scope="row"]')].map(cell=>cell.textContent.trim()))];
+      if(!names.length)return original;
+      const headingNodes=[];
+      for(const node of [...report.body.children]){if(node.matches('h2,table,section'))break;headingNodes.push(node.cloneNode(true));}
+      report.body.replaceChildren(...headingNodes);
+      for(const name of names){
+        const single=parser.parseFromString(semesterPdfBeforeFacultyPageBreaks([facultyRosterCategory(name)],includeCourses,[name]),'text/html');
+        const page=document.createElement('section');page.className='semester-faculty-print-page';page.setAttribute('aria-label',name+' faculty load card');
+        let contentStarted=false;
+        for(const node of [...single.body.children]){if(node.matches('h2,table,section'))contentStarted=true;if(contentStarted)page.append(node.cloneNode(true));}
+        report.body.append(page);
+      }
+      const style=report.createElement('style');style.textContent='.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}';report.head.append(style);
+      return '<!doctype html>'+report.documentElement.outerHTML;
+    };
 </script></body>
 </html>
