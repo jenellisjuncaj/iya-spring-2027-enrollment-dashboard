@@ -13553,7 +13553,10 @@ window.excelFacilityMeetingData = [
         const allocations=metrics.filter(g=>r.facultyNames.has(g.name)).flatMap(g=>g.rows).filter(row=>String(row.item.section)===r.section);
         const valid=allocations.length>0&&allocations.every(row=>row.allocated!==null&&row.creditHours!==null);
         const units=valid?allocations.reduce((n,row)=>n+row.allocated,0):null,sch=valid?allocations.reduce((n,row)=>n+row.creditHours,0):null;
-        return {...r,faculty:[...r.facultyNames].sort(facultyLastNameCompare).join(' / '),candidate:[...r.candidates].join(', ')||'Not identified',positions:1,enrolled:source?.enrolled??null,units,sch,ratio:units>0?sch/units:null,projected:null,status:r.facultyNames.size>1?'Joint request · shared position':'Requested · not approved'};
+        const leadFaculty=[...r.facultyNames].sort(facultyLastNameCompare)[0];
+        const facultyRequests=[...new Set((springCourseAssistantRequests[leadFaculty]||[]).flatMap(request=>request.courses.map(course=>course.split('|')[1]?.trim()).filter(Boolean)))];
+        const requestNumber=facultyRequests.indexOf(r.section)+1,requestTotal=facultyRequests.length;
+        return {...r,requestNumber,requestTotal,faculty:[...r.facultyNames].sort(facultyLastNameCompare).join(' / '),candidate:[...r.candidates].join(', ')||'Not identified',positions:1,enrolled:source?.enrolled??null,units,sch,ratio:units>0?sch/units:null,projected:null,status:r.facultyNames.size>1?'Joint request · shared position':'Requested · not approved'};
       });
     }
     function caFallPlanningRows(){
@@ -13568,9 +13571,9 @@ window.excelFacilityMeetingData = [
       const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2});
       if(rows===null)return '<p>Loading Fall roster…</p>';
       const sort=caPlanningSort[term];
-      rows.sort((a,b)=>{const av=a[sort.key],bv=b[sort.key];if(av==null&&bv!=null)return 1;if(bv==null&&av!=null)return -1;const delta=sort.key==='faculty'?facultyLastNameCompare(a.faculty.split(' / ')[0],b.faculty.split(' / ')[0]):typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));return delta*sort.direction||facultyLastNameCompare(a.faculty,b.faculty);});
+      rows.sort((a,b)=>{const av=sort.key==='positions'&&term==='spring'?a.requestTotal*100+a.requestNumber:a[sort.key],bv=sort.key==='positions'&&term==='spring'?b.requestTotal*100+b.requestNumber:b[sort.key];if(av==null&&bv!=null)return 1;if(bv==null&&av!=null)return -1;const delta=sort.key==='faculty'?facultyLastNameCompare(a.faculty.split(' / ')[0],b.faculty.split(' / ')[0]):typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));return delta*sort.direction||facultyLastNameCompare(a.faculty,b.faculty);});
       return `<div class="table-wrap" tabindex="0" role="region" aria-label="${term==='spring'?'Spring requests':'Fall recorded allocations'}"><table class="ca-planning-table"><thead><tr>${columns.map(([key,label])=>`<th>${key==='projected'?esc(label):`<button type="button" data-ca-sort="${key}" data-ca-term="${term}" aria-label="Sort ${esc(label)}">${esc(label)} ${sort.key===key?(sort.direction===1?'↑':'↓'):'↕'}</button>`}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${columns.map(([key])=>{
-        let value=r[key];if(key==='courses')return `<td><details><summary>Faculty course context · mapping pending</summary>${r.courses.map(esc).join('<br>')}</details></td>`;
+        let value=r[key];if(key==='positions'&&term==='spring')return `<td>${r.requestNumber}/${r.requestTotal} requests</td>`;if(key==='courses')return `<td><details><summary>Faculty course context · mapping pending</summary>${r.courses.map(esc).join('<br>')}</details></td>`;
         if(key==='expense')return `<td class="allocated-assistant-expense">(${money(value)})</td>`;
         if(value==null)return '<td></td>';
         return `<td>${typeof value==='number'?fmt(value):esc(value)}</td>`;
