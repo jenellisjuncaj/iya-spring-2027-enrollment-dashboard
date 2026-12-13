@@ -1562,6 +1562,18 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyAssistantHiring .ca-planning-table td details>summary{min-height:44px;align-content:center;color:#235a76;cursor:pointer;font-weight:650}
 #facultyAssistantHiring .ca-planning-table button:focus-visible,#facultyAssistantHiring .table-wrap:focus-visible{outline:3px solid #176b9b;outline-offset:-3px}
 @media(max-width:650px){#facultyAssistantHiring .ca-planning-panel{padding:8px}#facultyAssistantHiring .ca-planning-table th,#facultyAssistantHiring .ca-planning-table td{padding:14px 16px}}
+
+/* Freeze request identity columns while quantitative measures scroll. */
+#caSpringPlanningTable .ca-planning-table{--ca-faculty-width:210px;--ca-course-width:340px;border-collapse:separate;border-spacing:0}
+#caSpringPlanningTable .ca-planning-table th:first-child,#caSpringPlanningTable .ca-planning-table td:first-child{position:sticky;left:0;width:var(--ca-faculty-width);min-width:var(--ca-faculty-width);max-width:var(--ca-faculty-width);z-index:3;background:#fff}
+#caSpringPlanningTable .ca-planning-table th:nth-child(2),#caSpringPlanningTable .ca-planning-table td:nth-child(2){position:sticky;left:var(--ca-faculty-width);width:var(--ca-course-width);min-width:var(--ca-course-width);max-width:var(--ca-course-width);z-index:3;background:#fff;box-shadow:3px 0 4px #0002}
+#caSpringPlanningTable .ca-planning-table thead th:first-child,#caSpringPlanningTable .ca-planning-table thead th:nth-child(2){z-index:5;background:#e7eef2}
+#caSpringPlanningTable .ca-planning-table tbody tr:nth-child(even)>td:first-child,#caSpringPlanningTable .ca-planning-table tbody tr:nth-child(even)>td:nth-child(2){background:#f4f8fb}
+#caSpringPlanningTable .ca-planning-table tbody tr:hover>td:first-child,#caSpringPlanningTable .ca-planning-table tbody tr:hover>td:nth-child(2){background:#eaf2f7}
+#caSpringPlanningTable .ca-planning-table th:nth-child(6),#caSpringPlanningTable .ca-planning-table td:nth-child(6){width:230px;min-width:230px}
+#caSpringPlanningTable .ca-planning-table th:nth-child(7),#caSpringPlanningTable .ca-planning-table td:nth-child(7),#caSpringPlanningTable .ca-planning-table th:nth-child(8),#caSpringPlanningTable .ca-planning-table td:nth-child(8),#caSpringPlanningTable .ca-planning-table th:nth-child(9),#caSpringPlanningTable .ca-planning-table td:nth-child(9){width:155px;min-width:155px}
+@media(max-width:650px){#caSpringPlanningTable .ca-planning-table{--ca-faculty-width:120px;--ca-course-width:150px}#caSpringPlanningTable .ca-planning-table td:first-child,#caSpringPlanningTable .ca-planning-table td:nth-child(2),#caSpringPlanningTable .ca-planning-table th:first-child,#caSpringPlanningTable .ca-planning-table th:nth-child(2){font-size:.8rem;padding:10px}}
+.ca-course-print-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 16px}.ca-course-print-toolbar button{padding:11px 16px;min-height:44px;border:1px solid #b5cbd8;border-radius:6px;background:#193c50;color:#fff;font-weight:700;cursor:pointer}.ca-course-print-toolbar button:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -13607,7 +13619,7 @@ window.excelFacilityMeetingData = [
     }
     function renderCaPlanning(){
       const spring=caSpringPlanningRows();
-      document.getElementById('caSpringPlanningTable').innerHTML=`<p class="ca-planning-count">${spring.length} requested positions across ${spring.length} distinct course sections · projected total: <span class="assistant-blank" aria-label="Projected total not provided">&nbsp;</span></p>`+caPlanningTable('spring',spring,[['faculty','Faculty'],['course','Course / class name'],['section','Section'],['candidate','Proposed assistants'],['positions','Requested positions'],['enrolled','Enrolled students'],['units','Allocated teaching units'],['sch','Attributed student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['projected','Projected cost']]);
+      document.getElementById('caSpringPlanningTable').innerHTML=`<p class="ca-planning-count">${spring.length} requested positions across ${spring.length} distinct course sections · projected total: <span class="assistant-blank" aria-label="Projected total not provided">&nbsp;</span></p>`+caPlanningTable('spring',spring,[['faculty','Faculty'],['course','Course / class name'],['section','Section'],['candidate','Proposed assistants'],['positions','Requested positions'],['ratio','Student Credit Hours per Teaching-Load Unit'],['enrolled','Enrolled students'],['units','Allocated teaching units'],['sch','Attributed student credit hours'],['projected','Projected cost']]);
       document.getElementById('caFallPlanningTable').innerHTML=caPlanningTable('fall',caFallPlanningRows(),[['faculty','Faculty'],['candidate','Course assistant'],['courses','Faculty course context'],['ratio','Faculty Student Credit Hours per Teaching-Load Unit'],['expense','Recorded allocated expense'],['projected','Projected cost']]);
       document.getElementById('caSummerPlanningTable').innerHTML='<div class="table-wrap"><table class="ca-planning-table"><thead><tr><th>Faculty</th><th>Course / section</th><th>Proposed assistant</th><th>Requested positions</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Projected cost</th></tr></thead><tbody><tr><td colspan="6">No Summer 2027 requests have been provided.</td></tr></tbody></table></div>';
     }
@@ -13651,5 +13663,16 @@ window.excelFacilityMeetingData = [
     const hiringRenderBeforeMetricEmphasis=renderCaPlanning;
     renderCaPlanning=function(){hiringRenderBeforeMetricEmphasis();emphasizeCourseLoadMetric();};
     emphasizeCourseLoadMetric();
+
+    const caPlanningBeforeCourseListPrint=renderCaPlanning;
+    renderCaPlanning=function(){caPlanningBeforeCourseListPrint();const target=document.getElementById('caSpringPlanningTable');target.insertAdjacentHTML('afterbegin','<div class="ca-course-print-toolbar"><button type="button" id="caCourseListPrint">Print / Save PDF — Course List</button><span id="caCourseListPrintStatus" role="status"></span></div>');};
+    document.getElementById('caSpringPlanningTable').addEventListener('click',event=>{
+      if(!event.target.closest('#caCourseListPrint'))return;
+      const rows=[...document.querySelectorAll('#caSpringPlanningTable tbody tr')].map(row=>[...row.children].slice(0,3).map(cell=>cell.textContent.trim()));
+      const esc=facultyUnitsEscape;
+      const report=window.open('','_blank');if(!report){document.getElementById('caCourseListPrintStatus').textContent='Allow pop-ups to open the print-ready course list.';return;}
+      report.opener=null;report.document.open();report.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spring 2027 — Course Assistant Request Course List</title><style>@page{size:landscape;margin:14mm}body{font:12px Arial,sans-serif;color:#203c4d;margin:24px}h1{font-size:22px}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{padding:12px;border-bottom:1px solid #cad5dc;text-align:left;vertical-align:middle;overflow-wrap:break-word}th{background:#e7eef2;print-color-adjust:exact}th:first-child{width:26%}th:last-child{width:12%;text-align:center}td:last-child{text-align:center}thead{display:table-header-group}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f4f8fb;print-color-adjust:exact}.tools{padding:12px;background:#edf3f6;margin-bottom:20px}button{padding:10px;cursor:pointer}@media print{.tools{display:none}body{margin:0}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose Save as PDF in the print dialog.</div><h1>USC Iovine and Young Academy</h1><p>Spring 2027 — course assistant requests · ${rows.length} course sections</p><table><thead><tr><th>Faculty name</th><th>Course name</th><th>Section</th></tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(value=>'<td>'+esc(value)+'</td>').join('')+'</tr>').join('')}</tbody></table></body></html>`);report.document.close();
+    });
+    renderCaPlanning();
 </script></body>
 </html>
