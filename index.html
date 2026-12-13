@@ -12305,6 +12305,13 @@ window.excelFacilityMeetingData = [
     }
 
     function courseAnnotation(item) {
+      if (['34170','34171'].includes(String(item.section)) && /^IDSN\s+585\b/.test(String(item.course))) {
+        const pair=dashboardData.sections.filter(row=>['34170','34171'].includes(String(row.section)) && /^IDSN\s+585\b/.test(String(row.course)));
+        const enrolled=pair.reduce((n,row)=>n+Number(row.enrolled||0),0),capacity=pair.reduce((n,row)=>n+Number(row.capacity||0),0);
+        const online=String(item.section)==='34171';
+        return `${online?'Online':'In-person'} · Hybrid pairing with section ${online?'34170':'34171'} · Combined in-person + online: ${enrolled} enrolled / ${capacity} seats`;
+      }
+
       if (/^ACAD[\s-]+490(?=\s|$)/.test(String(item.course || ""))) {
         return "Instructor not assigned; student enrolled.";
       }
@@ -13257,7 +13264,7 @@ window.excelFacilityMeetingData = [
     function facultyUnitsEscape(value) {
       return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
-    const facultyHybridPairs = [['34077','34058'],['34151','34158'],['34150','34152'],['34079','34099'],['34185','34186'],['10256','10259']];
+    const facultyHybridPairs = [['34170','34171'],['34077','34058'],['34151','34158'],['34150','34152'],['34079','34099'],['34185','34186'],['10256','10259']];
     function facultyHybridPair(item) { return facultyHybridPairs.find(pair=>pair.includes(String(item.section))); }
     function facultyUnitRows(sections = dashboardData.sections) {
       const groups = new Map(), seen = new Set();
