@@ -1528,6 +1528,8 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #springFacultyRoster .spring-request-summary{display:block;margin:5px 0 0 22px;color:#225e5a;font-size:.78rem;font-weight:600;line-height:1.5;white-space:normal}
 .faculty-unit-body table th.course-load-ratio-column{white-space:normal!important;min-width:160px;max-width:190px;line-height:1.4;text-transform:none!important;overflow-wrap:normal}.faculty-unit-body table td.course-load-ratio-column{min-width:160px}
 #facultyAssistantHiring .faculty-nav-badge{background:#193c50!important;color:#fff!important;border-color:#193c50!important}
+.ca-planning-panel{padding:16px}.ca-term-panel{border:1px solid #c8d6df;border-radius:8px;margin:12px 0;background:#fff}.ca-term-panel>summary{padding:16px;font:700 1rem Arial,sans-serif;color:#254c62;cursor:pointer;min-height:48px}.ca-term-panel>div,.ca-term-panel>p{margin:12px}.ca-planning-table{width:100%;min-width:1250px;border-collapse:collapse;font:400 .9rem/1.5 Arial,sans-serif}.ca-planning-table th,.ca-planning-table td{padding:12px;text-align:left;border-bottom:1px solid #dce3e7;white-space:normal;min-width:110px;vertical-align:top}.ca-planning-table th{background:#e7eef2;color:#203f52}.ca-planning-table button{font:inherit;font-weight:700;white-space:normal;background:transparent;border:0;color:inherit;min-height:44px;text-align:left;cursor:pointer}.ca-planning-table th:nth-child(2){min-width:230px}.ca-planning-table tr:nth-child(even){background:#f7fafb}.ca-planning-count{font-weight:650}.ca-planning-count .assistant-blank{display:inline-block;width:120px}.ca-planning-table button:focus-visible{outline:3px solid #176b9b;outline-offset:3px}
+.spring-faculty-comments{margin:12px 0 18px;padding:12px 16px;border:1px solid #c9d7df;border-radius:8px;background:#f0f6f9}.spring-faculty-comments>summary{font-weight:700;min-height:44px;align-content:center;cursor:pointer;color:#244f65}.spring-faculty-comments article+article{border-top:1px solid #ccd9e1;margin-top:12px;padding-top:8px}.faculty-comment-course{font-size:.8rem;color:#526675;line-height:1.5}.faculty-comment-text{white-space:pre-wrap;line-height:1.6;margin-top:8px}.ca-planning-table td.faculty-comment-text{min-width:260px}
 </style>
 </head>
 <body>
@@ -11944,27 +11946,7 @@ window.excelFacilityMeetingData = [
           <span class="collapse-control" aria-hidden="true"></span>
         </div>
       </summary>
-      <div class="collapsible-content">
-        <div class="panel">
-          <div class="table-wrap">
-            <table class="metric-table" data-table="assistants">
-              <thead>
-                <tr>
-                  <th>Priority</th>
-                  <th>Course</th>
-                  <th>Section(s)</th>
-                  <th>Instructor</th>
-                  <th class="num">Enrollment</th>
-                  <th>Need</th>
-                  <th>Status</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody id="assistantsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      <div class="collapsible-content"><div class="panel ca-planning-panel"><p class="faculty-unit-note">Spring requests: one position per distinct requested course. Joint requests count once. Proposed assistants are not confirmed hires; projected costs are blank.</p><details class="ca-term-panel" id="caSpringPlanning"><summary>Spring 2027 — requested course assistants</summary><div id="caSpringPlanningTable"></div></details><details class="ca-term-panel" id="caFallPlanning"><summary>Fall 2026 — recorded course assistant allocations</summary><p class="faculty-unit-note">Recorded highlighted expense through October 2026. Payroll identifies faculty, not individual course assignments. Course metrics below are faculty teaching context, not verified assistant assignments.</p><div id="caFallPlanningTable"></div></details><details class="ca-term-panel" id="caSummerPlanning"><summary>Summer 2027 — course assistant planning</summary><div id="caSummerPlanningTable"></div></details></div></div>
     </details></div></details>
 
 
@@ -13046,25 +13028,7 @@ window.excelFacilityMeetingData = [
       `;
     }
 
-    function renderCourseAssistants() {
-      const rows = dashboardData.courseAssistants || [];
-      document.getElementById("assistantsBody").innerHTML = rows.map(item => `
-        <tr>
-          <td><strong>${item.priority}</strong></td>
-          <td>${item.course}</td>
-          <td>${item.section}</td>
-          <td>${item.instructor}</td>
-          <td class="num">${item.enrollment}</td>
-          <td>${item.need}</td>
-          <td>${item.status}</td>
-          <td>${item.notes}</td>
-        </tr>
-      `).join("") || `
-        <tr>
-          <td colspan="8">No course assistant hiring needs have been added yet.</td>
-        </tr>
-      `;
-    }
+    function renderCourseAssistants() {}
 
     function renderFaculty() {
       document.getElementById("facultyGrid").innerHTML = dashboardData.facultyNotes.map(item => `
@@ -13335,13 +13299,13 @@ window.excelFacilityMeetingData = [
       restoredHeading.querySelector(`[data-faculty-sort="${key}"]`).focus({preventScroll:true});
       window.scrollBy({top:restoredHeading.getBoundingClientRect().top-headingTop,left:0,behavior:'instant'});
     });
-    const springCourseAssistantRequests = {"Doug Thomas": [{"courses": ["ACAD-309g | 10253 | Dreams and Madness: The Art of Japan's Golden Age of Animation", "IDSN-599 | 34090 | Building the Detective Lab - Designing an Agentic AI for Investigative Learning"], "candidate": null, "shared": false}], "Eric Quick": [{"courses": ["ACAD-184 | 10210 | Operations Management and Finance for Challenge-Based Innovation"], "candidate": "Shreya Shastry", "shared": false}], "Stephen Child": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "candidate": null, "shared": true}], "Thomas Dadourian": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "candidate": null, "shared": true}], "Grant Delgatty": [{"courses": ["ACAD-245 | 10232 | Fundamentals of Product Design", "ACAD-445 | 10281 | Designing Products for Licensing"], "candidate": null, "shared": false}], "Tamim Ahmed": [{"courses": ["IDSN-543 | 34198 | Augmented Intelligence"], "candidate": null, "shared": false}], "Tina Sharkey": [{"courses": ["IDSN-545 | 34188 | Integrative Project - Modern Brand and Community Playbook"], "candidate": "Katherine Liu", "shared": false}], "Kia McCormick": [{"courses": ["ACAD-188 | 10215 | Modeling Products with SolidWorks", "ACAD-176 | 10201 | Rapid Visualization"], "candidate": "Andy Brennan", "shared": false}], "John Bruneau": [{"courses": ["ACAD-230 | 10225 | Introduction to Interactive Physical Computing", "IDSN-572 | 34184 | Embedded Computing for Human Performance", "IDSN-539 | 34110 | Extended Reality Development"], "candidate": "Lorenzo Ametrano", "shared": false}, {"courses": ["IDSN-572 | 34184 | Embedded Computing for Human Performance"], "candidate": "Ming Jin Yong", "shared": false}, {"courses": ["ACAD-230 | 10225 | Introduction to Interactive Physical Computing"], "candidate": null, "shared": false}], "Carsten Becker": [{"courses": ["ACAD-207 | 10223 | Narrative Technology and the Human Experience", "IDSN-545 | 34098 | Integrative Project - Prototyping for XR Wearables"], "candidate": "Sophie Shim", "shared": false}], "Davina Wolter": [{"courses": ["ACAD-281 | 10247 | Constructing Experiences", "IDSN-522 | 34076 | Inclusive Design and Design Allyship", "IDSN-546 | 34113 | Integrative Studio - Constructing Experiences"], "candidate": "Steven Dang", "shared": false}]};
+    const springCourseAssistantRequests = {"Doug Thomas": [{"courses": ["ACAD-309g | 10253 | Dreams and Madness: The Art of Japan's Golden Age of Animation", "IDSN-599 | 34090 | Building the Detective Lab - Designing an Agentic AI for Investigative Learning"], "candidate": null, "shared": false}], "Eric Quick": [{"courses": ["ACAD-184 | 10210 | Operations Management and Finance for Challenge-Based Innovation"], "candidate": "Course Assistant 11", "shared": false}], "Stephen Child": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "candidate": null, "shared": true}], "Thomas Dadourian": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "candidate": null, "shared": true}], "Grant Delgatty": [{"courses": ["ACAD-245 | 10232 | Fundamentals of Product Design", "ACAD-445 | 10281 | Designing Products for Licensing"], "candidate": null, "shared": false}], "Tamim Ahmed": [{"courses": ["IDSN-543 | 34198 | Augmented Intelligence"], "candidate": null, "shared": false}], "Tina Sharkey": [{"courses": ["IDSN-545 | 34188 | Integrative Project - Modern Brand and Community Playbook"], "candidate": "Course Assistant 7", "shared": false}], "Kia McCormick": [{"courses": ["ACAD-188 | 10215 | Modeling Products with SolidWorks", "ACAD-176 | 10201 | Rapid Visualization"], "candidate": "Course Assistant 2", "shared": false}], "John Bruneau": [{"courses": ["ACAD-230 | 10225 | Introduction to Interactive Physical Computing", "IDSN-572 | 34184 | Embedded Computing for Human Performance", "IDSN-539 | 34110 | Extended Reality Development"], "candidate": "Course Assistant 8", "shared": false}, {"courses": ["IDSN-572 | 34184 | Embedded Computing for Human Performance"], "candidate": "Course Assistant 9", "shared": false}, {"courses": ["ACAD-230 | 10225 | Introduction to Interactive Physical Computing"], "candidate": null, "shared": false}], "Carsten Becker": [{"courses": ["ACAD-207 | 10223 | Narrative Technology and the Human Experience", "IDSN-545 | 34098 | Integrative Project - Prototyping for XR Wearables"], "candidate": "Course Assistant 13", "shared": false}], "Davina Wolter": [{"courses": ["ACAD-281 | 10247 | Constructing Experiences", "IDSN-522 | 34076 | Inclusive Design and Design Allyship", "IDSN-546 | 34113 | Integrative Studio - Constructing Experiences"], "candidate": "Course Assistant 14", "shared": false}]};
 
     function springAssistantCourseNote(name,item) {
       const matches=(springCourseAssistantRequests[name]||[]).filter(request=>request.courses.some(course=>course.split('|')[1]?.trim()===String(item.section)));
       if(!matches.length)return '';
       const candidates=[...new Set(matches.map(request=>request.candidate).filter(Boolean))];
-      const eligibleCandidates=String(item.section)==='34113'?candidates.filter(candidate=>candidate!=='Steven Dang'):candidates;
+      const eligibleCandidates=String(item.section)==='34113'?candidates.filter(candidate=>candidate!=='Course Assistant 14'):candidates;
       return `<span class="spring-assistant-course-note"><strong>1 course assistant requested for this course</strong><small>${eligibleCandidates.length?'Proposed on request form: '+eligibleCandidates.map(facultyUnitsEscape).join(', '):'Candidate not confirmed'}${matches.some(request=>request.shared)?' · Joint request with co-instructor':''}${matches.length>1?' · '+matches.length+' overlapping submissions':''}</small><small>Request only; appointment and cost not confirmed.</small></span>`;
     }
     function renderFacultyUnits() {
@@ -13397,7 +13361,7 @@ window.excelFacilityMeetingData = [
     });
 
 
-    const fallCourseAssistantCosts = {"Thomas Dadourian": [{"name": "Amanda Nepo", "costCents": 33156}, {"name": "Julius Howlett", "costCents": 115081, "share": "50% shared with Stephen Child; cent rounding reconciled"}], "Kia McCormick": [{"name": "Andrew Brennan", "costCents": 38418}], "Doug Thomas": [{"name": "Chelsea Zhang", "costCents": 17355}, {"name": "Gui Liao", "costCents": 15828}], "Stephen Child": [{"name": "Julius Howlett", "costCents": 115082, "share": "50% shared with Thomas Dadourian; cent rounding reconciled"}], "Eric Quick": [{"name": "Shreya Kalyanasundar Shastry", "costCents": 86108}], "Chris Swain": [{"name": "Sophia Haggray", "costCents": 34735}, {"name": "Angelina Silvestri", "costCents": 28094}], "Tina Sharkey": [{"name": "Katherine Liu", "costCents": 40901}], "Michael Kanazawa": [{"name": "Sameer Bharambe", "costCents": 87515}], "Carsten Becker": [{"name": "Sophie Shim", "costCents": 140607}]};
+    const fallCourseAssistantCosts = {"Thomas Dadourian": [{"name": "Course Assistant 1", "costCents": 33156}, {"name": "Course Assistant 6", "costCents": 115081, "share": "50% shared with Stephen Child; cent rounding reconciled"}], "Kia McCormick": [{"name": "Course Assistant 2", "costCents": 38418}], "Doug Thomas": [{"name": "Course Assistant 4", "costCents": 17355}, {"name": "Course Assistant 5", "costCents": 15828}], "Stephen Child": [{"name": "Course Assistant 6", "costCents": 115082, "share": "50% shared with Thomas Dadourian; cent rounding reconciled"}], "Eric Quick": [{"name": "Course Assistant 11", "costCents": 86108}], "Chris Swain": [{"name": "Course Assistant 12", "costCents": 34735}, {"name": "Course Assistant 3", "costCents": 28094}], "Tina Sharkey": [{"name": "Course Assistant 7", "costCents": 40901}], "Michael Kanazawa": [{"name": "Course Assistant 10", "costCents": 87515}], "Carsten Becker": [{"name": "Course Assistant 13", "costCents": 140607}]};
     const fallCourseAssistantFaculty = new Set(['Carsten Becker','John Bruneau','Stephen Child','Thomas Dadourian','Kia McCormick','Eric Quick','Tina Sharkey','Chris Swain','Doug Thomas','Michael Kanazawa']);
     function facultyLastNameCompare(a,b) {
       if(a==='Instructor not assigned')return b===a?0:1;
@@ -13445,7 +13409,7 @@ window.excelFacilityMeetingData = [
         const assistantCost=assistants?assistants.reduce((sum,a)=>sum+a.costCents,0)/100:null;
         const assistantMoney=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
         const expenseMarkup=assistantCost===null?'':`<span class="allocated-assistant-expense">(${assistantMoney(assistantCost)})</span>`;
-        const assistantRow=fallCourseAssistantFaculty.has(name)?`<tr class="faculty-course-assistant-total"><th scope="row" class="faculty-assistant-row-label">F26 support<br>details</th><td colspan="7"><details class="assistant-allocation-details"><summary>Course assistants${name==='Stephen Child'?' (2)':assistants?' ('+assistants.length+')':''} — names and allocation</summary><p>Recorded through October 2026. Selected highlighted payroll amounts; funding basis follows the supplied report.</p>${assistants?assistants.map(a=>`<div class="assistant-detail-line"><span>${esc(a.name)}${a.share?'<small>Shared with '+(name==='Stephen Child'?'Thomas Dadourian':'Stephen Child')+' · 50% cost allocation</small>':''}</span><span class="allocated-assistant-expense">(${assistantMoney(a.costCents/100)})</span></div>`).join(''):'<p>Assistant assignment and expense not provided.</p>'}${name==='Stephen Child'?'<p>Second assistant: name and recorded cost not yet provided. Displayed expense includes Julius Howlett’s recorded allocation only.</p>':''}</details></td></tr>`:'';
+        const assistantRow=fallCourseAssistantFaculty.has(name)?`<tr class="faculty-course-assistant-total"><th scope="row" class="faculty-assistant-row-label">F26 support<br>details</th><td colspan="7"><details class="assistant-allocation-details"><summary>Course assistants${name==='Stephen Child'?' (2)':assistants?' ('+assistants.length+')':''} — names and allocation</summary><p>Recorded through October 2026. Selected highlighted payroll amounts; funding basis follows the supplied report.</p>${assistants?assistants.map(a=>`<div class="assistant-detail-line"><span>${esc(a.name)}${a.share?'<small>Shared with '+(name==='Stephen Child'?'Thomas Dadourian':'Stephen Child')+' · 50% cost allocation</small>':''}</span><span class="allocated-assistant-expense">(${assistantMoney(a.costCents/100)})</span></div>`).join(''):'<p>Assistant assignment and expense not provided.</p>'}${name==='Stephen Child'?'<p>Second assistant: name and recorded cost not yet provided. Displayed expense includes Course Assistant 6’s recorded allocation only.</p>':''}</details></td></tr>`:'';
 
         const springRequests=springCourseAssistantRequests[name]||[];
         const springCourses=[...new Set(springRequests.flatMap(r=>r.courses))];
@@ -13568,5 +13532,70 @@ window.excelFacilityMeetingData = [
     document.getElementById('facultyUnitsSearch').removeEventListener('input',facultyRenderBeforeColumnOrder);
     document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
     arrangeFacultyCourseColumns();
+
+    const caPlanningSort={spring:{key:'faculty',direction:1},fall:{key:'faculty',direction:1}};
+    function caSpringPlanningRows(){
+      const sections=new Map(),metrics=facultyUnitRows();
+      for(const [faculty,requests] of Object.entries(springCourseAssistantRequests))for(const request of requests)for(const course of request.courses){
+        const parts=course.split('|').map(v=>v.trim()),id=parts[1];if(!id)continue;
+        if(!sections.has(id))sections.set(id,{section:id,course:parts[0]+' '+parts.slice(2).join(' '),facultyNames:new Set(),candidates:new Set()});
+        const record=sections.get(id);record.facultyNames.add(faculty);
+        if(request.candidate && !(id==='34113'&&request.candidate==='Course Assistant 14'))record.candidates.add(request.candidate);
+      }
+      return [...sections.values()].map(r=>{
+        const source=dashboardData.sections.find(s=>String(s.section)===r.section);
+        const allocations=metrics.filter(g=>r.facultyNames.has(g.name)).flatMap(g=>g.rows).filter(row=>String(row.item.section)===r.section);
+        const valid=allocations.length>0&&allocations.every(row=>row.allocated!==null&&row.creditHours!==null);
+        const units=valid?allocations.reduce((n,row)=>n+row.allocated,0):null,sch=valid?allocations.reduce((n,row)=>n+row.creditHours,0):null;
+        return {...r,faculty:[...r.facultyNames].sort(facultyLastNameCompare).join(' / '),candidate:[...r.candidates].join(', ')||'Not identified',positions:1,enrolled:source?.enrolled??null,units,sch,ratio:units>0?sch/units:null,projected:null,status:r.facultyNames.size>1?'Joint request · shared position':'Requested · not approved'};
+      });
+    }
+    function caFallPlanningRows(){
+      const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(typeof win?.facultyUnitRows!=='function')return null;
+      const roster=win.facultyUnitRows();
+      return Object.entries(fallCourseAssistantCosts).flatMap(([faculty,assistants])=>assistants.map(a=>{
+        const g=roster.find(g=>g.name===faculty);
+        return {faculty,candidate:a.name,expense:a.costCents/100,ratio:g?.metricUnits>0?g.creditHours/g.metricUnits:null,status:a.share?'Recorded · 50% shared cost':'Recorded through October 2026',courses:g?[...new Set(g.rows.map(r=>r.item.course+' · '+r.item.section))]:[],positions:1,projected:null};
+      }));
+    }
+    function caPlanningTable(term,rows,columns){
+      const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2});
+      if(rows===null)return '<p>Loading Fall roster…</p>';
+      const sort=caPlanningSort[term];
+      rows.sort((a,b)=>{const av=a[sort.key],bv=b[sort.key];if(av==null&&bv!=null)return 1;if(bv==null&&av!=null)return -1;const delta=sort.key==='faculty'?facultyLastNameCompare(a.faculty.split(' / ')[0],b.faculty.split(' / ')[0]):typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));return delta*sort.direction||facultyLastNameCompare(a.faculty,b.faculty);});
+      return `<div class="table-wrap" tabindex="0" role="region" aria-label="${term==='spring'?'Spring requests':'Fall recorded allocations'}"><table class="ca-planning-table"><thead><tr>${columns.map(([key,label])=>`<th>${key==='projected'?esc(label):`<button type="button" data-ca-sort="${key}" data-ca-term="${term}" aria-label="Sort ${esc(label)}">${esc(label)} ${sort.key===key?(sort.direction===1?'↑':'↓'):'↕'}</button>`}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${columns.map(([key])=>{
+        let value=r[key];if(key==='courses')return `<td><details><summary>Faculty course context · mapping pending</summary>${r.courses.map(esc).join('<br>')}</details></td>`;
+        if(key==='expense')return `<td class="allocated-assistant-expense">(${money(value)})</td>`;
+        if(value==null)return '<td></td>';
+        return `<td>${typeof value==='number'?fmt(value):esc(value)}</td>`;
+      }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    function renderCaPlanning(){
+      const spring=caSpringPlanningRows();
+      document.getElementById('caSpringPlanningTable').innerHTML=`<p class="ca-planning-count">${spring.length} requested positions across ${spring.length} distinct course sections · projected total: <span class="assistant-blank" aria-label="Projected total not provided">&nbsp;</span></p>`+caPlanningTable('spring',spring,[['faculty','Faculty'],['course','Course / class name'],['section','Section'],['candidate','Proposed assistants'],['positions','Requested positions'],['enrolled','Enrolled students'],['units','Allocated teaching units'],['sch','Attributed student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['projected','Projected cost'],['status','Status']]);
+      document.getElementById('caFallPlanningTable').innerHTML=caPlanningTable('fall',caFallPlanningRows(),[['faculty','Faculty'],['candidate','Course assistant'],['courses','Faculty course context'],['ratio','Faculty Student Credit Hours per Teaching-Load Unit'],['expense','Recorded allocated expense'],['projected','Projected cost'],['status','Status']]);
+      document.getElementById('caSummerPlanningTable').innerHTML='<div class="table-wrap"><table class="ca-planning-table"><thead><tr><th>Faculty</th><th>Course / section</th><th>Proposed assistant</th><th>Requested positions</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Projected cost</th></tr></thead><tbody><tr><td colspan="6">No Summer 2027 requests have been provided.</td></tr></tbody></table></div>';
+    }
+    document.getElementById('facultyAssistantHiring').addEventListener('click',event=>{
+      const button=event.target.closest('[data-ca-sort]');if(!button)return;
+      const term=button.dataset.caTerm,key=button.dataset.caSort,sort=caPlanningSort[term],top=button.getBoundingClientRect().top,wrap=button.closest('.table-wrap'),left=wrap.scrollLeft;
+      caPlanningSort[term]={key,direction:sort.key===key?-sort.direction:1};renderCaPlanning();
+      const restored=document.querySelector(`[data-ca-term="${term}"][data-ca-sort="${key}"]`);restored.closest('.table-wrap').scrollLeft=left;restored.focus({preventScroll:true});window.scrollBy({top:restored.getBoundingClientRect().top-top,left:0,behavior:'instant'});
+    });
+    document.getElementById('fallFacultyRosterFrame').addEventListener('load',renderCaPlanning);
+    document.getElementById('facultyAssistantHiring').addEventListener('toggle',event=>{if(event.target.open)renderCaPlanning();});
+    renderCaPlanning();
+
+    const springFacultyRequestComments = {"Eric Quick": [{"courses": ["ACAD-184 | 10210 | Operations Management and Finance for Challenge-Based Innovation"], "text": "Requests an assistant for ACAD 184 with relevant prior experience supporting the course."}], "Stephen Child": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "text": "Candidate selection for Innovators Forum requires follow-up."}], "Thomas Dadourian": [{"courses": ["ACAD-174 | 10200 | Innovators Forum", "ACAD-475B | 10287 | The Garage Experience"], "text": "Candidate selection for Innovators Forum requires follow-up."}], "Tina Sharkey": [{"courses": ["IDSN-545 | 34188 | Integrative Project - Modern Brand and Community Playbook"], "text": "Requests the proposed assistant again based on prior collaboration."}], "Kia McCormick": [{"courses": ["ACAD-188 | 10215 | Modeling Products with SolidWorks", "ACAD-176 | 10201 | Rapid Visualization"], "text": "Requests the proposed assistant again."}], "John Bruneau": [{"courses": ["ACAD-230 | 10225 | Introduction to Interactive Physical Computing", "IDSN-572 | 34184 | Embedded Computing for Human Performance", "IDSN-539 | 34110 | Extended Reality Development"], "text": "Course Assistant 8 has relevant technical knowledge to support the requested courses."}, {"courses": ["IDSN-572 | 34184 | Embedded Computing for Human Performance"], "text": "Course Assistant 9 has relevant technical knowledge to support IDSN 572."}], "Davina Wolter": [{"courses": ["ACAD-281 | 10247 | Constructing Experiences", "IDSN-522 | 34076 | Inclusive Design and Design Allyship", "IDSN-546 | 34113 | Integrative Studio - Constructing Experiences"], "text": "Requests follow-up on suitable candidates before assignment and consideration of Course Assistant 14 for the role."}]};
+    function springFacultyCommentsHtml(name){const entries=springFacultyRequestComments[name]||[];if(!entries.length)return '';return `<details class="spring-faculty-comments"><summary>Faculty comments (${entries.length})</summary>${entries.map(entry=>`<article><p class="faculty-comment-course">${entry.courses.map(facultyUnitsEscape).join('<br>')}</p><p class="faculty-comment-text">${facultyUnitsEscape(entry.text)}</p></article>`).join('')}</details>`;}
+    const renderSpringBeforeComments=renderFacultyUnits;
+    renderFacultyUnits=function(){renderSpringBeforeComments();for(const item of document.querySelectorAll('#facultyUnitsList .faculty-unit-item')){const name=item.querySelector('.faculty-unit-name').firstChild.textContent,content=springFacultyCommentsHtml(name);if(content)item.querySelector('.faculty-unit-body').insertAdjacentHTML('afterbegin',content);}};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',renderSpringBeforeComments);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    const springPdfBeforeComments=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses){let html=springPdfBeforeComments(categories,includeCourses);const names=Object.keys(springFacultyRequestComments).filter(name=>categories.includes(facultyRosterCategory(name)));const comments=names.map(name=>`<section><h3>${facultyUnitsEscape(name)} — faculty request comments</h3>${springFacultyCommentsHtml(name).replace('<details class="spring-faculty-comments">','<details class="spring-faculty-comments" open>')}</section>`).join('');return html.replace('</body>',comments+'</body>');};
+    const renderCaBeforeComments=renderCaPlanning;
+    renderCaPlanning=function(){renderCaBeforeComments();const table=document.querySelector('#caSpringPlanningTable table');if(!table)return;const th=document.createElement('th');th.textContent='Faculty comments';table.querySelector('thead tr').append(th);for(const row of table.querySelectorAll('tbody tr')){const faculty=row.children[0].textContent.split(' / '),section=row.children[2].textContent;const texts=[...new Set(faculty.flatMap(name=>(springFacultyRequestComments[name]||[]).filter(entry=>entry.courses.some(course=>course.split('|')[1]?.trim()===section)).map(entry=>entry.text)))];const td=document.createElement('td');td.className='faculty-comment-text';if(texts.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Read faculty comments';details.append(summary);for(const text of texts){const para=document.createElement('p');para.textContent=text;details.append(para);}td.append(details);}row.append(td);}};
+    renderFacultyUnits();renderCaPlanning();
 </script></body>
 </html>
