@@ -1685,6 +1685,26 @@ main>details.collapsible-section>.collapsible-content{padding-top:12px}
 #facultyAssistantHiring .ca-planning-table td.faculty-comment-text details,#facultyAssistantHiring .ca-planning-table td.faculty-comment-text summary,#facultyAssistantHiring .ca-planning-table td.faculty-comment-text p{text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;max-width:100%;line-height:1.6;font-weight:400}
 #facultyAssistantHiring .ca-planning-table td.faculty-comment-text summary{padding:4px 0!important;font-weight:600;font-size:14px}
 #facultyAssistantHiring .ca-planning-table td.faculty-comment-text p{margin:12px 0 0;font-size:14px}
+</style><style>
+#facultyUnitsList .faculty-roster-heading,#facultyUnitsList .faculty-unit-item>summary{justify-content:initial!important}
+#facultyUnitsList .faculty-unit-body{padding:20px 0!important}
+#facultyUnitsList .faculty-unit-body .table-wrap{overflow:visible!important;border:0!important;border-radius:0!important;padding:0!important;margin-left:0!important;margin-right:0!important}
+#facultyUnitsList .faculty-unit-body table{table-layout:fixed!important;width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse;margin-left:0!important;margin-right:0!important}
+#facultyUnitsList .faculty-unit-body table th,#facultyUnitsList .faculty-unit-body table td{box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere}
+#facultyUnitsList .faculty-unit-body>p,#facultyUnitsList .faculty-unit-body>.semester-card-print-toolbar,#facultyUnitsList .faculty-unit-body>.spring-faculty-comments{margin-left:20px;margin-right:20px}
+</style><style>
+.year-print-control-panel,.compact-semester-print{padding:16px!important;margin:0 0 16px!important;border:1px solid #bdced9;border-radius:10px;background:white;color:#203d4e}
+.year-print-control-panel h4,.compact-semester-print h4{font-size:18px!important;margin:0 0 12px!important;line-height:1.4}
+.year-search-row,.compact-print-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px!important}
+.year-search-slot{flex-basis:300px!important}.year-search-row input,.compact-print-search input{min-height:44px!important;padding:9px 12px!important;font:inherit;max-width:100%;box-sizing:border-box}.compact-print-search input{width:300px}
+.year-print-control-panel button,.compact-semester-print button{min-height:44px!important;padding:9px 14px!important;font:inherit;border-radius:6px;cursor:pointer}
+.year-print-mode{margin-bottom:10px!important}.year-print-mode legend,.compact-print-options legend{font-size:14px;margin-bottom:8px!important;font-weight:600}
+.year-print-choices{gap:8px!important}.year-print-choices>label{padding:10px 12px!important;gap:9px!important;align-items:center!important;min-height:44px}.year-print-choices small{display:none!important}.year-print-choices strong{font-size:15px;font-weight:600}
+.year-print-preview,.compact-print-preview{padding:9px 12px!important;font-size:14px;line-height:1.5;margin:10px 0!important;background:#f1f6f9;border-radius:6px;font-weight:500}
+.year-print-action{gap:12px!important}.year-print-action p,.compact-print-hint{font-size:13px!important;line-height:1.5;margin:0!important}.year-print-action p br{display:none}.year-print-control-panel #yearUnifiedPrintStatus{font-size:13px;margin:8px 0 0}
+.compact-print-options{border:0;padding:0;margin:0}.compact-print-choices{display:flex;flex-wrap:wrap;gap:8px}.compact-print-choices label{display:flex;align-items:center;gap:8px;padding:9px 12px;border:2px solid #d2dfe6;border-radius:6px;min-height:44px;box-sizing:border-box;cursor:pointer;font-size:15px}.compact-print-choices label:has(input:checked){border-color:#245e80;background:#edf5fa}.compact-semester-print input[type=radio],.compact-semester-print input[type=checkbox]{width:18px;height:18px;accent-color:#245e80}.compact-print-categories{padding:10px 0}.compact-print-categories label{display:inline-flex;align-items:center;gap:8px;padding:8px;min-height:44px;box-sizing:border-box}.compact-print-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.compact-print-actions button{background:#193e50;color:white;border:1px solid #193e50;font-weight:600}.compact-semester-print [role=status]{font-size:13px}.compact-semester-print :focus-visible{outline:3px solid #31718c;outline-offset:3px}
+.compact-semester-print [hidden]{display:none!important}.compact-semester-print button:disabled{opacity:.5;cursor:default}.ca-individual-pdf-controls,.ca-full-pdf-categories{padding:10px 14px!important;margin:10px 0!important}.ca-individual-pdf-controls legend,.ca-full-pdf-categories legend{font-size:14px}.ca-individual-pdf-controls label,.ca-full-pdf-categories label{padding:4px 8px!important;min-height:44px;font-size:14px}.ca-course-print-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ca-course-print-toolbar button{min-height:44px;padding:9px 14px!important;margin:0!important;font-size:15px!important}.ca-people-options{max-height:190px!important}.ca-individual-pdf-controls select{padding:8px!important;min-height:44px;font-size:14px}
+@media(max-width:650px){.year-print-choices{grid-template-columns:1fr!important}.compact-print-choices{display:grid;grid-template-columns:1fr}.compact-print-search input{width:100%}.compact-print-actions button{width:100%}}
 </style></head>
 <body>
   <header>
@@ -3235,7 +3255,27 @@ body{background:#f6f2e9!important;margin:0!important}body&gt;header,body&gt;foot
 #facultyAssistantHiring .table-wrap:focus-visible{outline:3px solid #245e80;outline-offset:-3px;border-radius:4px}
 #facultyAssistantHiring .ca-planning-table tbody tr:hover td{box-shadow:inset 0 0 0 9999px #245e8009}
 @media(max-width:700px){#facultyAssistantHiring .ca-planning-table th,#facultyAssistantHiring .ca-planning-table td{padding:14px 12px!important}}
- .faculty-unit-body table th,.faculty-unit-body table td{white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}.faculty-unit-body table th button{max-width:100%;white-space:normal!important}&lt;/style&gt;&lt;style&gt;.semester-card-print-toolbar{padding:8px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.semester-card-print-toolbar button{padding:12px 18px;border:1px solid #193e50;border-radius:6px;background:#193e50;color:#fff;font:inherit;font-weight:600;cursor:pointer}.semester-card-print-toolbar button:focus-visible{outline:3px solid #31718c;outline-offset:3px}.semester-card-print-toolbar [role=status]{font-size:14px}&lt;/style&gt;&lt;/head&gt;
+ .faculty-unit-body table th,.faculty-unit-body table td{white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}.faculty-unit-body table th button{max-width:100%;white-space:normal!important}&lt;/style&gt;&lt;style&gt;.semester-card-print-toolbar{padding:8px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.semester-card-print-toolbar button{padding:12px 18px;border:1px solid #193e50;border-radius:6px;background:#193e50;color:#fff;font:inherit;font-weight:600;cursor:pointer}.semester-card-print-toolbar button:focus-visible{outline:3px solid #31718c;outline-offset:3px}.semester-card-print-toolbar [role=status]{font-size:14px}&lt;/style&gt;&lt;style&gt;
+#facultyUnitsList .faculty-roster-heading,#facultyUnitsList .faculty-unit-item&gt;summary{justify-content:initial!important}
+#facultyUnitsList .faculty-unit-body{padding:20px 0!important}
+#facultyUnitsList .faculty-unit-body .table-wrap{overflow:visible!important;border:0!important;border-radius:0!important;padding:0!important;margin-left:0!important;margin-right:0!important}
+#facultyUnitsList .faculty-unit-body table{table-layout:fixed!important;width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:collapse;margin-left:0!important;margin-right:0!important}
+#facultyUnitsList .faculty-unit-body table th,#facultyUnitsList .faculty-unit-body table td{box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere}
+#facultyUnitsList .faculty-unit-body&gt;p,#facultyUnitsList .faculty-unit-body&gt;.semester-card-print-toolbar,#facultyUnitsList .faculty-unit-body&gt;.spring-faculty-comments{margin-left:20px;margin-right:20px}
+&lt;/style&gt;&lt;style&gt;
+.year-print-control-panel,.compact-semester-print{padding:16px!important;margin:0 0 16px!important;border:1px solid #bdced9;border-radius:10px;background:white;color:#203d4e}
+.year-print-control-panel h4,.compact-semester-print h4{font-size:18px!important;margin:0 0 12px!important;line-height:1.4}
+.year-search-row,.compact-print-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px!important}
+.year-search-slot{flex-basis:300px!important}.year-search-row input,.compact-print-search input{min-height:44px!important;padding:9px 12px!important;font:inherit;max-width:100%;box-sizing:border-box}.compact-print-search input{width:300px}
+.year-print-control-panel button,.compact-semester-print button{min-height:44px!important;padding:9px 14px!important;font:inherit;border-radius:6px;cursor:pointer}
+.year-print-mode{margin-bottom:10px!important}.year-print-mode legend,.compact-print-options legend{font-size:14px;margin-bottom:8px!important;font-weight:600}
+.year-print-choices{gap:8px!important}.year-print-choices&gt;label{padding:10px 12px!important;gap:9px!important;align-items:center!important;min-height:44px}.year-print-choices small{display:none!important}.year-print-choices strong{font-size:15px;font-weight:600}
+.year-print-preview,.compact-print-preview{padding:9px 12px!important;font-size:14px;line-height:1.5;margin:10px 0!important;background:#f1f6f9;border-radius:6px;font-weight:500}
+.year-print-action{gap:12px!important}.year-print-action p,.compact-print-hint{font-size:13px!important;line-height:1.5;margin:0!important}.year-print-action p br{display:none}.year-print-control-panel #yearUnifiedPrintStatus{font-size:13px;margin:8px 0 0}
+.compact-print-options{border:0;padding:0;margin:0}.compact-print-choices{display:flex;flex-wrap:wrap;gap:8px}.compact-print-choices label{display:flex;align-items:center;gap:8px;padding:9px 12px;border:2px solid #d2dfe6;border-radius:6px;min-height:44px;box-sizing:border-box;cursor:pointer;font-size:15px}.compact-print-choices label:has(input:checked){border-color:#245e80;background:#edf5fa}.compact-semester-print input[type=radio],.compact-semester-print input[type=checkbox]{width:18px;height:18px;accent-color:#245e80}.compact-print-categories{padding:10px 0}.compact-print-categories label{display:inline-flex;align-items:center;gap:8px;padding:8px;min-height:44px;box-sizing:border-box}.compact-print-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.compact-print-actions button{background:#193e50;color:white;border:1px solid #193e50;font-weight:600}.compact-semester-print [role=status]{font-size:13px}.compact-semester-print :focus-visible{outline:3px solid #31718c;outline-offset:3px}
+.compact-semester-print [hidden]{display:none!important}.compact-semester-print button:disabled{opacity:.5;cursor:default}.ca-individual-pdf-controls,.ca-full-pdf-categories{padding:10px 14px!important;margin:10px 0!important}.ca-individual-pdf-controls legend,.ca-full-pdf-categories legend{font-size:14px}.ca-individual-pdf-controls label,.ca-full-pdf-categories label{padding:4px 8px!important;min-height:44px;font-size:14px}.ca-course-print-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ca-course-print-toolbar button{min-height:44px;padding:9px 14px!important;margin:0!important;font-size:15px!important}.ca-people-options{max-height:190px!important}.ca-individual-pdf-controls select{padding:8px!important;min-height:44px;font-size:14px}
+@media(max-width:650px){.year-print-choices{grid-template-columns:1fr!important}.compact-print-choices{display:grid;grid-template-columns:1fr}.compact-print-search input{width:100%}.compact-print-actions button{width:100%}}
+&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;header&gt;
     &lt;div class=&quot;wrap hero&quot;&gt;
@@ -12221,6 +12261,48 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
       const style=report.createElement(&#x27;style&#x27;);style.textContent=&#x27;.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}&#x27;;report.head.append(style);
       return &#x27;&lt;!doctype html&gt;&#x27;+report.documentElement.outerHTML;
     };
+
+    function alignSemesterScreenColumns(){
+      const columns=[320,200,100,100,220,130,130,140,160];
+      const headings=[...document.querySelectorAll(&#x27;#facultyUnitsList .faculty-roster-heading&#x27;)];
+      const hasProjection=!!document.querySelector(&#x27;#facultyUnitsList .spring-projection-header&#x27;);
+      const widths=hasProjection?[...columns,160]:columns;
+      const template=widths.map(w=&gt;w+&#x27;px&#x27;).join(&#x27; &#x27;),total=widths.reduce((a,b)=&gt;a+b,0);
+      const positions={name:1,ratio:2,sections:3,units:6,students:7,creditHours:8,tuition:9};
+      const roster=document.querySelector(&#x27;#facultyUnitsList .faculty-roster&#x27;);if(!roster)return;
+      roster.style.setProperty(&#x27;width&#x27;,total+&#x27;px&#x27;,&#x27;important&#x27;);roster.style.setProperty(&#x27;min-width&#x27;,total+&#x27;px&#x27;,&#x27;important&#x27;);
+      for(const heading of headings){heading.style.setProperty(&#x27;grid-template-columns&#x27;,template,&#x27;important&#x27;);
+        for(const span of heading.children){const key=span.querySelector(&#x27;[data-faculty-sort]&#x27;)?.dataset.facultySort;span.style.gridColumn=positions[key]||10;span.style.gridRow=&#x27;1&#x27;;}}
+      for(const item of roster.querySelectorAll(&#x27;.faculty-unit-item&#x27;)){
+        const summary=item.querySelector(&#x27;:scope &gt; summary&#x27;);summary.style.setProperty(&#x27;grid-template-columns&#x27;,template,&#x27;important&#x27;);
+        const keys=[&#x27;name&#x27;,&#x27;units&#x27;,&#x27;students&#x27;,&#x27;sections&#x27;,&#x27;creditHours&#x27;,&#x27;ratio&#x27;,&#x27;tuition&#x27;,&#x27;projected&#x27;];
+        [...summary.children].forEach((span,i)=&gt;{span.style.gridColumn=positions[keys[i]]||10;span.style.gridRow=&#x27;1&#x27;;});
+        for(const table of item.querySelectorAll(&#x27;.faculty-unit-body table&#x27;)){
+          table.querySelector(&#x27;colgroup[data-aligned-screen]&#x27;)?.remove();
+          const count=table.querySelectorAll(&#x27;thead tr:first-child th&#x27;).length;
+          const group=document.createElement(&#x27;colgroup&#x27;);group.dataset.alignedScreen=&#x27;true&#x27;;
+          widths.slice(0,count).forEach(w=&gt;{const col=document.createElement(&#x27;col&#x27;);col.style.width=w+&#x27;px&#x27;;group.append(col)});table.prepend(group);
+        }
+      }
+    }
+    const renderBeforeScreenAlignment=renderFacultyUnits;
+    renderFacultyUnits=function(){renderBeforeScreenAlignment();alignSemesterScreenColumns();};
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,renderBeforeScreenAlignment);
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
+    alignSemesterScreenColumns();
+
+    const semesterSearch=document.getElementById(&#x27;facultyUnitsSearch&#x27;);
+    const semesterPanel=document.createElement(&#x27;section&#x27;);semesterPanel.className=&#x27;compact-semester-print&#x27;;semesterPanel.setAttribute(&#x27;aria-label&#x27;,&#x27;Find faculty and print semester load cards&#x27;);
+    semesterPanel.innerHTML=`&lt;h4&gt;Find faculty &amp;amp; print load cards&lt;/h4&gt;&lt;div class=&quot;compact-print-search&quot;&gt;&lt;label for=&quot;facultyUnitsSearch&quot;&gt;Find faculty&lt;/label&gt;&lt;span class=&quot;semester-search-slot&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; data-sem-clear&gt;Clear&lt;/button&gt;&lt;/div&gt;&lt;fieldset class=&quot;compact-print-options&quot;&gt;&lt;legend&gt;Who to print&lt;/legend&gt;&lt;div class=&quot;compact-print-choices&quot;&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;semesterPrintMode&quot; value=&quot;searched&quot; checked&gt; Searched faculty&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;semesterPrintMode&quot; value=&quot;categories&quot;&gt; Faculty categories&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;semesterPrintMode&quot; value=&quot;all&quot;&gt; All faculty&lt;/label&gt;&lt;/div&gt;&lt;/fieldset&gt;&lt;div class=&quot;compact-print-categories&quot; hidden&gt;${facultyPdfCategoryNames.map((category,i)=&gt;`&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-sem-category=&quot;${i}&quot; checked&gt; ${facultyUnitsEscape(category)}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;compact-print-preview&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;div class=&quot;compact-print-actions&quot;&gt;&lt;button type=&quot;button&quot; data-sem-create&gt;Print / Save PDF&lt;/button&gt;&lt;p class=&quot;compact-print-hint&quot;&gt;Includes course details. Each faculty starts on a new page.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;compact-print-result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;`;
+    const oldSemesterTools=semesterSearch.closest(&#x27;.faculty-unit-tools&#x27;)||semesterSearch.parentElement;
+    oldSemesterTools.before(semesterPanel);semesterPanel.querySelector(&#x27;.semester-search-slot&#x27;).append(semesterSearch);oldSemesterTools.hidden=true;
+    const oldSemesterPdf=document.getElementById(&#x27;facultyPdfCreate&#x27;).closest(&#x27;.faculty-pdf-options&#x27;);oldSemesterPdf.hidden=true;
+    function semesterPrintSelection(){const mode=semesterPanel.querySelector(&#x27;[name=semesterPrintMode]:checked&#x27;).value;const names=[...document.querySelectorAll(&#x27;#facultyUnitsList .faculty-unit-name&#x27;)].map(n=&gt;n.firstChild.textContent.trim());const categories=mode===&#x27;categories&#x27;?[...semesterPanel.querySelectorAll(&#x27;[data-sem-category]:checked&#x27;)].map(c=&gt;facultyPdfCategoryNames[+c.dataset.semCategory]):facultyPdfCategoryNames;return {mode,names,categories};}
+    function updateSemesterPrintPreview(){const {mode,names,categories}=semesterPrintSelection();semesterPanel.querySelector(&#x27;.compact-print-categories&#x27;).hidden=mode!==&#x27;categories&#x27;;semesterPanel.querySelector(&#x27;.compact-print-preview&#x27;).textContent=mode===&#x27;searched&#x27;?(names.length===1?&#x27;Ready to print: &#x27;+names[0]:names.length+&#x27; matching faculty cards. Search a name to narrow the list.&#x27;):mode===&#x27;all&#x27;?&#x27;Ready to print all faculty cards.&#x27;:categories.length?&#x27;Ready to print: &#x27;+categories.join(&#x27;, &#x27;):&#x27;Choose at least one category.&#x27;;semesterPanel.querySelector(&#x27;[data-sem-create]&#x27;).disabled=mode===&#x27;searched&#x27;?!names.length:!categories.length;}
+    semesterPanel.addEventListener(&#x27;change&#x27;,updateSemesterPrintPreview);semesterSearch.addEventListener(&#x27;input&#x27;,updateSemesterPrintPreview);
+    new MutationObserver(updateSemesterPrintPreview).observe(document.getElementById(&#x27;facultyUnitsList&#x27;),{childList:true,subtree:true});
+    semesterPanel.querySelector(&#x27;[data-sem-clear]&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{semesterSearch.value=&#x27;&#x27;;semesterSearch.dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}));semesterSearch.focus();});
+    semesterPanel.querySelector(&#x27;[data-sem-create]&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const {mode,names,categories}=semesterPrintSelection();const status=semesterPanel.querySelector(&#x27;.compact-print-result&#x27;);if(!categories.length||(mode===&#x27;searched&#x27;&amp;&amp;!names.length))return;const html=facultyPdfReport(categories,true,mode===&#x27;searched&#x27;?names:null);const report=window.open(&#x27;&#x27;,&#x27;_blank&#x27;);if(!report){status.textContent=&#x27;Allow pop-ups to open the report.&#x27;;return;}report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent=&#x27;Report opened. Choose Print / Save PDF in the report.&#x27;;});updateSemesterPrintPreview();
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -14277,5 +14359,50 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const style=report.createElement('style');style.textContent='.semester-faculty-print-page{break-inside:auto}.semester-faculty-print-page + .semester-faculty-print-page{margin-top:30px}@media print{.semester-faculty-print-page + .semester-faculty-print-page{break-before:page;page-break-before:always;margin-top:0}.semester-faculty-print-page{break-inside:auto}}';report.head.append(style);
       return '<!doctype html>'+report.documentElement.outerHTML;
     };
+
+    function alignSemesterScreenColumns(){
+      const columns=[320,200,100,100,220,130,130,140,160];
+      const headings=[...document.querySelectorAll('#facultyUnitsList .faculty-roster-heading')];
+      const hasProjection=!!document.querySelector('#facultyUnitsList .spring-projection-header');
+      const widths=hasProjection?[...columns,160]:columns;
+      const template=widths.map(w=>w+'px').join(' '),total=widths.reduce((a,b)=>a+b,0);
+      const positions={name:1,ratio:2,sections:3,units:6,students:7,creditHours:8,tuition:9};
+      const roster=document.querySelector('#facultyUnitsList .faculty-roster');if(!roster)return;
+      roster.style.setProperty('width',total+'px','important');roster.style.setProperty('min-width',total+'px','important');
+      for(const heading of headings){heading.style.setProperty('grid-template-columns',template,'important');
+        for(const span of heading.children){const key=span.querySelector('[data-faculty-sort]')?.dataset.facultySort;span.style.gridColumn=positions[key]||10;span.style.gridRow='1';}}
+      for(const item of roster.querySelectorAll('.faculty-unit-item')){
+        const summary=item.querySelector(':scope > summary');summary.style.setProperty('grid-template-columns',template,'important');
+        const keys=['name','units','students','sections','creditHours','ratio','tuition','projected'];
+        [...summary.children].forEach((span,i)=>{span.style.gridColumn=positions[keys[i]]||10;span.style.gridRow='1';});
+        for(const table of item.querySelectorAll('.faculty-unit-body table')){
+          table.querySelector('colgroup[data-aligned-screen]')?.remove();
+          const count=table.querySelectorAll('thead tr:first-child th').length;
+          const group=document.createElement('colgroup');group.dataset.alignedScreen='true';
+          widths.slice(0,count).forEach(w=>{const col=document.createElement('col');col.style.width=w+'px';group.append(col)});table.prepend(group);
+        }
+      }
+    }
+    const renderBeforeScreenAlignment=renderFacultyUnits;
+    renderFacultyUnits=function(){renderBeforeScreenAlignment();alignSemesterScreenColumns();};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',renderBeforeScreenAlignment);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    alignSemesterScreenColumns();
+
+    const semesterSearch=document.getElementById('facultyUnitsSearch');
+    const semesterPanel=document.createElement('section');semesterPanel.className='compact-semester-print';semesterPanel.setAttribute('aria-label','Find faculty and print semester load cards');
+    semesterPanel.innerHTML=`<h4>Find faculty &amp; print load cards</h4><div class="compact-print-search"><label for="facultyUnitsSearch">Find faculty</label><span class="semester-search-slot"></span><button type="button" data-sem-clear>Clear</button></div><fieldset class="compact-print-options"><legend>Who to print</legend><div class="compact-print-choices"><label><input type="radio" name="semesterPrintMode" value="searched" checked> Searched faculty</label><label><input type="radio" name="semesterPrintMode" value="categories"> Faculty categories</label><label><input type="radio" name="semesterPrintMode" value="all"> All faculty</label></div></fieldset><div class="compact-print-categories" hidden>${facultyPdfCategoryNames.map((category,i)=>`<label><input type="checkbox" data-sem-category="${i}" checked> ${facultyUnitsEscape(category)}</label>`).join('')}</div><p class="compact-print-preview" role="status" aria-live="polite"></p><div class="compact-print-actions"><button type="button" data-sem-create>Print / Save PDF</button><p class="compact-print-hint">Includes course details. Each faculty starts on a new page.</p></div><p class="compact-print-result" role="status"></p>`;
+    const oldSemesterTools=semesterSearch.closest('.faculty-unit-tools')||semesterSearch.parentElement;
+    oldSemesterTools.before(semesterPanel);semesterPanel.querySelector('.semester-search-slot').append(semesterSearch);oldSemesterTools.hidden=true;
+    const oldSemesterPdf=document.getElementById('facultyPdfCreate').closest('.faculty-pdf-options');oldSemesterPdf.hidden=true;
+    function semesterPrintSelection(){const mode=semesterPanel.querySelector('[name=semesterPrintMode]:checked').value;const names=[...document.querySelectorAll('#facultyUnitsList .faculty-unit-name')].map(n=>n.firstChild.textContent.trim());const categories=mode==='categories'?[...semesterPanel.querySelectorAll('[data-sem-category]:checked')].map(c=>facultyPdfCategoryNames[+c.dataset.semCategory]):facultyPdfCategoryNames;return {mode,names,categories};}
+    function updateSemesterPrintPreview(){const {mode,names,categories}=semesterPrintSelection();semesterPanel.querySelector('.compact-print-categories').hidden=mode!=='categories';semesterPanel.querySelector('.compact-print-preview').textContent=mode==='searched'?(names.length===1?'Ready to print: '+names[0]:names.length+' matching faculty cards. Search a name to narrow the list.'):mode==='all'?'Ready to print all faculty cards.':categories.length?'Ready to print: '+categories.join(', '):'Choose at least one category.';semesterPanel.querySelector('[data-sem-create]').disabled=mode==='searched'?!names.length:!categories.length;}
+    semesterPanel.addEventListener('change',updateSemesterPrintPreview);semesterSearch.addEventListener('input',updateSemesterPrintPreview);
+    new MutationObserver(updateSemesterPrintPreview).observe(document.getElementById('facultyUnitsList'),{childList:true,subtree:true});
+    semesterPanel.querySelector('[data-sem-clear]').addEventListener('click',()=>{semesterSearch.value='';semesterSearch.dispatchEvent(new Event('input',{bubbles:true}));semesterSearch.focus();});
+    semesterPanel.querySelector('[data-sem-create]').addEventListener('click',()=>{const {mode,names,categories}=semesterPrintSelection();const status=semesterPanel.querySelector('.compact-print-result');if(!categories.length||(mode==='searched'&&!names.length))return;const html=facultyPdfReport(categories,true,mode==='searched'?names:null);const report=window.open('','_blank');if(!report){status.textContent='Allow pop-ups to open the report.';return;}report.opener=null;report.document.open();report.document.write(html);report.document.close();status.textContent='Report opened. Choose Print / Save PDF in the report.';});updateSemesterPrintPreview();
+
+    const summerPanel=document.querySelector('#summerFacultyRoster .panel');
+    if(summerPanel)summerPanel.innerHTML='<section class="compact-semester-print"><h4>Find faculty &amp; print load cards</h4><p class="compact-print-preview">Summer 2027 faculty data has not been provided.</p><div class="compact-print-actions"><button type="button" disabled>Print / Save PDF</button><p class="compact-print-hint">Available when the Summer roster is added.</p></div></section>';
 </script></body>
 </html>
