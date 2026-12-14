@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/14/2026, 7:00:30 AM PST",
+  "currentSnapshot": "12/14/2026, 7:00:35 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -3947,95 +3947,25 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 14, 2026",
+      "snapshot": "12/14/2026, 7:00:35 AM PST",
+      "added": 0,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 817,
+        "Graduate IDSN": 662,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": [
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 515 Professional Practices Residential",
-      "section": "34064",
-      "previous": 30,
-      "current": 31
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
-      "section": "34086",
-      "previous": 18,
-      "current": 19
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
-      "section": "34079",
-      "previous": 3,
-      "current": 4
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 543 Augmented Intelligence",
-      "section": "34198",
-      "previous": 25,
-      "current": 24
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34188",
-      "previous": 25,
-      "current": 24
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 31,
-      "current": 32
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34151",
-      "previous": 34,
-      "current": 35
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "IDSN 585 Capstone",
-      "section": "34171",
-      "previous": 12,
-      "current": 13
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "ACAD 207 Narrative Technology and the Human Experience",
-      "section": "10223",
-      "previous": 24,
-      "current": 23
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "ACAD 280 Information Design",
-      "section": "10240",
-      "previous": 18,
-      "current": 19
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "ACAD 281 Constructing Experiences",
-      "section": "10247",
-      "previous": 37,
-      "current": 36
-    },
-    {
-      "date": "12/14/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 117,
-      "current": 116
-    }
-  ]
+  "latestChanges": []
 };
 window.sectionCredits = {
   "10200": 2,
