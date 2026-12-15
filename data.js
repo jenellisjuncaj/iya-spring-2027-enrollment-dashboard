@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/14/2026, 7:00:35 AM PST",
+  "currentSnapshot": "12/15/2026, 7:34:44 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -1092,7 +1092,7 @@ window.dashboardData = {
       "course": "ACAD 207 Narrative Technology and the Human Experience",
       "section": "10223",
       "instructor": "Carsten Becker",
-      "enrolled": 23,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1115,7 +1115,7 @@ window.dashboardData = {
       "course": "ACAD 230 Introduction to Interactive Physical Computing",
       "section": "10225",
       "instructor": "John Bruneau",
-      "enrolled": 32,
+      "enrolled": 30,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 116,
+      "enrolled": 118,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 18,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1365,7 +1365,7 @@ window.dashboardData = {
       "course": "ACAD 325 Human Technology Interaction and the User Experience",
       "section": "10258",
       "instructor": "SeoYoon Sung",
-      "enrolled": 15,
+      "enrolled": 14,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1495,7 +1495,7 @@ window.dashboardData = {
       "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
       "section": "10279",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -1581,6 +1581,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 207 Narrative Technology and the Human Experience",
+      "section": "10223",
+      "previous": 23,
+      "current": 22
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 32,
+      "current": 30
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 116,
+      "current": 118
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 325 Human Technology Interaction and the User Experience",
+      "section": "10258",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 21,
+      "current": 22
+    },
     {
       "date": "12/14/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -3962,10 +4004,68 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 15, 2026",
+      "snapshot": "12/15/2026, 7:34:44 AM PST",
+      "added": 4,
+      "dropped": 4,
+      "totals": {
+        "Undergraduate ACAD": 817,
+        "Graduate IDSN": 662,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 8,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
-  "latestChanges": []
+  "latestChanges": [
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 207 Narrative Technology and the Human Experience",
+      "section": "10223",
+      "previous": 23,
+      "current": 22
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 32,
+      "current": 30
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 116,
+      "current": 118
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 325 Human Technology Interaction and the User Experience",
+      "section": "10258",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/15/2026 AM",
+      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
+      "section": "10279",
+      "previous": 21,
+      "current": 22
+    }
+  ]
 };
 window.sectionCredits = {
   "10200": 2,
