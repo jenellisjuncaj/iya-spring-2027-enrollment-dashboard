@@ -12599,6 +12599,58 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
     let sortContrastQueued=false;
     new MutationObserver(()=&gt;{if(sortContrastQueued)return;sortContrastQueued=true;queueMicrotask(()=&gt;{sortContrastQueued=false;improveSortControlContrast();});}).observe(document.body,{childList:true,subtree:true});
     document.addEventListener(&#x27;click&#x27;,event=&gt;{if(event.target.closest(&#x27;.sort-button,[data-faculty-sort],[data-year-sort],[data-ca-sort]&#x27;))improveSortControlContrast();});
+
+    function removeEstimatedTuitionInformation(root,screen=false){
+      const tuition=/tuition/i;
+      // Leave the hidden source matrix intact while existing annual-card builders use its indices.
+      // Only its generated presentation and finished reports are transformed.
+      for(const table of root.querySelectorAll(&#x27;table&#x27;)){
+        if(screen&amp;&amp;table.closest(&#x27;#facultyYearOverviewList&#x27;)&amp;&amp;table.closest(&#x27;.table-wrap&#x27;)?.style.display===&#x27;none&#x27;)continue;
+        const head=table.querySelector(&#x27;thead tr&#x27;);if(!head)continue;
+        const indices=[];let position=0;
+        for(const cell of head.children){if(tuition.test(cell.textContent))for(let i=0;i&lt;cell.colSpan;i++)indices.push(position+i);position+=cell.colSpan||1;}
+        for(const index of indices.sort((a,b)=&gt;b-a)){
+          for(const row of table.querySelectorAll(&#x27;tr&#x27;)){
+            let start=0;for(const cell of [...row.children]){const span=cell.colSpan||1;if(index&gt;=start&amp;&amp;index&lt;start+span){if(span&gt;1)cell.colSpan=span-1;else cell.remove();break;}start+=span;}
+          }
+          for(const group of table.querySelectorAll(&#x27;:scope &gt; colgroup&#x27;)){let start=0;for(const col of [...group.children]){const span=col.span||1;if(index&gt;=start&amp;&amp;index&lt;start+span){if(span&gt;1)col.span=span-1;else col.remove();break;}start+=span;}}
+        }
+      }
+      for(const grid of root.querySelectorAll(&#x27;.faculty-roster-heading,.faculty-unit-item&gt;summary&#x27;)){
+        const remove=[...grid.children].filter(cell=&gt;cell.querySelector(&#x27;[data-faculty-sort=&quot;tuition&quot;]&#x27;)||tuition.test(cell.getAttribute(&#x27;aria-label&#x27;)||&#x27;&#x27;));
+        for(const cell of remove){
+          const column=parseInt(cell.style.gridColumn,10);const tracks=grid.style.gridTemplateColumns.trim().split(/\s+/);
+          if(column&gt;0&amp;&amp;tracks.length&gt;=column&amp;&amp;tracks.every(t=&gt;/^\d+(\.\d+)?px$/.test(t))){tracks.splice(column-1,1);grid.style.setProperty(&#x27;grid-template-columns&#x27;,tracks.join(&#x27; &#x27;),&#x27;important&#x27;);}
+          cell.remove();if(column&gt;0)for(const sibling of grid.children){const n=parseInt(sibling.style.gridColumn,10);if(n&gt;column)sibling.style.gridColumn=String(n-1);}
+        }
+      }
+      const roster=root.querySelector(&#x27;.faculty-roster&#x27;),summary=roster?.querySelector(&#x27;.faculty-unit-item&gt;summary&#x27;);
+      if(roster&amp;&amp;summary){const tracks=summary.style.gridTemplateColumns.trim().split(/\s+/);if(tracks.every(t=&gt;/^\d+(\.\d+)?px$/.test(t))){const width=tracks.reduce((n,t)=&gt;n+parseFloat(t),0);roster.style.setProperty(&#x27;width&#x27;,width+&#x27;px&#x27;,&#x27;important&#x27;);roster.style.setProperty(&#x27;min-width&#x27;,width+&#x27;px&#x27;,&#x27;important&#x27;);}}
+      root.querySelectorAll(&#x27;option[value=&quot;tuition&quot;]&#x27;).forEach(option=&gt;option.remove());
+      for(const metric of root.querySelectorAll(&#x27;.faculty-metric-grid&gt;div&#x27;)){if(tuition.test(metric.textContent))metric.remove();}
+      for(const note of root.querySelectorAll(&#x27;p,caption,small,dt&#x27;)){
+        // Scope this to explanatory prose, preserving course titles and expense data.
+        if(!tuition.test(note.textContent))continue;
+        if(note.children.length&amp;&amp;![...note.children].every(c=&gt;c.tagName===&#x27;BR&#x27;))continue;
+        let text=note.textContent;
+        text=text.replace(/Estimated (?:gross )?tuition value uses[^.]*\./gi,&#x27;&#x27;)
+          .replace(/(?:Credit hours and tuition values|Credit-hour and tuition values)/gi,&#x27;Credit hours&#x27;)
+          .replace(/credit-hour and tuition subtotals/gi,&#x27;credit-hour subtotals&#x27;)
+          .replace(/course credit hours and tuition values/gi,&#x27;course credit hours&#x27;)
+          .replace(/\s{2,}/g,&#x27; &#x27;).trim();
+        if(text!==note.textContent)note.textContent=text;
+      }
+    }
+    const facultyRenderBeforeNoTuition=renderFacultyUnits;
+    renderFacultyUnits=function(){facultyRenderBeforeNoTuition();removeEstimatedTuitionInformation(document.getElementById(&#x27;facultyUnitsList&#x27;),true);};
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).removeEventListener(&#x27;input&#x27;,facultyRenderBeforeNoTuition);
+    document.getElementById(&#x27;facultyUnitsSearch&#x27;).addEventListener(&#x27;input&#x27;,renderFacultyUnits);
+    const facultyPdfBeforeNoTuition=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){const raw=facultyPdfBeforeNoTuition(categories,includeCourses,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,&#x27;text/html&#x27;);removeEstimatedTuitionInformation(doc);return &#x27;&lt;!doctype html&gt;&#x27;+doc.documentElement.outerHTML;};
+    window.facultyPdfBeforeNoTuition=facultyPdfBeforeNoTuition;
+    removeEstimatedTuitionInformation(document,true);
+
+    renderFacultyUnits();
 &lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 
@@ -15116,7 +15168,7 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
         for(const block of card.querySelectorAll('.annual-year-course-block')){const heading=block.querySelector(':scope > summary');heading.textContent=name+' — '+(block.dataset.semester==='fall'?'Fall 2026':'Spring 2027')+' course details';}
         for(const table of card.querySelectorAll('table')){
           let count=table.querySelectorAll('thead tr:first-child th').length;
-          if(table.classList.contains('annual-course-detail-table')&&count===7){
+          if(table.classList.contains('annual-course-detail-table')&&count===7&&[...table.querySelectorAll('thead th')].some(h=>/tuition/i.test(h.textContent))){
             const head=doc.createElement('th');head.scope='col';head.textContent='Course assistant expense';table.querySelector('thead tr').append(head);
             table.querySelectorAll('tbody tr').forEach(row=>{const cell=doc.createElement('td');cell.setAttribute('aria-label','Course-level assistant expense not provided');row.append(cell);});count=8;
           }
@@ -15188,7 +15240,18 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     renderTrendExecutiveSummary();
     const ENROLLMENT_PATTERNS_CSS="\n.patterns-section{margin:16px 0 20px;border:1px solid #bed1dd;border-radius:8px;background:#fff;color:#203d4e;line-height:1.55}.patterns-section>summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:17px;background:#edf4f8;border-radius:8px}.patterns-section>summary small{display:block;margin:4px 0 0 20px;font-size:13px;font-weight:400;color:#486171}.patterns-body{padding:16px}.patterns-context{margin:0 0 14px;font-size:13px;color:#486171;line-height:1.6}.patterns-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}.patterns-controls label{display:grid;gap:5px;font-size:12px;font-weight:600;min-width:0}.patterns-controls select,.patterns-controls input{font:inherit;font-size:13px;font-weight:400;min-height:44px;padding:9px 11px;border:1px solid #a4bdcc;border-radius:6px;color:#203d4e;background:white;max-width:100%}.patterns-controls select{max-width:310px}.patterns-body button,.patterns-dialog button{min-height:44px;padding:9px 13px;font:inherit;font-size:13px;border:1px solid #a4bdcc;background:white;color:#245e80;border-radius:6px;cursor:pointer}.patterns-body button[aria-pressed=true],.patterns-primary{background:#193e50!important;color:white!important;border-color:#193e50!important}.patterns-view-switch{display:flex;gap:8px;margin-right:auto}.patterns-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pattern-overview-card{padding:14px;border:1px solid #d0dfe8;border-radius:7px;background:#f9fbfc;min-width:0}.pattern-overview-card h4{font-size:14px;margin:0 0 8px;line-height:1.5}.pattern-overview-card strong{display:block;font-size:24px;color:#193e50;font-variant-numeric:tabular-nums;line-height:1.3}.pattern-overview-card p{font-size:12px;color:#486171;line-height:1.6;margin:8px 0}.pattern-overview-card button{padding:8px 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:left}.patterns-evidence h4{font-size:17px;margin:14px 0 6px}.pattern-scope{font-size:12px;font-weight:600;padding:8px 11px;background:#edf4f8;border-radius:4px;margin:8px 0}.pattern-data-gap{font-size:13px;padding:12px 14px;border-left:3px solid #a4bdcc;background:#f5f8fa;margin:12px 0;line-height:1.6}.patterns-table-wrap{max-width:100%;overflow:auto;border:1px solid #c4d6e1;border-radius:6px}.patterns-table{width:100%;min-width:820px;table-layout:fixed;border-collapse:collapse}.patterns-table th{background:#234d63;color:white;text-align:left;padding:10px;font-size:12px;line-height:1.5}.patterns-table th button{color:#fff!important;background:transparent;border:0;padding:5px 0;width:100%;text-align:left;min-height:34px}.patterns-table td{padding:13px 10px;border-top:1px solid #d1dfe7;font-size:13px;line-height:1.6;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.patterns-table tbody tr:nth-child(even){background:#f0f6f9}.patterns-table .pattern-number{text-align:center}.patterns-table th:first-child{width:26%}.patterns-methods{font-size:12px;line-height:1.65;color:#486171;margin-top:14px}.patterns-methods>summary{cursor:pointer;padding:8px 0;font-weight:600}.patterns-status{font-size:12px;line-height:1.6}.patterns-status:empty{display:none}.patterns-dialog{width:min(1000px,94vw);max-height:90vh;border:1px solid #9ebdce;border-radius:10px;padding:20px;color:#203d4e;background:#fff}.patterns-dialog::backdrop{background:rgba(20,40,55,.45)}.patterns-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:16px}.patterns-dialog-head h3{margin:0;font-size:21px}.patterns-dialog p{font-size:13px;line-height:1.6}.patterns-compare-chart{width:100%;overflow:auto}.patterns-compare-chart svg{width:100%;min-width:600px;height:auto;display:block}.patterns-dialog .patterns-table{min-width:650px}.pattern-chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.pattern-chart-legend span{display:flex;align-items:center;gap:6px}.pattern-chart-legend i{width:16px;height:4px;display:inline-block}.patterns-section :focus-visible,.patterns-dialog :focus-visible{outline:3px solid #31718c;outline-offset:3px}@media(max-width:950px){.patterns-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.patterns-card-grid{grid-template-columns:1fr}.patterns-body{padding:14px}.patterns-controls{display:grid;grid-template-columns:1fr}.patterns-controls select,.patterns-controls input{width:100%;max-width:100%}.patterns-view-switch{margin:0}.patterns-dialog{padding:14px}}\n";
 
-    const enrollmentPatternState={view:'overview',pattern:'declines',start:null,end:null,query:'',sort:null,direction:1,overlay:'counts'};
+    const enrollmentPatternState=(()=>{
+      const state={view:'overview',pattern:'declines',start:null,end:null,query:'',sort:null,direction:1,overlay:'counts'};
+      try{const saved=JSON.parse(localStorage.getItem('iya-spring2027-enrollment-pattern-preferences')||'null');
+        if(saved&&typeof saved==='object'){
+          if(['overview','evidence'].includes(saved.view))state.view=saved.view;
+          if(['declines','pace','imbalance','required','modality','credit','schedule','support'].includes(saved.pattern))state.pattern=saved.pattern;
+          const dates=new Map((dashboardData.history||[]).filter(h=>h.totals&&trendSnapshotTime(h.snapshot)!==null).map(h=>[h.snapshot,trendSnapshotTime(h.snapshot)]));
+          if(dates.has(saved.start)&&dates.has(saved.end)&&dates.get(saved.start)<dates.get(saved.end)){state.start=saved.start;state.end=saved.end;}
+        }
+      }catch{}
+      return state;
+    })();
     const patternEsc=facultyUnitsEscape,patternFmt=n=>n==null?'Not available':Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),patternSigned=n=>n==null?'Not available':n>0?'+'+patternFmt(n):n<0?'−'+patternFmt(-n):'0';
     function patternHistory(){return (dashboardData.history||[]).filter(h=>h.totals&&trendSnapshotTime(h.snapshot)!==null).map(h=>({...h,time:trendSnapshotTime(h.snapshot)})).sort((a,b)=>a.time-b.time);}
     function patternPeriod(){const h=patternHistory();if(!h.length)return {history:[],start:null,end:null,window:[]};const state=enrollmentPatternState;if(state.end==null)state.end=h.at(-1).snapshot;if(state.start==null){const target=trendSnapshotTime(state.end)-7*86400000;state.start=(h.filter(v=>v.time<=target).at(-1)||h[0]).snapshot;}const start=h.find(v=>v.snapshot===state.start)||h[0],end=h.find(v=>v.snapshot===state.end)||h.at(-1);return {history:h,start,end,window:h.filter(v=>v.time>start.time&&v.time<=end.time)};}
@@ -15251,5 +15314,76 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       else if(button.hasAttribute('data-pattern-csv')){const model=enrollmentPatternModels()[state.pattern],safe=v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};const csv=[model.headers,...patternVisibleRows(model)].map(row=>row.map(safe).join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='IYA-'+state.pattern+'-evidence.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
       else if(button.hasAttribute('data-pattern-print')){const m=enrollmentPatternModels()[state.pattern],report=window.open('','_blank');if(!report){patternsRoot.querySelector('.patterns-status').textContent='Allow pop-ups to open the analysis report.';return;}report.opener=null;report.document.open();report.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IYA — '+patternEsc(m.title)+'</title><style>'+ENROLLMENT_PATTERNS_CSS+'@page{size:landscape;margin:12mm}body{font:12px Arial,sans-serif;color:#203d4e;line-height:1.6}.patterns-table{min-width:0!important}.patterns-table-wrap{overflow:visible}.patterns-table th,.patterns-table td{padding:12px 10px;font-size:10px}.tools{padding:10px;background:#edf4f8;margin-bottom:15px}.tools button{padding:10px 14px}tr{break-inside:avoid}thead{display:table-header-group}@media print{.tools{display:none}*{print-color-adjust:exact}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button></div><h1>'+patternEsc(m.title)+'</h1><p>'+patternEsc(activeProgram)+'</p><p>'+patternEsc(m.scope)+'</p><p class="pattern-data-gap">'+patternEsc(m.gap)+'</p>'+patternTable(m,patternVisibleRows(m),false)+'<p>Observed patterns support review; causes, unique-student outcomes and financial effects are not inferred.</p></body></html>');report.document.close();}
     });
+
+    function saveEnrollmentPatternPreferences(){
+      const {view,pattern,start,end}=enrollmentPatternState;
+      try{localStorage.setItem('iya-spring2027-enrollment-pattern-preferences',JSON.stringify({view,pattern,start,end}));}catch{}
+    }
+    patternsRoot.addEventListener('change',event=>{if(event.target.matches('[data-pattern-start],[data-pattern-end],[data-pattern-choice]'))saveEnrollmentPatternPreferences();});
+    patternsRoot.addEventListener('click',event=>{if(event.target.closest('[data-pattern-view],[data-open-pattern],[data-pattern-reset]'))saveEnrollmentPatternPreferences();});
+
+    function removeEstimatedTuitionInformation(root,screen=false){
+      const tuition=/tuition/i;
+      // Leave the hidden source matrix intact while existing annual-card builders use its indices.
+      // Only its generated presentation and finished reports are transformed.
+      for(const table of root.querySelectorAll('table')){
+        if(screen&&table.closest('#facultyYearOverviewList')&&table.closest('.table-wrap')?.style.display==='none')continue;
+        const head=table.querySelector('thead tr');if(!head)continue;
+        const indices=[];let position=0;
+        for(const cell of head.children){if(tuition.test(cell.textContent))for(let i=0;i<cell.colSpan;i++)indices.push(position+i);position+=cell.colSpan||1;}
+        for(const index of indices.sort((a,b)=>b-a)){
+          for(const row of table.querySelectorAll('tr')){
+            let start=0;for(const cell of [...row.children]){const span=cell.colSpan||1;if(index>=start&&index<start+span){if(span>1)cell.colSpan=span-1;else cell.remove();break;}start+=span;}
+          }
+          for(const group of table.querySelectorAll(':scope > colgroup')){let start=0;for(const col of [...group.children]){const span=col.span||1;if(index>=start&&index<start+span){if(span>1)col.span=span-1;else col.remove();break;}start+=span;}}
+        }
+      }
+      for(const grid of root.querySelectorAll('.faculty-roster-heading,.faculty-unit-item>summary')){
+        const remove=[...grid.children].filter(cell=>cell.querySelector('[data-faculty-sort="tuition"]')||tuition.test(cell.getAttribute('aria-label')||''));
+        for(const cell of remove){
+          const column=parseInt(cell.style.gridColumn,10);const tracks=grid.style.gridTemplateColumns.trim().split(/\s+/);
+          if(column>0&&tracks.length>=column&&tracks.every(t=>/^\d+(\.\d+)?px$/.test(t))){tracks.splice(column-1,1);grid.style.setProperty('grid-template-columns',tracks.join(' '),'important');}
+          cell.remove();if(column>0)for(const sibling of grid.children){const n=parseInt(sibling.style.gridColumn,10);if(n>column)sibling.style.gridColumn=String(n-1);}
+        }
+      }
+      const roster=root.querySelector('.faculty-roster'),summary=roster?.querySelector('.faculty-unit-item>summary');
+      if(roster&&summary){const tracks=summary.style.gridTemplateColumns.trim().split(/\s+/);if(tracks.every(t=>/^\d+(\.\d+)?px$/.test(t))){const width=tracks.reduce((n,t)=>n+parseFloat(t),0);roster.style.setProperty('width',width+'px','important');roster.style.setProperty('min-width',width+'px','important');}}
+      root.querySelectorAll('option[value="tuition"]').forEach(option=>option.remove());
+      for(const metric of root.querySelectorAll('.faculty-metric-grid>div')){if(tuition.test(metric.textContent))metric.remove();}
+      for(const note of root.querySelectorAll('p,caption,small,dt')){
+        // Scope this to explanatory prose, preserving course titles and expense data.
+        if(!tuition.test(note.textContent))continue;
+        if(note.children.length&&![...note.children].every(c=>c.tagName==='BR'))continue;
+        let text=note.textContent;
+        text=text.replace(/Estimated (?:gross )?tuition value uses[^.]*\./gi,'')
+          .replace(/(?:Credit hours and tuition values|Credit-hour and tuition values)/gi,'Credit hours')
+          .replace(/credit-hour and tuition subtotals/gi,'credit-hour subtotals')
+          .replace(/course credit hours and tuition values/gi,'course credit hours')
+          .replace(/\s{2,}/g,' ').trim();
+        if(text!==note.textContent)note.textContent=text;
+      }
+    }
+    const facultyRenderBeforeNoTuition=renderFacultyUnits;
+    renderFacultyUnits=function(){facultyRenderBeforeNoTuition();removeEstimatedTuitionInformation(document.getElementById('facultyUnitsList'),true);};
+    document.getElementById('facultyUnitsSearch').removeEventListener('input',facultyRenderBeforeNoTuition);
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    const facultyPdfBeforeNoTuition=facultyPdfReport;
+    facultyPdfReport=function(categories,includeCourses,facultyNames=null){const raw=facultyPdfBeforeNoTuition(categories,includeCourses,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');removeEstimatedTuitionInformation(doc);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    window.facultyPdfBeforeNoTuition=facultyPdfBeforeNoTuition;
+    removeEstimatedTuitionInformation(document,true);
+
+    const annualRenderBeforeNoTuition=renderFacultyYearOverview;
+    renderFacultyYearOverview=function(){annualRenderBeforeNoTuition();removeEstimatedTuitionInformation(document.getElementById('facultyYearOverviewList'),true);};
+    document.getElementById('facultyYearSearch').removeEventListener('input',annualRenderBeforeNoTuition);
+    document.getElementById('facultyYearSearch').addEventListener('input',renderFacultyYearOverview);
+    const annualCourseFillBeforeNoTuition=fillAnnualCourseBlock;
+    fillAnnualCourseBlock=function(block,doc=document){const win=block.dataset.semester==='fall'?document.getElementById('fallFacultyRosterFrame').contentWindow:window;
+      const original=win.facultyPdfReport;
+      try{win.facultyPdfReport=win.facultyPdfBeforeNoTuition||original;annualCourseFillBeforeNoTuition(block,doc);}finally{win.facultyPdfReport=original;}removeEstimatedTuitionInformation(block,doc===document);};
+    const annualPdfBeforeNoTuition=facultyYearPrintReport;
+    facultyYearPrintReport=function(categories,facultyNames=null){const raw=annualPdfBeforeNoTuition(categories,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');removeEstimatedTuitionInformation(doc);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    renderFacultyUnits();renderFacultyYearOverview();
+    let tuitionCleanupQueued=false;
+    new MutationObserver(()=>{if(tuitionCleanupQueued)return;tuitionCleanupQueued=true;queueMicrotask(()=>{tuitionCleanupQueued=false;removeEstimatedTuitionInformation(document,true);});}).observe(document.body,{childList:true,subtree:true});
 </script></body>
 </html>
