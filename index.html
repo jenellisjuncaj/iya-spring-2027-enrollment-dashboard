@@ -15907,5 +15907,94 @@ function installSemesterTotalTerm(win,term){
 installSemesterTotalTerm(window,'Spring 2027');
 function fallSemesterTotalTerm(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.document.getElementById('facultyUnitsList'))installSemesterTotalTerm(win,'Fall 2026');}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallSemesterTotalTerm);fallSemesterTotalTerm();
+</script><script>
+function annualAssistantProvidedCards(root,doc=document){
+ for(const card of root.querySelectorAll('.annual-spring-card')){
+  const name=card.dataset.facultyName;if(!name)continue;
+  for(const metric of card.querySelectorAll('.annual-calm-metric')){
+   const label=metric.querySelector('dt'),value=metric.querySelector('dd');if(!label||!value||!/Course Assistant Expense Recorded Through October 2026/i.test(label.textContent))continue;
+   label.textContent='Academic Year 2026-2027 - Course Assistant Provided';
+   value.textContent=fallCourseAssistantFaculty.has(name)?'Yes':'No';
+   const note=doc.createElement('small');note.className='annual-assistant-provided-term';note.textContent='Fall 2026';metric.append(note);
+  }
+ }
+}
+const ANNUAL_PROVIDED_CSS='.annual-calm-metric .annual-assistant-provided-term{display:block;text-align:center;font-size:12px;font-weight:400;line-height:1.5;margin-top:6px!important;color:#415e70}@media print{.annual-calm-metric .annual-assistant-provided-term{font-size:9px}}';
+const annualRenderBeforeProvided=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforeProvided();annualAssistantProvidedCards(document);};
+const annualPdfBeforeProvided=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeProvided(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');annualAssistantProvidedCards(doc,doc);const style=doc.createElement('style');style.textContent=ANNUAL_PROVIDED_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+const providedStyle=document.createElement('style');providedStyle.textContent=ANNUAL_PROVIDED_CSS;document.head.append(providedStyle);annualAssistantProvidedCards(document);
+</script><script>
+function replaceFallProvidedPdf(raw){
+ if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');
+ for(const page of doc.querySelectorAll('.semester-faculty-print-page')){
+  const name=page.querySelector('.semester-calm-heading')?.textContent.trim();if(!name)continue;
+  const metrics=page.querySelector('.semester-calm-metrics');if(metrics&&!Array.from(metrics.querySelectorAll('dt')).some(n=>/expense|Course Assistant Provided/i.test(n.textContent))){const metric=doc.createElement('div'),dt=doc.createElement('dt'),dd=doc.createElement('dd');dt.textContent='Fall 2026 - Course Assistant Provided';dd.textContent=fallCourseAssistantFaculty.has(name)?'Yes':'No';metric.append(dt,dd);metrics.append(metric);}
+  for(const metric of page.querySelectorAll('.semester-calm-metrics>div')){
+   const label=metric.querySelector('dt'),value=metric.querySelector('dd');if(!label||!value||!/expense/i.test(label.textContent))continue;
+   label.textContent='Fall 2026 - Course Assistant Provided';value.textContent=fallCourseAssistantFaculty.has(name)?'Yes':'No';
+  }
+ }
+ return '<!doctype html>'+doc.documentElement.outerHTML;
+}
+function installFallProvidedCard(){try{
+ const win=document.getElementById('fallFacultyRosterFrame').contentWindow,doc=win.document;
+ if(!doc.getElementById('facultyUnitsList')||win.__fallProvidedInstalled)return;win.__fallProvidedInstalled=true;
+ const style=doc.createElement('style');style.textContent='.faculty-unit-item>summary>span.fall-assistant-provided::before{content:"Fall 2026 - Course Assistant Provided"!important;white-space:normal!important}';doc.head.append(style);
+ function decorate(){
+  for(const item of doc.querySelectorAll('#facultyUnitsList .faculty-unit-item')){
+   const name=item.querySelector('.faculty-unit-name')?.firstChild?.textContent.trim();if(!name)continue;
+   const summary=item.querySelector(':scope > summary');if(!summary)continue;
+   if(!summary.querySelector('.fall-assistant-provided')&&!Array.from(summary.children).some(n=>/expense/i.test(n.getAttribute('aria-label')||''))){const cell=doc.createElement('span');cell.className='fall-assistant-provided';cell.setAttribute('aria-label','Course Assistant Provided');cell.style.order='3';cell.textContent=fallCourseAssistantFaculty.has(name)?'Yes':'No';summary.append(cell);}
+   for(const cell of summary.querySelectorAll(':scope > span')){
+    if(cell.classList.contains('fall-assistant-provided')||!/expense/i.test(cell.getAttribute('aria-label')||''))continue;
+    cell.classList.add('fall-assistant-provided');cell.setAttribute('aria-label','Course Assistant Provided');cell.textContent=fallCourseAssistantFaculty.has(name)?'Yes':'No';
+   }
+  }
+ }
+ decorate();new win.MutationObserver(decorate).observe(doc.getElementById('facultyUnitsList'),{childList:true,subtree:true});
+ const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return replaceFallProvidedPdf(before.apply(this,args));};
+ }catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',installFallProvidedCard);installFallProvidedCard();
+</script><style>
+.faculty-unit-item>summary>span.spring-assistant-requested::before{content:'Spring 2027 - Course Assistant Requested'!important;white-space:normal!important}
+</style><script>
+function springAssistantRequested(name){return (springCourseAssistantRequests[name]||[]).some(request=>(request.courses||[]).length>0);}
+function addSpringRequestedCards(){
+ for(const item of document.querySelectorAll('#facultyUnitsList .faculty-unit-item')){
+  const name=item.querySelector('.faculty-unit-name')?.firstChild?.textContent.trim(),summary=item.querySelector(':scope > summary');if(!name||!summary||summary.querySelector('.spring-assistant-requested'))continue;
+  const cell=document.createElement('span');cell.className='spring-assistant-requested';cell.setAttribute('aria-label','Course Assistant Requested');cell.style.order='3';cell.textContent=springAssistantRequested(name)?'Yes':'No';summary.append(cell);
+ }
+}
+const springPdfBeforeRequestedCard=facultyPdfReport;facultyPdfReport=function(...args){
+ const raw=springPdfBeforeRequestedCard(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');
+ for(const page of doc.querySelectorAll('.semester-faculty-print-page')){
+  const name=page.querySelector('.semester-calm-heading')?.textContent.trim(),metrics=page.querySelector('.semester-calm-metrics');if(!name||!metrics||metrics.querySelector('.spring-requested-total'))continue;
+  const card=doc.createElement('div');card.className='spring-requested-total';const label=doc.createElement('dt'),value=doc.createElement('dd');label.textContent='Spring 2027 - Course Assistant Requested';value.textContent=springAssistantRequested(name)?'Yes':'No';card.append(label,value);metrics.append(card);
+ }
+ return '<!doctype html>'+doc.documentElement.outerHTML;
+};
+addSpringRequestedCards();new MutationObserver(addSpringRequestedCards).observe(document.getElementById('facultyUnitsList'),{childList:true,subtree:true});
+</script><script>
+function addAnnualSpringRequested(root,doc=document){
+ for(const card of root.querySelectorAll('.annual-spring-card')){
+  const name=card.dataset.facultyName,metrics=card.querySelector('.annual-calm-metrics');if(!name||!metrics||metrics.querySelector('.annual-spring-requested-total'))continue;
+  const metric=doc.createElement('div');metric.className='annual-calm-metric annual-spring-requested-total';const label=doc.createElement('dt'),value=doc.createElement('dd');label.textContent='Spring 2027 - Course Assistant Requested';value.textContent=springAssistantRequested(name)?'Yes':'No';metric.append(label,value);metrics.append(metric);
+ }
+}
+const annualRenderBeforeSpringRequested=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforeSpringRequested();addAnnualSpringRequested(document);};
+const annualPdfBeforeSpringRequested=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeSpringRequested(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');addAnnualSpringRequested(doc,doc);return '<!doctype html>'+doc.documentElement.outerHTML;};
+addAnnualSpringRequested(document);
+</script><style>
+.annual-calm-metrics .annual-assistant-provided-card,.annual-calm-metrics .annual-spring-requested-total{grid-column:span 3}
+.annual-calm-metrics:has(>.annual-assistant-provided-card){grid-template-columns:repeat(6,minmax(0,1fr))}
+.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-calm-metric{grid-column:span 2}
+.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-assistant-provided-card,.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-spring-requested-total{grid-column:span 3;grid-row:3}
+@media(max-width:650px){.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-calm-metric{grid-column:span 3}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-assistant-provided-card,.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-spring-requested-total{grid-row:4}}
+@media print{.annual-calm-metrics:has(>.annual-assistant-provided-card){grid-template-columns:repeat(6,minmax(0,1fr));break-inside:avoid}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-calm-metric{grid-column:span 2}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-assistant-provided-card,.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-spring-requested-total{grid-column:span 3;grid-row:3}}
+</style><script>
+function pairAnnualAssistantCards(root){for(const grid of root.querySelectorAll('.annual-calm-metrics')){const provided=Array.from(grid.children).find(c=>/Course Assistant Provided/i.test(c.querySelector('dt')?.textContent||'')),requested=grid.querySelector('.annual-spring-requested-total');if(!provided||!requested)continue;provided.classList.add('annual-assistant-provided-card');grid.append(provided,requested);}}
+const annualRenderBeforePairedAssistantCards=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforePairedAssistantCards();pairAnnualAssistantCards(document);};
+const annualPdfBeforePairedAssistantCards=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforePairedAssistantCards(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');pairAnnualAssistantCards(doc);const style=doc.createElement('style');style.textContent='.annual-calm-metrics:has(>.annual-assistant-provided-card){grid-template-columns:repeat(6,minmax(0,1fr))!important;break-inside:avoid}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-calm-metric{grid-column:span 2}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-assistant-provided-card,.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-spring-requested-total{grid-column:span 3;grid-row:3}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+pairAnnualAssistantCards(document);
 </script></body>
 </html>
