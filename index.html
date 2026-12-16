@@ -16257,5 +16257,10 @@ const annualPdfBeforeAlignedValues=facultyYearPrintReport;facultyYearPrintReport
 installAlignedServiceMetrics(window);
 function alignFallServiceMetrics(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__serviceUnitsInstalled)installAlignedServiceMetrics(win);}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',alignFallServiceMetrics);alignFallServiceMetrics();
+</script><script>
+// Start each visit with the complete course overview, retaining saved layout and sort.
+executiveCapacityState.group='all';executiveCapacityState.query='';executiveCapacityState.restoredCategory=true;
+try{localStorage.setItem('iya-spring2027-capacity-category','all');}catch{}
+renderCapacityCards();
 </script></body>
 </html>
