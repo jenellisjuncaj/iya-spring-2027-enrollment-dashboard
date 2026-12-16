@@ -14166,7 +14166,7 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
     function facultyStudentWorkerSummary() {
       const cents=Object.values(fallCourseAssistantCosts).flat().reduce((total,row)=>total+row.costCents,0);
       const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2});
-      return `<section class="student-worker-summary" aria-label="Course assistant expense recorded through October 2026"><h4>Course assistant expense recorded through October 2026</h4><dl><div><dt>Allocated course assistant expense</dt><dd class="allocated-assistant-expense">(${usd(cents)})</dd></div><div class="worker-expense-grand-total"><dt>Total recorded student worker expense<small>Selected highlighted amounts through October 2026 · all faculty</small></dt><dd class="allocated-assistant-expense">(${usd(cents)})</dd></div><div><dt>Approved student worker budget</dt><dd class="assistant-blank" aria-label="Approved budget not provided">&nbsp;</dd></div></dl></section>`;
+      return ''; // Expense summary panel removed from the dashboard.
     }
     function renderFacultyYearOverview() {
       const target=document.getElementById('facultyYearOverviewList');
