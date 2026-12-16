@@ -15610,5 +15610,46 @@ capacityWatchPrintReport=function(scope='selected'){
  doc.querySelectorAll('[style]').forEach(node=>node.setAttribute('style',enlarge(node.getAttribute('style'))));
  return '<!doctype html>'+doc.documentElement.outerHTML;
 };
+</script><script>
+const CALM_ANNUAL_CARD_CSS=`
+.annual-spring-card{border:1px solid #c8d7df!important;border-radius:9px!important;background:#fff!important;overflow:hidden!important;margin:18px 0 24px!important}
+.annual-spring-card .annual-spring-category{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#edf4f7!important;color:#203d4e!important;padding:16px 20px!important;margin:0!important;font-size:20px!important;line-height:1.4!important;text-transform:none!important;letter-spacing:normal!important}
+.annual-faculty-category{font-size:12px;font-weight:700;padding:4px 9px;border:1px solid #b7ccd8;border-radius:4px;background:#fff}
+.annual-spring-card .annual-totals-heading{font-size:14px!important;font-weight:600!important;margin:0!important;padding:16px 20px 10px!important;color:#415e70;text-transform:none!important}
+.annual-calm-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0 20px 18px}
+.annual-calm-metric{background:#f3f7f9;border:1px solid #d8e3e9;border-radius:6px;padding:12px 14px;min-width:0}
+.annual-calm-metric dt{font-size:13px;font-weight:500;line-height:1.5;color:#415e70;text-transform:none!important;letter-spacing:normal!important;text-align:center}
+.annual-calm-metric dd{margin:8px 0 0;text-align:center;font-size:23px;font-weight:700;line-height:1.25;color:#203d4e;font-variant-numeric:tabular-nums}
+.annual-spring-card .annual-year-course-block{margin:0!important;border-top:1px solid #c8d7df!important}
+.annual-spring-card .annual-year-course-block>summary{display:flex!important;align-items:center;gap:12px;background:#f8fafb;padding:14px 20px!important;font-size:15px!important;color:#203d4e!important;list-style:none;cursor:pointer}
+.annual-year-course-block>summary::before{content:'+';font-size:22px;font-weight:600;color:#245e80;line-height:1}
+.annual-year-course-block[open]>summary::before{content:'−'}
+.annual-year-course-block>summary::-webkit-details-marker{display:none}
+.annual-year-course-block>summary:focus-visible{outline:3px solid #31718c;outline-offset:-4px}
+.annual-spring-card .annual-source-summary{display:none!important}
+@media(max-width:650px){.annual-calm-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 14px}.annual-spring-card .annual-spring-category{padding:14px!important;font-size:18px!important}}
+@media print{.annual-spring-card{overflow:visible!important;border:0!important;margin:0!important}.annual-calm-metrics{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 16px;break-inside:avoid}.annual-calm-metric{padding:10px 12px}.annual-calm-metric dt{font-size:10px}.annual-calm-metric dd{font-size:18px}.annual-spring-card .annual-spring-category{padding:12px 14px!important}.annual-spring-card .annual-totals-heading{padding:12px 0!important}.annual-spring-card .annual-year-course-block>summary{padding:12px 10px!important;font-size:12px!important;break-after:avoid}.annual-year-course-block>summary::before{display:none}}
+`;
+function calmAnnualFacultyCards(root,doc=document){
+ for(const card of root.querySelectorAll('.annual-spring-card')){
+  const table=card.querySelector('.annual-spring-summary');if(!table)continue;
+  const header=card.querySelector('.annual-spring-category');
+  if(header&&!header.querySelector('.annual-faculty-category')){const category=header.textContent.trim();header.replaceChildren(doc.createTextNode(card.dataset.facultyName||table.tBodies[0]?.rows[0]?.cells[0]?.textContent.trim()||'Faculty'));const badge=doc.createElement('span');badge.className='annual-faculty-category';badge.textContent=category;header.append(badge);}
+  const wrap=table.closest('.annual-spring-scroll');wrap.classList.add('annual-source-summary');wrap.setAttribute('aria-hidden','true');wrap.removeAttribute('tabindex');
+  if(card.querySelector('.annual-calm-metrics'))continue;
+  const labels=Array.from(table.tHead.rows[0].cells),values=Array.from(table.tBodies[0].rows[0].cells);
+  const metrics=doc.createElement('dl');metrics.className='annual-calm-metrics';metrics.setAttribute('aria-label','Academic year totals');
+  for(let i=1;i<labels.length;i++){
+   const item=doc.createElement('div');item.className='annual-calm-metric';const label=doc.createElement('dt'),value=doc.createElement('dd');
+   let text=labels[i].textContent.replace(/\s+/g,' ').trim();if(text===text.toUpperCase())text=text.toLowerCase().replace(/^./,c=>c.toUpperCase());label.textContent=text;value.textContent=values[i]?.textContent.trim()||'Not available';item.append(label,value);metrics.append(item);
+  }
+  wrap.after(metrics);
+ }
+}
+const annualRenderBeforeCalmCards=renderFacultyYearOverview;
+renderFacultyYearOverview=function(){annualRenderBeforeCalmCards();calmAnnualFacultyCards(document.getElementById('facultyYearOverviewList'));};
+const annualPdfBeforeCalmCards=facultyYearPrintReport;
+facultyYearPrintReport=function(categories,facultyNames=null){const raw=annualPdfBeforeCalmCards(categories,facultyNames);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');calmAnnualFacultyCards(doc,doc);const style=doc.createElement('style');style.textContent=CALM_ANNUAL_CARD_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+const calmAnnualStyle=document.createElement('style');calmAnnualStyle.textContent=CALM_ANNUAL_CARD_CSS;document.head.append(calmAnnualStyle);renderFacultyYearOverview();
 </script></body>
 </html>
