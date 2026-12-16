@@ -16333,7 +16333,7 @@ header .quick-nav>a:focus-visible{outline:3px solid #31718c;outline-offset:3px}
 @media(max-width:650px){header .quick-nav{gap:8px!important}header .quick-nav>a{flex:1 1 calc(50% - 8px);white-space:normal;font-size:13px!important;padding:10px!important}}
 </style><script>
 const ONE_FACULTY_PAGE_CSS=`
-@page{size:letter landscape;margin:9mm}
+@page{size:letter portrait;margin:9mm}
 @media screen, print{
  html,body{margin:0!important;padding:0!important;font-family:Arial,sans-serif}
  body>h1,body>p,body>h2{display:none!important}
@@ -16377,7 +16377,7 @@ const FIT_FACULTY_PAGE_SCRIPT=`
 (function(){
  function fitFacultyPages(){
   const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:1in;height:1in';document.body.append(probe);const ppi=probe.getBoundingClientRect().width;probe.remove();
-  const width=(11-18/25.4)*ppi,height=(8.5-18/25.4)*ppi-6;
+  const width=(8.5-18/25.4)*ppi,height=(11-18/25.4)*ppi-6;
   document.querySelectorAll('.faculty-print-page,.semester-faculty-print-page').forEach(page=>{
    let inner=page.querySelector(':scope>.faculty-sheet-body');if(!inner){inner=document.createElement('div');inner.className='faculty-sheet-body';while(page.firstChild)inner.append(page.firstChild);page.append(inner);}
    page.style.width=width+'px';inner.style.zoom='1';inner.style.width=width+'px';
