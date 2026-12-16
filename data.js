@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/15/2026, 7:34:44 AM PST",
+  "currentSnapshot": "12/16/2026, 7:14:44 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -432,7 +432,7 @@ window.dashboardData = {
       "course": "IDSN 551 Design Strategy for Innovation",
       "section": "34101",
       "instructor": "Yihyun Lim",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -693,7 +693,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34186",
       "instructor": "Keanan Duffty",
-      "enrolled": 7,
+      "enrolled": 8,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -716,7 +716,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34090",
       "instructor": "Doug Thomas",
-      "enrolled": 31,
+      "enrolled": 30,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -827,7 +827,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34154",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 1,
+      "enrolled": 2,
       "capacity": 9,
       "waitlisted": 0,
       "metrics": true,
@@ -847,7 +847,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34155",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 0,
+      "enrolled": 1,
       "capacity": 9,
       "waitlisted": 0,
       "metrics": true,
@@ -1048,7 +1048,7 @@ window.dashboardData = {
       "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
       "section": "10212",
       "instructor": "Aaron Siegel",
-      "enrolled": 10,
+      "enrolled": 11,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1070,7 +1070,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1115,7 +1115,7 @@ window.dashboardData = {
       "course": "ACAD 230 Introduction to Interactive Physical Computing",
       "section": "10225",
       "instructor": "John Bruneau",
-      "enrolled": 30,
+      "enrolled": 32,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1138,7 +1138,7 @@ window.dashboardData = {
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10229",
       "instructor": "Grant Delgatty",
-      "enrolled": 32,
+      "enrolled": 31,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1184,7 +1184,7 @@ window.dashboardData = {
       "course": "ACAD 260 Introduction to Healthcare Innovation",
       "section": "10235",
       "instructor": "Armine Lulejian",
-      "enrolled": 29,
+      "enrolled": 27,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1275,7 +1275,7 @@ window.dashboardData = {
       "course": "ACAD 288 Constructing Digital Worlds",
       "section": "10249",
       "instructor": "Adam Hughes",
-      "enrolled": 20,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1411,7 +1411,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 28,
+      "enrolled": 29,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1581,6 +1581,97 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 7,
+      "current": 8
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34090",
+      "previous": 31,
+      "current": 30
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34154",
+      "previous": 1,
+      "current": 2
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34155",
+      "previous": 0,
+      "current": 1
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
+      "section": "10212",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 30,
+      "current": 32
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10229",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 260 Introduction to Healthcare Innovation",
+      "section": "10235",
+      "previous": 29,
+      "current": 27
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 20,
+      "current": 19
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 28,
+      "current": 29
+    },
     {
       "date": "12/15/2026 AM",
       "course": "ACAD 207 Narrative Technology and the Human Experience",
@@ -4019,51 +4110,115 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 16, 2026",
+      "snapshot": "12/16/2026, 7:14:44 AM PST",
+      "added": 10,
+      "dropped": 5,
+      "totals": {
+        "Undergraduate ACAD": 819,
+        "Graduate IDSN": 665,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 8,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 207 Narrative Technology and the Human Experience",
-      "section": "10223",
+      "date": "12/16/2026 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
       "previous": 23,
-      "current": 22
+      "current": 24
     },
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 230 Introduction to Interactive Physical Computing",
-      "section": "10225",
-      "previous": 32,
+      "date": "12/16/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 7,
+      "current": 8
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34090",
+      "previous": 31,
       "current": 30
     },
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 116,
-      "current": 118
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34154",
+      "previous": 1,
+      "current": 2
     },
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 18,
+      "date": "12/16/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34155",
+      "previous": 0,
+      "current": 1
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
+      "section": "10212",
+      "previous": 10,
+      "current": 11
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 230 Introduction to Interactive Physical Computing",
+      "section": "10225",
+      "previous": 30,
+      "current": 32
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10229",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 260 Introduction to Healthcare Innovation",
+      "section": "10235",
+      "previous": 29,
+      "current": 27
+    },
+    {
+      "date": "12/16/2026 AM",
+      "course": "ACAD 288 Constructing Digital Worlds",
+      "section": "10249",
+      "previous": 20,
       "current": 19
     },
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 325 Human Technology Interaction and the User Experience",
-      "section": "10258",
-      "previous": 15,
-      "current": 14
+      "date": "12/16/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 19,
+      "current": 20
     },
     {
-      "date": "12/15/2026 AM",
-      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
-      "section": "10279",
-      "previous": 21,
-      "current": 22
+      "date": "12/16/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 28,
+      "current": 29
     }
   ]
 };
