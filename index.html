@@ -1916,13 +1916,13 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
         <p class="dashboard-brand">USC Iovine and Young Academy</p><div class="dashboard-title-line"><h1>Enrollment &amp; Capacity</h1><span class="dashboard-term-badge">Spring 2027</span></div>
         <p class="subtitle">Enrollment planning and faculty teaching loads</p><p id="snapshotStatus"></p>
         <div class="term-timing" aria-label="Spring 2027 key dates">
-          <div class="term-date-line term-start"><strong>Classes begin</strong><span>January 11, 2027</span><span><b id="daysUntilClasses">--</b> days remaining</span><span id="classWeekLine"></span></div>
-          <div class="term-date-line"><strong>Classes end</strong><span>April 30, 2027</span><span><b id="daysUntilClassesEnd">--</b> days remaining</span></div>
-          <div class="term-date-line"><strong>Study days</strong><span>May 1–4, 2027</span><span><b id="daysUntilStudyDays">--</b> days remaining</span></div>
-          <div class="term-date-line"><strong>Exams</strong><span>May 5–12, 2027</span><span><b id="daysUntilExams">--</b> days remaining</span></div>
+          <div class="term-date-line term-start"><strong>Classes Begin</strong><span>January 11, 2027</span><span><b id="daysUntilClasses">--</b> Days Remaining</span><span id="classWeekLine"></span></div>
+          <div class="term-date-line"><strong>Classes End</strong><span>April 30, 2027</span><span><b id="daysUntilClassesEnd">--</b> Days Remaining</span></div>
+          <div class="term-date-line"><strong>Study Days</strong><span>May 1–4, 2027</span><span><b id="daysUntilStudyDays">--</b> Days Remaining</span></div>
+          <div class="term-date-line"><strong>Exams</strong><span>May 5–12, 2027</span><span><b id="daysUntilExams">--</b> Days Remaining</span></div>
         </div>
         <nav class="quick-nav" aria-label="Dashboard sections">
-          <a href="#kpiTitle">KPIs &amp; programs</a><a href="#facultyUnitsTitle">Faculty units</a><a href="#capacityTitle">Capacity watch</a><a href="#sectionsTitle">All sections</a><a href="#trendTitle">Enrollment trends</a><a href="#assistantsTitle">Course assistants</a><a href="#facilitiesTitle">Facilities</a>
+          <a href="#kpiTitle">KPIs &amp; Programs</a><a href="#facultyUnitsTitle">Faculty Units</a><a href="#capacityTitle">Capacity Watch</a><a href="#sectionsTitle">All Sections</a><a href="#trendTitle">Enrollment Trends</a><a href="#assistantsTitle">Course Assistants</a><a href="#facilitiesTitle">Facilities</a>
         </nav>
       </div>
     </div>
@@ -16325,5 +16325,11 @@ const annualPdfBeforeTermColors=facultyYearPrintReport;facultyYearPrintReport=fu
 const springPdfBeforeTermColors=facultyPdfReport;facultyPdfReport=function(...args){return facultyTermReportTheme(springPdfBeforeTermColors(...args),'spring');};
 function fallFacultyTermColors(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__alignedServiceMetrics||win.__facultyTermColors)return;win.__facultyTermColors=true;const style=win.document.createElement('style');style.textContent='.faculty-unit-item>summary>.faculty-unit-name{background:#675335!important;color:#fff!important;border-bottom:4px solid #dbcfb9}.faculty-unit-name .roster-warning{color:#fff!important}.faculty-category-identity{background:#fff!important;color:#203d4e!important;border-color:#fff!important}';win.document.head.append(style);const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return facultyTermReportTheme(before.apply(this,args),'fall');};}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallFacultyTermColors);fallFacultyTermColors();
-</script></body>
+</script><style>
+header .quick-nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center;gap:10px!important;width:100%;box-sizing:border-box;margin:16px auto 0!important;padding:14px 0!important}
+header .quick-nav>a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 15px!important;box-sizing:border-box;border:1px solid #bdced9;border-radius:7px;background:#fff;color:#234d63;font-size:14px!important;line-height:1.5;font-weight:600;white-space:nowrap;text-decoration:none}
+header .quick-nav>a:hover{background:#edf4f7;border-color:#6e99af}
+header .quick-nav>a:focus-visible{outline:3px solid #31718c;outline-offset:3px}
+@media(max-width:650px){header .quick-nav{gap:8px!important}header .quick-nav>a{flex:1 1 calc(50% - 8px);white-space:normal;font-size:13px!important;padding:10px!important}}
+</style></body>
 </html>
