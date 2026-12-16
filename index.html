@@ -15547,5 +15547,68 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
  try{applied=localStorage.getItem(key)==='applied';}catch{}
  if(!applied){window.executiveCapacityState.sort='enrolled';try{localStorage.setItem('iya-spring2027-capacity-sort','enrolled');localStorage.setItem(key,'applied');}catch{}renderCapacityCards();}
 })();
+</script><script>
+function removeHealthyRoutineMonitoring(root){
+ if(!root)return;
+ root.querySelectorAll('.capacity-course-action').forEach(node=>{if(/^Routine monitoring\.?$/i.test(node.textContent.trim()))node.remove();});
+}
+const capacityRenderBeforeHealthyCleanup=renderCapacityCards;
+renderCapacityCards=function(){capacityRenderBeforeHealthyCleanup();removeHealthyRoutineMonitoring(document.getElementById('capacityCards'));};
+const capacityPdfBeforeHealthyCleanup=capacityWatchPrintReport;
+capacityWatchPrintReport=function(scope='selected'){const doc=new DOMParser().parseFromString(capacityPdfBeforeHealthyCleanup(scope),'text/html');removeHealthyRoutineMonitoring(doc);return '<!doctype html>'+doc.documentElement.outerHTML;};
+renderCapacityCards();
+</script><script>
+const CAPACITY_PAGED_REPORT_CSS=`
+@page{size:landscape;margin:12mm}
+.capacity-category-columns,.capacity-executive-list{display:block!important}
+.capacity-print-category{margin:16px 0 20px;break-inside:auto!important}
+.capacity-print-category h4{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin:0;padding:9px 12px;background:var(--capacity-category-color,#294d69)!important;color:white!important;break-after:avoid}
+.capacity-paged-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.5;margin:0}
+.capacity-paged-table thead{display:table-header-group}
+.capacity-paged-table th{padding:8px 10px!important;background:#edf3f6!important;color:#203d4e!important;text-align:left!important;font-size:11px!important}
+.capacity-paged-table td{padding:10px 12px!important;border:1px solid #cbd8df!important;vertical-align:top!important;overflow-wrap:anywhere;background:white!important}
+.capacity-paged-table tr{break-inside:avoid!important;page-break-inside:avoid!important}
+.capacity-paged-table .capacity-print-count{text-align:center;font-weight:700;font-size:13px;white-space:nowrap}
+.capacity-print-course{font-weight:700;font-size:12px;margin-bottom:5px}
+.capacity-print-section{font-size:10px;margin-top:5px}
+.capacity-paged-table .capacity-course-meta,.capacity-paged-table .capacity-course-action,.capacity-paged-table .capacity-course-note{margin:0 0 6px!important;font-size:10px!important;line-height:1.5!important}
+.capacity-paged-table .capacity-course-context{margin:6px 0 0!important;padding:7px 9px!important;font-size:10px!important;line-height:1.5!important}
+.capacity-paged-table .capacity-hybrid-inline-label,.capacity-paged-table .capacity-macro-hybrid{display:inline-block!important;margin-left:7px!important;background:#234d63!important;color:white!important;padding:2px 5px!important;font-size:9px!important;font-weight:800!important;border-radius:3px}
+.capacity-counting-help,.capacity-macro-help{display:none!important}
+body{font-family:Arial,sans-serif!important;color:#203d4e}h1{font-size:20px!important;margin:0 0 10px!important}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.capacity-print-category{overflow:visible!important}.capacity-paged-table{display:table!important}.capacity-paged-table tbody{display:table-row-group!important}}
+`;
+function paginateCapacityReport(doc){
+ const columns=Array.from(doc.querySelectorAll('.capacity-category-column'));
+ const groups=columns.length?columns:Array.from(doc.querySelectorAll('.capacity-executive-list'));
+ for(const group of groups){
+  const cards=Array.from(group.querySelectorAll('.capacity-executive-course'));if(!cards.length)continue;
+  const section=doc.createElement('section');section.className='capacity-print-category';
+  const heading=group.querySelector(':scope > h4');if(heading){section.append(heading.cloneNode(true));const key=group.dataset.capacityCategory;section.dataset.capacityCategory=key||'';}
+  const table=doc.createElement('table');table.className='capacity-paged-table';table.innerHTML='<colgroup><col style="width:36%"><col style="width:12%"><col style="width:52%"></colgroup><thead><tr><th>Course / section</th><th>Enrolled / seats</th><th>Course details</th></tr></thead><tbody></tbody>';
+  for(const card of cards){
+   const row=doc.createElement('tr'),course=doc.createElement('td'),count=doc.createElement('td'),details=doc.createElement('td');
+   const title=card.querySelector('.capacity-macro-course-name,.capacity-course-top h5');const name=doc.createElement('div');name.className='capacity-print-course';name.textContent=title?title.textContent.trim():'';course.append(name);
+   const line=card.querySelector('.capacity-macro-section-line');if(line){const copy=line.cloneNode(true);copy.className='capacity-print-section';course.append(copy);}
+   const meta=card.querySelector('.capacity-course-meta');if(meta){const copy=meta.cloneNode(true);(line?details:course).append(copy);}
+   const number=card.querySelector('.capacity-macro-count,.capacity-enrollment strong');count.textContent=number?number.textContent.trim():'';count.className='capacity-print-count';
+   for(const node of card.querySelectorAll('.capacity-course-action,.capacity-course-context,.capacity-course-note'))details.append(node.cloneNode(true));
+   if(!details.textContent.trim())details.textContent='—';row.append(course,count,details);table.tBodies[0].append(row);
+  }
+  section.append(table);group.replaceWith(section);
+ }
+ const style=doc.createElement('style');style.textContent=CAPACITY_PAGED_REPORT_CSS;doc.head.append(style);
+}
+const capacityPdfBeforePagedLayout=capacityWatchPrintReport;
+capacityWatchPrintReport=function(scope='selected'){const doc=new DOMParser().parseFromString(capacityPdfBeforePagedLayout(scope),'text/html');paginateCapacityReport(doc);return '<!doctype html>'+doc.documentElement.outerHTML;};
+</script><script>
+const capacityPdfBeforeLargerType=capacityWatchPrintReport;
+capacityWatchPrintReport=function(scope='selected'){
+ const doc=new DOMParser().parseFromString(capacityPdfBeforeLargerType(scope),'text/html');
+ const enlarge=css=>css.replace(/(font-size\s*:\s*)([\d.]+)(px|pt)\b/gi,(_,prefix,size,unit)=>prefix+(Number(size)+(unit.toLowerCase()==='pt'?1:4/3)).toFixed(3)+unit);
+ doc.querySelectorAll('style').forEach(style=>style.textContent=enlarge(style.textContent));
+ doc.querySelectorAll('[style]').forEach(node=>node.setAttribute('style',enlarge(node.getAttribute('style'))));
+ return '<!doctype html>'+doc.documentElement.outerHTML;
+};
 </script></body>
 </html>
