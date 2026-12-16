@@ -16300,5 +16300,30 @@ function compactCapacityControls(){
 }
 const capacityRenderBeforeCompactToolbar=renderCapacityCards;renderCapacityCards=function(){capacityRenderBeforeCompactToolbar();compactCapacityControls();};
 renderCapacityCards();
+</script><style>
+/* Term colors identify sections, never faculty status or performance. */
+#academicYearFacultyOverview{--faculty-term:#294d69;--faculty-term-light:#eef4f8;--faculty-term-border:#c0d3e1}
+#springFacultyRoster{--faculty-term:#365d55;--faculty-term-light:#edf5f2;--faculty-term-border:#c1d5cf}
+#fallFacultyRoster{--faculty-term:#675335;--faculty-term-light:#f7f3ec;--faculty-term-border:#dbcfb9}
+#summerFacultyRoster{--faculty-term:#694551;--faculty-term-light:#f5eff1;--faculty-term-border:#dbc8cd}
+#facultyAssistantHiring{--faculty-term:#294d69;--faculty-term-light:#eef4f8;--faculty-term-border:#c0d3e1}
+#facultyUnitsSection>.collapsible-content>details.faculty-semester,#facultyUnitsSection>.collapsible-content>#facultyAssistantHiring{border-color:var(--faculty-term-border)!important;overflow:hidden}
+#facultyUnitsSection>.collapsible-content>details.faculty-semester>summary,#facultyUnitsSection>.collapsible-content>#facultyAssistantHiring>summary{background:var(--faculty-term-light)!important;border-left:5px solid var(--faculty-term)!important}
+#facultyUnitsSection>.collapsible-content>details.faculty-semester>summary h3,#facultyAssistantHiring>summary h3{color:var(--faculty-term)!important}
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)>summary .collapse-control{border-color:var(--faculty-term-border)!important;background:#fff!important;color:var(--faculty-term)!important}
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)>summary .collapse-control::after{background:var(--faculty-term)!important;color:#fff!important}
+#facultyAssistantHiring>summary .faculty-nav-badge{background:var(--faculty-term)!important;color:#fff!important;border-color:var(--faculty-term)!important}
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster,#facultyAssistantHiring)>summary:hover{box-shadow:inset 0 0 0 1px var(--faculty-term-border)}
+#academicYearFacultyOverview .annual-spring-category{background:#294d69!important;color:#fff!important;border-bottom:4px solid #c0d3e1}
+#springFacultyRoster .faculty-unit-item>summary>.faculty-unit-name{background:#365d55!important;color:#fff!important;border-bottom:4px solid #c1d5cf}
+#springFacultyRoster .faculty-unit-name .faculty-header-right,#springFacultyRoster .faculty-unit-name .roster-warning{color:#fff!important}
+#academicYearFacultyOverview .annual-faculty-category,#springFacultyRoster .faculty-category-identity{background:#fff!important;color:#203d4e!important;border-color:#fff!important}
+</style><script>
+const FACULTY_TERM_PRINT_COLORS={annual:['#294d69','#c0d3e1'],spring:['#365d55','#c1d5cf'],fall:['#675335','#dbcfb9']};
+function facultyTermReportTheme(raw,term){if(!raw)return raw;const [color,border]=FACULTY_TERM_PRINT_COLORS[term],doc=new DOMParser().parseFromString(raw,'text/html');const st=doc.createElement('style');st.textContent='.annual-spring-card .annual-spring-category,.semester-calm-heading.consistent-faculty-identity{background:'+color+'!important;color:#fff!important;border-bottom:4px solid '+border+'}.annual-faculty-category,.faculty-category-identity{background:#fff!important;color:#203d4e!important;border-color:#fff!important}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const annualPdfBeforeTermColors=facultyYearPrintReport;facultyYearPrintReport=function(...args){return facultyTermReportTheme(annualPdfBeforeTermColors(...args),'annual');};
+const springPdfBeforeTermColors=facultyPdfReport;facultyPdfReport=function(...args){return facultyTermReportTheme(springPdfBeforeTermColors(...args),'spring');};
+function fallFacultyTermColors(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__alignedServiceMetrics||win.__facultyTermColors)return;win.__facultyTermColors=true;const style=win.document.createElement('style');style.textContent='.faculty-unit-item>summary>.faculty-unit-name{background:#675335!important;color:#fff!important;border-bottom:4px solid #dbcfb9}.faculty-unit-name .roster-warning{color:#fff!important}.faculty-category-identity{background:#fff!important;color:#203d4e!important;border-color:#fff!important}';win.document.head.append(style);const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return facultyTermReportTheme(before.apply(this,args),'fall');};}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallFacultyTermColors);fallFacultyTermColors();
 </script></body>
 </html>
