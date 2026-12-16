@@ -1885,6 +1885,11 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
 .capacity-pdf-detail-choice{display:flex!important;grid-template-columns:none!important;align-items:center;gap:8px!important;margin-top:12px!important;font-size:12px!important;font-weight:400!important}
 .capacity-pdf-detail-choice input{width:18px!important;min-height:18px!important;height:18px;margin:0;accent-color:#245e80;flex:0 0 18px}
 @media print{.capacity-category-column>ul{padding:0 12px 10px}.capacity-course-disclosure>summary{padding:11px 0!important;grid-template-columns:0 minmax(0,1fr) auto;gap:6px;min-height:0}.capacity-course-disclosure>summary::before{content:''!important;margin:0;font-size:0}.capacity-macro-course-name{font-size:11px}.capacity-macro-course-name small{font-size:9px}.capacity-macro-count{font-size:13px}.capacity-macro-course-name .capacity-macro-hybrid{font-size:9px}.capacity-course-micro{padding:0 0 12px 6px}.capacity-category-column .capacity-course-micro .capacity-course-meta,.capacity-category-column .capacity-course-micro .capacity-course-context,.capacity-category-column .capacity-course-micro .capacity-course-action,.capacity-category-column .capacity-course-micro .capacity-course-note{font-size:10px;line-height:1.6}.capacity-course-disclosure:not([open])>.capacity-course-micro{display:none!important}.capacity-macro-help{font-size:10px}}
+</style><style>
+.capacity-macro-course-name .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}
+.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}
+.capacity-course-micro .capacity-course-meta{margin-top:0!important}
+@media print{.capacity-macro-course-name .capacity-macro-section-line{font-size:9px}.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}
 </style></head>
 <body>
   <header>
@@ -15452,6 +15457,23 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       doc.querySelectorAll('.capacity-macro-help').forEach(help=>help.textContent=include?'Course details included. Counts show enrolled / seats.':'Compact course overview. Counts show enrolled / seats.');
       const style=doc.createElement('style');style.textContent=CAPACITY_MACRO_MICRO_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;
     };
+    renderCapacityCards();
+    const CAPACITY_SINGLE_SECTION_LINE_CSS="\n.capacity-macro-course-name .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}\n.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}\n.capacity-course-micro .capacity-course-meta{margin-top:0!important}\n@media print{.capacity-macro-course-name .capacity-macro-section-line{font-size:9px}.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}\n";
+
+    function simplifyCapacitySectionLines(root){
+      for(const details of root.querySelectorAll('.capacity-course-disclosure')){
+        const name=details.querySelector('.capacity-macro-course-name');if(!name)continue;
+        const number=name.querySelector('small'),hybrid=name.querySelector('.capacity-macro-hybrid');
+        if(number&&!number.classList.contains('capacity-macro-section-line'))number.classList.add('capacity-macro-section-line');
+        if(number&&hybrid&&hybrid.parentElement!==number)number.append(hybrid);
+        const meta=details.querySelector('.capacity-course-micro .capacity-course-meta');
+        if(meta){for(const node of [...meta.childNodes])if(node.nodeType===3&&/^\s*Section\s+\d+\s*[·|]?\s*$/.test(node.textContent))node.remove();}
+      }
+    }
+    const capacityRenderBeforeSingleSectionLine=renderCapacityCards;
+    renderCapacityCards=function(){capacityRenderBeforeSingleSectionLine();simplifyCapacitySectionLines(document.getElementById('capacityCards'));};
+    const capacityPdfBeforeSingleSectionLine=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeSingleSectionLine(scope);const doc=new DOMParser().parseFromString(raw,'text/html');simplifyCapacitySectionLines(doc);const style=doc.createElement('style');style.textContent=CAPACITY_SINGLE_SECTION_LINE_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
     renderCapacityCards();
 </script></body>
 </html>
