@@ -15877,5 +15877,35 @@ function springCourseReportLabels(raw,annual=false){if(!raw)return raw;const doc
 const springPdfBeforeCourseTermLabels=facultyPdfReport;facultyPdfReport=function(...args){return springCourseReportLabels(springPdfBeforeCourseTermLabels(...args));};
 const annualPdfBeforeCourseTermLabels=facultyYearPrintReport;facultyYearPrintReport=function(...args){return springCourseReportLabels(annualPdfBeforeCourseTermLabels(...args),true);};
 prefixSpringCourseHeadings(document);new MutationObserver(()=>prefixSpringCourseHeadings(document)).observe(document.getElementById('facultyUnitsSection'),{childList:true,subtree:true});
+</script><script>
+const FALL_COURSE_TERM_CSS='.fall-course-heading-term{display:block;font-size:12px;font-weight:500;line-height:1.5;margin-bottom:4px;text-transform:none!important;letter-spacing:normal!important}@media print{.fall-course-heading-term{font-size:9px}}';
+function prefixFallCourseHeadings(root,doc=document,report=false){
+ const tables=report?Array.from(root.querySelectorAll('table')):Array.from(root.querySelectorAll('#facultyUnitsList .faculty-unit-body table'));
+ for(const table of tables){
+  const first=table.querySelector('thead th');if(!first||!/^Course\s*\/\s*section|^Fall 2026/i.test(first.textContent.trim()))continue;
+  for(const th of table.querySelectorAll('thead tr:first-child th')){if(th.querySelector('.fall-course-heading-term'))continue;const term=doc.createElement('span');term.className='fall-course-heading-term';term.textContent='Fall 2026';th.prepend(term);}
+ }
+}
+function fallCourseReportLabels(raw,annual=false){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');if(annual)doc.querySelectorAll('.annual-year-course-block[data-semester="fall"]').forEach(block=>prefixFallCourseHeadings(block,doc,true));else prefixFallCourseHeadings(doc,doc,true);const style=doc.createElement('style');style.textContent=FALL_COURSE_TERM_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;}
+function prefixAnnualFallHeadings(){document.querySelectorAll('.annual-year-course-block[data-semester="fall"]').forEach(block=>prefixFallCourseHeadings(block,document,true));}
+function installFallCourseTermLabels(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow,doc=win.document;if(!doc.getElementById('facultyUnitsList')||win.__fallCourseTermLabels)return;win.__fallCourseTermLabels=true;const style=doc.createElement('style');style.textContent=FALL_COURSE_TERM_CSS;doc.head.append(style);prefixFallCourseHeadings(doc,doc);new win.MutationObserver(()=>prefixFallCourseHeadings(doc,doc)).observe(doc.getElementById('facultyUnitsList'),{childList:true,subtree:true});const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return fallCourseReportLabels(before.apply(this,args));};}catch{}}
+const annualPdfBeforeFallTermLabels=facultyYearPrintReport;facultyYearPrintReport=function(...args){return fallCourseReportLabels(annualPdfBeforeFallTermLabels(...args),true);};
+const fallCourseTermStyle=document.createElement('style');fallCourseTermStyle.textContent=FALL_COURSE_TERM_CSS;document.head.append(fallCourseTermStyle);prefixAnnualFallHeadings();new MutationObserver(prefixAnnualFallHeadings).observe(document.getElementById('facultyYearOverviewList'),{childList:true,subtree:true});
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',installFallCourseTermLabels);installFallCourseTermLabels();
+</script><script>
+const SEMESTER_TOTAL_TERM_CSS='.semester-total-term{display:block;font-size:12px;font-weight:500;line-height:1.5;margin-bottom:4px;color:#415e70}.faculty-unit-item>summary>span.semester-total-labeled::before{content:attr(data-semester-term) "\\a" attr(aria-label)!important;white-space:pre-line!important;line-height:1.5!important}@media print{.semester-total-term{font-size:9px}}';
+function labelSemesterTotalMetrics(root,term,doc=document){
+ root.querySelectorAll('.semester-calm-metrics dt').forEach(label=>{if(label.querySelector('.semester-total-term'))return;const text=label.textContent.trim(),span=doc.createElement('span');span.className='semester-total-term';span.textContent=term;label.replaceChildren(span,doc.createTextNode(' '+text));});
+}
+function semesterTotalReportLabels(raw,term){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');labelSemesterTotalMetrics(doc,term,doc);const style=doc.createElement('style');style.textContent=SEMESTER_TOTAL_TERM_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;}
+function installSemesterTotalTerm(win,term){
+ if(win.__semesterTotalTermInstalled)return;win.__semesterTotalTermInstalled=true;const doc=win.document,style=doc.createElement('style');style.textContent=SEMESTER_TOTAL_TERM_CSS;doc.head.append(style);
+ function decorate(){doc.querySelectorAll('#facultyUnitsList .faculty-unit-item>summary>span[aria-label]').forEach(n=>{if(n.dataset.semesterTerm!==term){n.dataset.semesterTerm=term;n.classList.add('semester-total-labeled');}});}
+ decorate();const root=doc.getElementById('facultyUnitsList');if(root)new win.MutationObserver(decorate).observe(root,{childList:true,subtree:true});
+ const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return semesterTotalReportLabels(before.apply(this,args),term);};
+}
+installSemesterTotalTerm(window,'Spring 2027');
+function fallSemesterTotalTerm(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.document.getElementById('facultyUnitsList'))installSemesterTotalTerm(win,'Fall 2026');}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallSemesterTotalTerm);fallSemesterTotalTerm();
 </script></body>
 </html>
