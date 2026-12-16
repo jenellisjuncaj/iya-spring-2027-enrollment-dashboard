@@ -15859,5 +15859,23 @@ function labelAnnualMetricYear(root,doc=document){
 const annualRenderBeforeYearLabels=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforeYearLabels();labelAnnualMetricYear(document);};
 const annualPdfBeforeYearLabels=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeYearLabels(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');labelAnnualMetricYear(doc,doc);const style=doc.createElement('style');style.textContent='.annual-calm-metric dt .annual-metric-year{display:block;font-size:9px;line-height:1.5;margin-bottom:4px;color:#415e70}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
 labelAnnualMetricYear(document);
+</script><style>
+.spring-course-heading-term{display:block;font-size:12px;font-weight:500;line-height:1.5;margin-bottom:4px;text-transform:none!important;letter-spacing:normal!important}
+@media print{.spring-course-heading-term{font-size:9px}}
+</style><script>
+function prefixSpringCourseHeadings(root,doc=document,report=false){
+ let tables=report?Array.from(root.querySelectorAll('table')).filter(t=>/^Course\s*\/\s*section/i.test(t.querySelector('thead th')?.textContent.trim()||'')):Array.from(root.querySelectorAll('#facultyUnitsList .faculty-unit-body table,.annual-year-course-block[data-semester="spring"] table'));
+ for(const table of tables){
+  const first=table.querySelector('thead th');if(!first||!/^Course\s*\/\s*section|^Spring 2027/i.test(first.textContent.trim()))continue;
+  for(const th of table.querySelectorAll('thead tr:first-child th')){
+   if(th.querySelector('.spring-course-heading-term'))continue;
+   const term=doc.createElement('span');term.className='spring-course-heading-term';term.textContent='Spring 2027';th.prepend(term);
+  }
+ }
+}
+function springCourseReportLabels(raw,annual=false){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');if(annual)doc.querySelectorAll('.annual-year-course-block[data-semester="spring"]').forEach(block=>prefixSpringCourseHeadings(block,doc,true));else prefixSpringCourseHeadings(doc,doc,true);const style=doc.createElement('style');style.textContent='.spring-course-heading-term{display:block;font-size:9px;font-weight:500;line-height:1.5;margin-bottom:4px;text-transform:none!important;letter-spacing:normal!important}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const springPdfBeforeCourseTermLabels=facultyPdfReport;facultyPdfReport=function(...args){return springCourseReportLabels(springPdfBeforeCourseTermLabels(...args));};
+const annualPdfBeforeCourseTermLabels=facultyYearPrintReport;facultyYearPrintReport=function(...args){return springCourseReportLabels(annualPdfBeforeCourseTermLabels(...args),true);};
+prefixSpringCourseHeadings(document);new MutationObserver(()=>prefixSpringCourseHeadings(document)).observe(document.getElementById('facultyUnitsSection'),{childList:true,subtree:true});
 </script></body>
 </html>
