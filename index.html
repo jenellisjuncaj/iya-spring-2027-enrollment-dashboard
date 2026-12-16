@@ -16331,5 +16331,72 @@ header .quick-nav>a{display:inline-flex;align-items:center;justify-content:cente
 header .quick-nav>a:hover{background:#edf4f7;border-color:#6e99af}
 header .quick-nav>a:focus-visible{outline:3px solid #31718c;outline-offset:3px}
 @media(max-width:650px){header .quick-nav{gap:8px!important}header .quick-nav>a{flex:1 1 calc(50% - 8px);white-space:normal;font-size:13px!important;padding:10px!important}}
-</style></body>
+</style><script>
+const ONE_FACULTY_PAGE_CSS=`
+@page{size:letter landscape;margin:9mm}
+@media screen, print{
+ html,body{margin:0!important;padding:0!important;font-family:Arial,sans-serif}
+ body>h1,body>p,body>h2{display:none!important}
+ .tools{display:none!important}
+ .faculty-print-page,.semester-faculty-print-page{display:block!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important}
+ .faculty-print-page:first-of-type,.semester-faculty-print-page:first-of-type{break-before:auto!important;page-break-before:auto!important}
+ body .faculty-sheet-body.faculty-sheet-body{display:flow-root;width:100%;margin:0!important;padding:0!important}
+ body .faculty-sheet-body.faculty-sheet-body *{box-sizing:border-box;min-height:0!important;box-shadow:none!important}
+ body .faculty-sheet-body.faculty-sheet-body section,body .faculty-sheet-body.faculty-sheet-body article,body .faculty-sheet-body.faculty-sheet-body details,body .faculty-sheet-body.faculty-sheet-body table,body .faculty-sheet-body.faculty-sheet-body tr,body .faculty-sheet-body.faculty-sheet-body dl,body .faculty-sheet-body.faculty-sheet-body div{break-before:auto!important;break-after:auto!important;break-inside:auto!important;page-break-before:auto!important;page-break-after:auto!important;page-break-inside:auto!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-spring-card{border:0!important;margin:0!important;overflow:visible!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-spring-category,body .faculty-sheet-body.faculty-sheet-body .semester-calm-heading{padding:7px 10px!important;margin:0 0 6px!important;font-size:15px!important;line-height:1.3!important;border-bottom-width:2px!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-totals-heading{padding:5px 0!important;font-size:11px!important;margin:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-calm-groups,body .faculty-sheet-body.faculty-sheet-body .semester-grouped-summary{gap:5px!important;padding:0 0 6px!important;margin:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-calm-group>h5,body .faculty-sheet-body.faculty-sheet-body .semester-summary-group>h5{padding:3px 7px!important;font-size:9px!important;line-height:1.3!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-calm-group>.annual-calm-metrics>.annual-calm-metric,body .faculty-sheet-body.faculty-sheet-body .semester-summary-group>dl>div{padding:5px 7px!important;gap:3px!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-calm-metric dt,body .faculty-sheet-body.faculty-sheet-body .semester-summary-group dt{font-size:9px!important;line-height:1.3!important;min-height:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-calm-metric dd,body .faculty-sheet-body.faculty-sheet-body .semester-summary-group dd{font-size:14px!important;line-height:1.2!important;margin:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-card-year-label{font-size:8px!important;line-height:1.2!important;margin-bottom:2px!important}
+ body .faculty-sheet-body.faculty-sheet-body .service-unit-note,body .faculty-sheet-body.faculty-sheet-body .service-unit-course-list{font-size:8px!important;line-height:1.3!important;margin-top:3px!important;max-width:none!important}
+ body .faculty-sheet-body.faculty-sheet-body .service-unit-course-list>span{display:inline!important}
+ body .faculty-sheet-body.faculty-sheet-body .service-unit-course-list>span+span::before{content:' · '}
+ body .faculty-sheet-body.faculty-sheet-body .annual-year-course-block>summary,body .faculty-sheet-body.faculty-sheet-body h3{padding:5px 0!important;margin:4px 0!important;font-size:10px!important;line-height:1.3!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-year-course-block>summary::before{display:none!important}
+ body .faculty-sheet-body.faculty-sheet-body table{width:100%!important;min-width:0!important;margin:0 0 5px!important;table-layout:fixed}
+ body .faculty-sheet-body.faculty-sheet-body th,body .faculty-sheet-body.faculty-sheet-body td{padding:5px 6px!important;font-size:9px!important;line-height:1.3!important;position:static!important;white-space:normal!important;overflow-wrap:anywhere}
+ body .faculty-sheet-body.faculty-sheet-body small,body .faculty-sheet-body.faculty-sheet-body .spring-assistant-course-note strong,body .faculty-sheet-body.faculty-sheet-body .spring-assistant-course-note small,body .faculty-sheet-body.faculty-sheet-body .teaching-arrangement span{font-size:8px!important;line-height:1.3!important;margin:2px 0!important}
+ body .faculty-sheet-body.faculty-sheet-body .spring-assistant-course-note{padding:5px 7px!important;margin:4px 0!important}
+ body .faculty-sheet-body.faculty-sheet-body .teaching-unit-pair{gap:3px!important;max-width:none!important;margin:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .unit-pair-line{padding:3px 5px!important;gap:5px!important}
+ body .faculty-sheet-body.faculty-sheet-body .unit-value{font-size:11px!important}
+ body .faculty-sheet-body.faculty-sheet-body .unit-label{font-size:8px!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-spring-scroll{overflow:visible!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-year-course-comments{padding:3px 0!important;font-size:8px!important}
+ body .faculty-sheet-body.faculty-sheet-body .semester-summary-context{font-size:10px!important;padding:0!important}
+ .faculty-sheet-context{font-size:8px!important;line-height:1.3!important;margin:0 0 5px!important;color:#415e70}
+ .faculty-sheet-page-note{font-size:7px!important;line-height:1.3!important;margin:5px 0 0!important;color:#415e70}
+}
+@media screen{.tools{display:block!important}.faculty-print-page,.semester-faculty-print-page{margin:16px auto!important;outline:1px solid #d0dce4}}
+`;
+const FIT_FACULTY_PAGE_SCRIPT=`
+(function(){
+ function fitFacultyPages(){
+  const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:1in;height:1in';document.body.append(probe);const ppi=probe.getBoundingClientRect().width;probe.remove();
+  const width=(11-18/25.4)*ppi,height=(8.5-18/25.4)*ppi-6;
+  document.querySelectorAll('.faculty-print-page,.semester-faculty-print-page').forEach(page=>{
+   let inner=page.querySelector(':scope>.faculty-sheet-body');if(!inner){inner=document.createElement('div');inner.className='faculty-sheet-body';while(page.firstChild)inner.append(page.firstChild);page.append(inner);}
+   page.style.width=width+'px';inner.style.zoom='1';inner.style.width=width+'px';
+   let low=0.12,high=1,scale=1;
+   function measure(value){inner.style.zoom=String(value);inner.style.width=(width/value)+'px';return inner.getBoundingClientRect().height;}
+   if(measure(1)>height-18){for(let pass=0;pass<14;pass++){const mid=(low+high)/2;if(measure(mid)<=height-18)low=mid;else high=mid;}scale=low;}
+   measure(scale);page.dataset.printScale=scale.toFixed(3);
+  });
+ }
+ window.addEventListener('beforeprint',fitFacultyPages);window.addEventListener('load',fitFacultyPages);window.matchMedia('print').addEventListener('change',fitFacultyPages);
+})();`;
+function oneFacultyPerPageReport(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');const st=doc.createElement('style');st.textContent=ONE_FACULTY_PAGE_CSS;doc.head.append(st);
+ const context=doc.querySelector('body>h1')?.textContent||'USC Iovine and Young Academy';
+ const pages=doc.querySelectorAll('.faculty-print-page,.semester-faculty-print-page');
+ pages.forEach(page=>{if(!page.querySelector('.faculty-sheet-context')){const p=doc.createElement('p');p.className='faculty-sheet-context';p.textContent=context;page.prepend(p);}});
+ const script=doc.createElement('script');script.textContent=FIT_FACULTY_PAGE_SCRIPT;doc.body.append(script);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const annualPdfBeforeOnePage=facultyYearPrintReport;facultyYearPrintReport=function(...args){return oneFacultyPerPageReport(annualPdfBeforeOnePage(...args));};
+const springPdfBeforeOnePage=facultyPdfReport;facultyPdfReport=function(...args){return oneFacultyPerPageReport(springPdfBeforeOnePage(...args));};
+function onePageFallFaculty(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__facultyTermColors||win.__oneFacultyPage)return;win.__oneFacultyPage=true;const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return oneFacultyPerPageReport(before.apply(this,args));};}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',onePageFallFaculty);onePageFallFaculty();
+</script></body>
 </html>
