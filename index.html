@@ -16338,9 +16338,9 @@ const ONE_FACULTY_PAGE_CSS=`
  html,body{margin:0!important;padding:0!important;font-family:Arial,sans-serif}
  body>h1,body>p,body>h2{display:none!important}
  .tools{display:none!important}
- .faculty-print-page,.semester-faculty-print-page{display:block!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important}
+ .faculty-print-page,.semester-faculty-print-page{display:block!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:0 auto!important;padding:0!important;border:0!important;overflow:visible!important;max-width:100%!important}
  .faculty-print-page:first-of-type,.semester-faculty-print-page:first-of-type{break-before:auto!important;page-break-before:auto!important}
- body .faculty-sheet-body.faculty-sheet-body{display:flow-root;width:100%;margin:0!important;padding:0!important}
+ body .faculty-sheet-body.faculty-sheet-body{display:flow-root;width:100%;margin:0 auto!important;padding:0!important}
  body .faculty-sheet-body.faculty-sheet-body *{box-sizing:border-box;min-height:0!important;box-shadow:none!important}
  body .faculty-sheet-body.faculty-sheet-body section,body .faculty-sheet-body.faculty-sheet-body article,body .faculty-sheet-body.faculty-sheet-body details,body .faculty-sheet-body.faculty-sheet-body table,body .faculty-sheet-body.faculty-sheet-body tr,body .faculty-sheet-body.faculty-sheet-body dl,body .faculty-sheet-body.faculty-sheet-body div{break-before:auto!important;break-after:auto!important;break-inside:auto!important;page-break-before:auto!important;page-break-after:auto!important;page-break-inside:auto!important}
  body .faculty-sheet-body.faculty-sheet-body .annual-spring-card{border:0!important;margin:0!important;overflow:visible!important}
@@ -16398,5 +16398,15 @@ const annualPdfBeforeOnePage=facultyYearPrintReport;facultyYearPrintReport=funct
 const springPdfBeforeOnePage=facultyPdfReport;facultyPdfReport=function(...args){return oneFacultyPerPageReport(springPdfBeforeOnePage(...args));};
 function onePageFallFaculty(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__facultyTermColors||win.__oneFacultyPage)return;win.__oneFacultyPage=true;const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return oneFacultyPerPageReport(before.apply(this,args));};}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',onePageFallFaculty);onePageFallFaculty();
+</script><script>
+const CENTERED_FACULTY_PRINT_CSS=`
+@media screen{body{background:#edf2f5}.tools{max-width:748px;margin:12px auto!important;padding:12px 16px!important;border:1px solid #c8d7df;border-radius:7px;background:#fff!important;font:13px/1.6 Arial,sans-serif;color:#203d4e}.tools .faculty-print-guidance{margin:7px 0 0;font-size:12px;color:#415e70}.faculty-print-page,.semester-faculty-print-page{background:#fff;padding:0!important}}
+@media print{body{background:#fff!important}.faculty-sheet-context{text-align:center!important;letter-spacing:.1px}.faculty-print-page,.semester-faculty-print-page{margin-left:auto!important;margin-right:auto!important}.annual-year-course-empty{padding:4px 0!important;margin:0!important;font-size:9px!important}}
+`;
+function finishCenteredFacultyPrint(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');const tools=doc.querySelector('.tools');if(tools){const button=tools.querySelector('button');tools.replaceChildren();if(button)tools.append(button);const p=doc.createElement('p');p.className='faculty-print-guidance';p.textContent='Print settings: Portrait · Letter · Scale 100%. Under More settings, turn OFF Headers and footers to remove the date, about:blank and browser page numbers.';tools.append(p);}const st=doc.createElement('style');st.textContent=CENTERED_FACULTY_PRINT_CSS;doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const annualBeforeCenteredPrint=facultyYearPrintReport;facultyYearPrintReport=function(...args){return finishCenteredFacultyPrint(annualBeforeCenteredPrint(...args));};
+const springBeforeCenteredPrint=facultyPdfReport;facultyPdfReport=function(...args){return finishCenteredFacultyPrint(springBeforeCenteredPrint(...args));};
+function centerFallPrint(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__oneFacultyPage||win.__centeredFacultyPrint)return;win.__centeredFacultyPrint=true;const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return finishCenteredFacultyPrint(before.apply(this,args));};}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',centerFallPrint);centerFallPrint();
 </script></body>
 </html>
