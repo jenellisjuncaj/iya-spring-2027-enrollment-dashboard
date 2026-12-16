@@ -16262,5 +16262,8 @@ document.getElementById('fallFacultyRosterFrame').addEventListener('load',alignF
 executiveCapacityState.group='all';executiveCapacityState.query='';executiveCapacityState.restoredCategory=true;
 try{localStorage.setItem('iya-spring2027-capacity-category','all');}catch{}
 renderCapacityCards();
+</script><script>
+function removeExtraKpiNotes(){document.querySelectorAll('#kpiGrid .executive-count-note,#kpiGrid .executive-more').forEach(n=>n.remove());}
+removeExtraKpiNotes();new MutationObserver(removeExtraKpiNotes).observe(document.getElementById('kpiGrid'),{childList:true,subtree:true});
 </script></body>
 </html>
