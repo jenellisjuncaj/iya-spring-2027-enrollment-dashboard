@@ -15996,5 +15996,46 @@ function pairAnnualAssistantCards(root){for(const grid of root.querySelectorAll(
 const annualRenderBeforePairedAssistantCards=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforePairedAssistantCards();pairAnnualAssistantCards(document);};
 const annualPdfBeforePairedAssistantCards=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforePairedAssistantCards(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');pairAnnualAssistantCards(doc);const style=doc.createElement('style');style.textContent='.annual-calm-metrics:has(>.annual-assistant-provided-card){grid-template-columns:repeat(6,minmax(0,1fr))!important;break-inside:avoid}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-calm-metric{grid-column:span 2}.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-assistant-provided-card,.annual-calm-metrics:has(>.annual-assistant-provided-card)>.annual-spring-requested-total{grid-column:span 3;grid-row:3}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
 pairAnnualAssistantCards(document);
+</script><script>
+const CALMER_ANNUAL_SUMMARY_CSS=`
+.annual-spring-card .annual-spring-category{background:#edf4f7!important;padding:12px 18px!important;font-size:20px!important}
+.annual-spring-card .annual-totals-heading{padding:14px 18px 8px!important;font-size:15px!important;color:#203d4e!important}
+.annual-calm-groups{padding:0 18px 16px;display:grid;gap:12px}
+.annual-calm-group{margin:0!important;padding:0!important;border:1px solid #d2dfe6;border-radius:7px;overflow:hidden;background:#fff}
+.annual-calm-group>h5{margin:0!important;padding:8px 12px;font-size:13px!important;font-weight:600;color:#415e70;background:#f3f7f9;text-transform:none;letter-spacing:normal}
+.annual-calm-group>.annual-calm-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;padding:0!important;margin:0!important;break-inside:avoid}
+.annual-calm-group>.annual-calm-metrics>.annual-calm-metric{grid-column:auto!important;grid-row:auto!important;border:0!important;border-right:1px solid #e0e8ed!important;border-radius:0!important;background:#fff!important;padding:12px 14px!important;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.annual-calm-group>.annual-calm-metrics>.annual-calm-metric:last-child{border-right:0!important}
+.annual-calm-group .annual-calm-metric dt{font-size:13px!important;line-height:1.5!important;font-weight:500!important;color:#415e70!important;text-align:center}
+.annual-calm-group .annual-calm-metric dd{font-size:24px!important;margin:0!important;line-height:1.3!important;text-align:center;color:#203d4e!important}
+.annual-calm-group[data-summary-group="enrollment"]>.annual-calm-metrics,.annual-calm-group[data-summary-group="support"]>.annual-calm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.annual-calm-group .annual-assistant-provided-term{display:none!important}
+.annual-summary-context{font-size:12px;color:#415e70;margin:0!important;padding:0 18px 12px;line-height:1.5}
+@media(max-width:550px){.annual-calm-groups{padding:0 12px 14px}.annual-calm-group>.annual-calm-metrics{grid-template-columns:1fr!important}.annual-calm-group>.annual-calm-metrics>.annual-calm-metric{border-right:0!important;border-bottom:1px solid #e0e8ed!important}.annual-calm-group>.annual-calm-metrics>.annual-calm-metric:last-child{border-bottom:0!important}.annual-calm-group[data-summary-group="enrollment"]>.annual-calm-metrics,.annual-calm-group[data-summary-group="support"]>.annual-calm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media print{.annual-calm-groups{padding:0 0 14px;gap:10px;break-inside:avoid}.annual-calm-group{break-inside:avoid}.annual-calm-group>h5{font-size:10px!important;padding:6px 10px}.annual-calm-group .annual-calm-metric dt{font-size:10px!important}.annual-calm-group .annual-calm-metric dd{font-size:18px!important}.annual-calm-group>.annual-calm-metrics>.annual-calm-metric{padding:10px!important}.annual-summary-context{font-size:9px;padding:0 0 10px}}
+`;
+function calmerAnnualSummary(root,doc=document){
+ for(const card of root.querySelectorAll('.annual-spring-card')){
+  if(card.querySelector('.annual-calm-groups'))continue;
+  const grid=card.querySelector('.annual-calm-metrics');if(!grid)continue;
+  const header=card.querySelector('.annual-spring-category');if(header&&card.dataset.facultyName){const badge=header.querySelector('.annual-faculty-category');header.replaceChildren(doc.createTextNode(card.dataset.facultyName));if(badge)header.append(badge);}
+  const heading=card.querySelector('.annual-totals-heading');if(heading)heading.textContent='Academic Year 2026-2027';
+  const groups=doc.createElement('div');groups.className='annual-calm-groups';const buckets={};
+  for(const [key,title] of [['load','Teaching Load'],['enrollment','Enrollment'],['support','Course Assistant Support']]){const section=doc.createElement('section');section.className='annual-calm-group';section.dataset.summaryGroup=key;const h=doc.createElement('h5');h.textContent=title;const dl=doc.createElement('dl');dl.className='annual-calm-metrics';section.append(h,dl);groups.append(section);buckets[key]=dl;}
+  for(const metric of Array.from(grid.children)){
+   const label=metric.querySelector('dt');if(!label)continue;let text=label.textContent.replace(/Academic Year 2026-2027\s*-?\s*/i,'').trim();
+   if(/Course Assistant Provided/i.test(text)){label.textContent='Fall 2026 — Provided';buckets.support.append(metric);}
+   else if(/Course Assistant Requested/i.test(text)){label.textContent='Spring 2027 — Requested';buckets.support.append(metric);}
+   else if(/Avg\./i.test(text)){label.textContent='Avg. Student Credit Hours per Teaching-Load Unit';buckets.load.append(metric);}
+   else if(/Teaching Units|Sections/i.test(text)){label.textContent=text;buckets.load.append(metric);}
+   else{label.textContent=text;buckets.enrollment.append(metric);}
+   metric.setAttribute('aria-label','Academic Year 2026-2027 '+label.textContent);
+  }
+  grid.replaceWith(groups);
+ }
+}
+const annualRenderBeforeCalmerSummary=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforeCalmerSummary();calmerAnnualSummary(document);};
+const annualPdfBeforeCalmerSummary=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeCalmerSummary(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');calmerAnnualSummary(doc,doc);const style=doc.createElement('style');style.textContent=CALMER_ANNUAL_SUMMARY_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+const calmerSummaryStyle=document.createElement('style');calmerSummaryStyle.textContent=CALMER_ANNUAL_SUMMARY_CSS;document.head.append(calmerSummaryStyle);calmerAnnualSummary(document);
 </script></body>
 </html>
