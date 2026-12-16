@@ -15749,5 +15749,15 @@ document.getElementById('fallFacultyRosterFrame').addEventListener('load',titleF
 :is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)>summary .collapse-control{min-width:90px!important;text-transform:none!important;text-align:center;white-space:nowrap;}
 :is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster):not([open])>summary .collapse-control::before{content:'+ Show'!important}
 :is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)[open]>summary .collapse-control::before{content:'− Hide'!important}
-</style></body>
+</style><script>
+const SMALL_UNVERIFIED_CSS='.teaching-unit-pair .unit-value.unit-unverified{font-size:12px!important;font-weight:600!important;line-height:1.4!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}@media print{.teaching-unit-pair .unit-value.unit-unverified{font-size:9px!important}}';
+function markUnverifiedUnits(root){root.querySelectorAll('.teaching-unit-pair .unit-value').forEach(n=>{if(/^Unverified$/i.test(n.textContent.trim())&&!n.classList.contains('unit-unverified'))n.classList.add('unit-unverified');});}
+function smallerUnverifiedReport(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');markUnverifiedUnits(doc);const style=doc.createElement('style');style.textContent=SMALL_UNVERIFIED_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;}
+function installSmallerUnverified(win){if(win.__smallUnverifiedInstalled)return;win.__smallUnverifiedInstalled=true;const doc=win.document,style=doc.createElement('style');style.textContent=SMALL_UNVERIFIED_CSS;doc.head.append(style);markUnverifiedUnits(doc);new win.MutationObserver(()=>markUnverifiedUnits(doc)).observe(doc.body,{childList:true,subtree:true});if(typeof win.facultyPdfReport==='function'){const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return smallerUnverifiedReport(before.apply(this,args));};}}
+installSmallerUnverified(window);
+const annualBeforeSmallUnverified=facultyYearPrintReport;facultyYearPrintReport=function(...args){return smallerUnverifiedReport(annualBeforeSmallUnverified(...args));};
+const hiringBeforeSmallUnverified=caFullHiringPrintReport;caFullHiringPrintReport=function(...args){return smallerUnverifiedReport(hiringBeforeSmallUnverified(...args));};
+function smallerFallUnverified(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.document.getElementById('facultyUnitsList'))installSmallerUnverified(win);}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',smallerFallUnverified);smallerFallUnverified();
+</script></body>
 </html>
