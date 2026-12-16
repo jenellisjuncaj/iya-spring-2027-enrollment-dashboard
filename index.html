@@ -15745,5 +15745,9 @@ document.getElementById('fallFacultyRosterFrame').addEventListener('load',titleF
 #academicYearFacultyOverview[open]>summary .collapse-control::before{content:'− Hide Faculty Totals'!important}
 #academicYearFacultyOverview>summary:focus-visible{outline:3px solid #31718c;outline-offset:-4px}
 @media(max-width:650px){#academicYearFacultyOverview>summary .section-head{flex-wrap:wrap;gap:12px}#academicYearFacultyOverview>summary .collapse-control{min-width:0}}
+</style><style>
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)>summary .collapse-control{min-width:90px!important;text-transform:none!important;text-align:center;white-space:nowrap;}
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster):not([open])>summary .collapse-control::before{content:'+ Show'!important}
+:is(#academicYearFacultyOverview,#springFacultyRoster,#fallFacultyRoster,#summerFacultyRoster)[open]>summary .collapse-control::before{content:'− Hide'!important}
 </style></body>
 </html>
