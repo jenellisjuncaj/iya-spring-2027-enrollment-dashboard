@@ -16333,7 +16333,7 @@ header .quick-nav>a:focus-visible{outline:3px solid #31718c;outline-offset:3px}
 @media(max-width:650px){header .quick-nav{gap:8px!important}header .quick-nav>a{flex:1 1 calc(50% - 8px);white-space:normal;font-size:13px!important;padding:10px!important}}
 </style><script>
 const ONE_FACULTY_PAGE_CSS=`
-@page{size:letter portrait;margin:9mm}
+@page{size:letter portrait;margin:6mm}
 @media screen, print{
  html,body{margin:0!important;padding:0!important;font-family:Arial,sans-serif}
  body>h1,body>p,body>h2{display:none!important}
@@ -16377,12 +16377,12 @@ const FIT_FACULTY_PAGE_SCRIPT=`
 (function(){
  function fitFacultyPages(){
   const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:1in;height:1in';document.body.append(probe);const ppi=probe.getBoundingClientRect().width;probe.remove();
-  const width=(8.5-18/25.4)*ppi,height=(11-18/25.4)*ppi-6;
+  const width=(8.5-12/25.4)*ppi,height=(11-12/25.4)*ppi-6;
   document.querySelectorAll('.faculty-print-page,.semester-faculty-print-page').forEach(page=>{
    let inner=page.querySelector(':scope>.faculty-sheet-body');if(!inner){inner=document.createElement('div');inner.className='faculty-sheet-body';while(page.firstChild)inner.append(page.firstChild);page.append(inner);}
    page.style.width=width+'px';inner.style.zoom='1';inner.style.width=width+'px';
    let low=0.12,high=1,scale=1;
-   function measure(value){inner.style.zoom=String(value);inner.style.width=(width/value)+'px';return inner.getBoundingClientRect().height;}
+   function measure(value){inner.style.zoom=String(value);inner.style.setProperty('width',(width/value)+'px','important');inner.style.setProperty('max-width','none','important');return inner.getBoundingClientRect().height;}
    if(measure(1)>height-18){for(let pass=0;pass<14;pass++){const mid=(low+high)/2;if(measure(mid)<=height-18)low=mid;else high=mid;}scale=low;}
    measure(scale);page.dataset.printScale=scale.toFixed(3);
   });
@@ -16408,5 +16408,21 @@ const annualBeforeCenteredPrint=facultyYearPrintReport;facultyYearPrintReport=fu
 const springBeforeCenteredPrint=facultyPdfReport;facultyPdfReport=function(...args){return finishCenteredFacultyPrint(springBeforeCenteredPrint(...args));};
 function centerFallPrint(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__oneFacultyPage||win.__centeredFacultyPrint)return;win.__centeredFacultyPrint=true;const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return finishCenteredFacultyPrint(before.apply(this,args));};}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',centerFallPrint);centerFallPrint();
+</script><script>
+const WIDER_PORTRAIT_REPORT_CSS=`
+@media screen,print{
+ .faculty-print-page,.semester-faculty-print-page{max-width:none!important;width:calc(8.5in - 12mm)!important;margin-left:auto!important;margin-right:auto!important}
+ body .faculty-sheet-body.faculty-sheet-body{max-width:none!important}
+ body .faculty-sheet-body.faculty-sheet-body .annual-spring-card,body .faculty-sheet-body.faculty-sheet-body .annual-spring-scroll{width:100%!important;max-width:none!important}
+ body .faculty-sheet-body.faculty-sheet-body table{width:100%!important;max-width:none!important;min-width:0!important}
+ body .faculty-sheet-body.faculty-sheet-body .unit-pair-line{flex-wrap:wrap;gap:3px 6px!important}
+ body .faculty-sheet-body.faculty-sheet-body .unit-label{white-space:normal!important;overflow-wrap:normal!important}
+}
+`;
+function widenFacultyReport(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');for(const table of doc.querySelectorAll('.annual-course-detail-table,.semester-faculty-print-page>table:not(.semester-source-summary)')){const heads=Array.from(table.querySelectorAll('thead tr:first-child th'));const visible=heads.map((h,i)=>({h,i})).filter(({h})=>!h.classList.contains('expense-column-removed'));const weights=visible.map(({h})=>{const text=h.textContent;return /Course\s*\/\s*section/i.test(text)?34:/arrangement/i.test(text)?15:/Units/i.test(text)&&!/credit/i.test(text)?17:/Enrolled/i.test(text)?9:12;});const total=weights.reduce((a,b)=>a+b,0);for(const group of table.querySelectorAll(':scope>colgroup'))group.remove();const cols=doc.createElement('colgroup');heads.forEach((h,i)=>{const c=doc.createElement('col');const j=visible.findIndex(v=>v.i===i);if(j<0)c.className='expense-column-removed';else c.style.width=(weights[j]/total*100)+'%';cols.append(c);});table.prepend(cols);}const st=doc.createElement('style');st.textContent=WIDER_PORTRAIT_REPORT_CSS;doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const annualBeforeWiderPortrait=facultyYearPrintReport;facultyYearPrintReport=function(...args){return widenFacultyReport(annualBeforeWiderPortrait(...args));};
+const springBeforeWiderPortrait=facultyPdfReport;facultyPdfReport=function(...args){return widenFacultyReport(springBeforeWiderPortrait(...args));};
+function widerFallPortrait(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(!win.__centeredFacultyPrint||win.__widerFacultyPortrait)return;win.__widerFacultyPortrait=true;const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return widenFacultyReport(before.apply(this,args));};}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',widerFallPortrait);widerFallPortrait();
 </script></body>
 </html>
