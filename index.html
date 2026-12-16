@@ -1968,7 +1968,7 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
               <tbody id="revenueBody"></tbody>
             </table>
           </div>
-        </div><p class="faculty-unit-note">Each section is counted once under its scheduled program. Courses scheduled by other USC schools are outside this dashboard’s scope.</p></section>
+        </div></section>
       </div>
     </details>
 
@@ -16265,5 +16265,40 @@ renderCapacityCards();
 </script><script>
 function removeExtraKpiNotes(){document.querySelectorAll('#kpiGrid .executive-count-note,#kpiGrid .executive-more').forEach(n=>n.remove());}
 removeExtraKpiNotes();new MutationObserver(removeExtraKpiNotes).observe(document.getElementById('kpiGrid'),{childList:true,subtree:true});
+</script><style>
+#capacityCards .capacity-executive-overview{padding:0!important;margin:0!important}
+details[aria-labelledby="capacityTitle"]>.collapsible-content{padding:14px 16px!important}
+#capacityCards .capacity-overview-heading{margin:0!important;padding:0!important;min-height:0!important}
+#capacityCards .capacity-overview-heading p{font-size:12px!important;line-height:1.5;margin:0 0 4px!important}
+#capacityCards .capacity-priority-note{font-size:12px!important;line-height:1.5;margin:0 0 12px!important;padding:0!important}
+#capacityCards .capacity-calm-controls{padding:12px!important;margin:0 0 14px!important;max-width:none!important;border-radius:7px}
+#capacityCards .capacity-calm-primary{grid-template-columns:minmax(220px,1.4fr) minmax(180px,1fr) auto;gap:12px!important;align-items:end}
+#capacityCards .capacity-calm-primary>label{font-size:12px!important;line-height:1.5;gap:5px!important}
+#capacityCards .capacity-calm-primary input,#capacityCards .capacity-calm-primary select{min-height:44px!important;padding:9px 11px!important;font-size:13px!important}
+#capacityCards .capacity-direct-print{min-height:44px!important;font-size:13px!important;padding:10px 14px!important}
+#capacityCards .capacity-calm-tools{display:flex;gap:8px 24px!important;padding:7px 0 0!important;margin:10px 0 0!important;align-items:flex-start}
+#capacityCards .capacity-calm-tools>details{flex:0 1 auto!important;min-width:0;margin:0!important;padding:0!important;border:0!important}
+#capacityCards .capacity-calm-tools>details>summary{display:list-item!important;list-style:disclosure-closed inside!important;padding:7px 4px!important;font-size:12px!important;line-height:1.5;cursor:pointer;color:#245e80}
+#capacityCards .capacity-calm-tools>details[open]>summary{list-style-type:disclosure-open!important}
+#capacityCards .capacity-calm-tools>details[open]{flex:1 1 300px!important}
+#capacityCards .capacity-settings-slot{gap:12px!important;padding:8px 4px!important}
+#capacityCards .capacity-calm-tools .capacity-counting-help{font-size:12px!important}
+#capacityCards .capacity-counting-help .capacity-rule-note,#capacityCards .capacity-counting-help .capacity-macro-help{font-size:12px!important;line-height:1.6;margin:8px 4px!important}
+#capacityCards .capacity-result-heading{display:flex;align-items:baseline;gap:10px;margin:0 0 12px!important;padding:0!important}
+#capacityCards .capacity-result-heading h4{font-size:16px!important;line-height:1.5;margin:0!important}
+#capacityCards .capacity-result-heading span{font-size:12px!important}
+#capacityCards .capacity-category-columns{margin-top:0!important}
+@media(max-width:780px){#capacityCards .capacity-calm-primary{grid-template-columns:1fr 1fr}#capacityCards .capacity-direct-print{grid-column:1/-1;justify-self:start}}
+@media(max-width:500px){#capacityCards .capacity-calm-primary{grid-template-columns:1fr}#capacityCards .capacity-calm-tools{gap:6px 14px!important}details[aria-labelledby="capacityTitle"]>.collapsible-content{padding:12px!important}}
+</style><script>
+function compactCapacityControls(){
+ const root=document.getElementById('capacityCards'),controls=root.querySelector('.capacity-calm-controls');if(!controls)return;
+ const search=controls.querySelector('[data-capacity-search]')?.closest('label');if(search?.firstChild?.nodeType===3)search.firstChild.textContent='Find Course or Instructor';
+ const settings=controls.querySelector('[data-capacity-settings]>summary');if(settings)settings.textContent='View & Sort';
+ const pdf=controls.querySelector('[data-capacity-print-options]>summary');if(pdf)pdf.textContent='PDF Options';
+ const help=root.querySelector('.capacity-counting-help');if(help){help.querySelector('summary').textContent='About This View';controls.querySelector('.capacity-calm-tools').append(help);const macro=root.querySelector('.capacity-macro-help');if(macro)help.append(macro);}
+}
+const capacityRenderBeforeCompactToolbar=renderCapacityCards;renderCapacityCards=function(){capacityRenderBeforeCompactToolbar();compactCapacityControls();};
+renderCapacityCards();
 </script></body>
 </html>
