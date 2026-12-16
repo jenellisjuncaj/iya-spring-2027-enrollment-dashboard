@@ -1886,11 +1886,17 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
 .capacity-pdf-detail-choice input{width:18px!important;min-height:18px!important;height:18px;margin:0;accent-color:#245e80;flex:0 0 18px}
 @media print{.capacity-category-column>ul{padding:0 12px 10px}.capacity-course-disclosure>summary{padding:11px 0!important;grid-template-columns:0 minmax(0,1fr) auto;gap:6px;min-height:0}.capacity-course-disclosure>summary::before{content:''!important;margin:0;font-size:0}.capacity-macro-course-name{font-size:11px}.capacity-macro-course-name small{font-size:9px}.capacity-macro-count{font-size:13px}.capacity-macro-course-name .capacity-macro-hybrid{font-size:9px}.capacity-course-micro{padding:0 0 12px 6px}.capacity-category-column .capacity-course-micro .capacity-course-meta,.capacity-category-column .capacity-course-micro .capacity-course-context,.capacity-category-column .capacity-course-micro .capacity-course-action,.capacity-category-column .capacity-course-micro .capacity-course-note{font-size:10px;line-height:1.6}.capacity-course-disclosure:not([open])>.capacity-course-micro{display:none!important}.capacity-macro-help{font-size:10px}}
 </style><style>
-.capacity-macro-course-name .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}
-.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}
+.capacity-course-disclosure .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}
+.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}
 .capacity-course-micro .capacity-course-meta{margin-top:0!important}
-@media print{.capacity-macro-course-name .capacity-macro-section-line{font-size:9px}.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}
-</style></head>
+@media print{.capacity-course-disclosure .capacity-macro-section-line{font-size:9px}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}
+</style><style>
+.capacity-course-disclosure .capacity-macro-section-line{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;font-size:11px;line-height:1.5}
+.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;align-items:center;flex:0 0 auto;white-space:nowrap!important;font-size:10px!important;margin:0!important;padding:1px 4px!important}
+.capacity-course-disclosure>summary{grid-template-columns:16px minmax(0,1fr) auto;column-gap:6px}
+@media(max-width:1250px) and (min-width:1051px){.capacity-course-disclosure .capacity-macro-section-line{font-size:10px!important;gap:4px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important;padding:1px 3px!important}}
+@media print{.capacity-course-disclosure .capacity-macro-section-line{font-size:9px!important;gap:5px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important}}
+</style><style>.capacity-course-disclosure>summary>.capacity-macro-section-line{grid-column:2 / -1;grid-row:2;display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:6px;white-space:nowrap;margin:0!important;color:#486171;font-weight:400}.capacity-course-disclosure>summary>.capacity-macro-course-name,.capacity-course-disclosure>summary>.capacity-macro-count,.capacity-course-disclosure>summary::before{grid-row:1}.capacity-course-disclosure>summary>.capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;margin:0!important;white-space:nowrap!important}</style></head>
 <body>
   <header>
     <div class="wrap hero">
@@ -15458,7 +15464,7 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
       const style=doc.createElement('style');style.textContent=CAPACITY_MACRO_MICRO_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;
     };
     renderCapacityCards();
-    const CAPACITY_SINGLE_SECTION_LINE_CSS="\n.capacity-macro-course-name .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}\n.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}\n.capacity-course-micro .capacity-course-meta{margin-top:0!important}\n@media print{.capacity-macro-course-name .capacity-macro-section-line{font-size:9px}.capacity-macro-course-name .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}\n";
+    const CAPACITY_SINGLE_SECTION_LINE_CSS="\n.capacity-course-disclosure .capacity-macro-section-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:11px;line-height:1.5;font-weight:400;color:#486171}\n.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-block;margin:0;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}\n.capacity-course-micro .capacity-course-meta{margin-top:0!important}\n@media print{.capacity-course-disclosure .capacity-macro-section-line{font-size:9px}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px}}\n";
 
     function simplifyCapacitySectionLines(root){
       for(const details of root.querySelectorAll('.capacity-course-disclosure')){
@@ -15474,6 +15480,18 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     renderCapacityCards=function(){capacityRenderBeforeSingleSectionLine();simplifyCapacitySectionLines(document.getElementById('capacityCards'));};
     const capacityPdfBeforeSingleSectionLine=capacityWatchPrintReport;
     capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeSingleSectionLine(scope);const doc=new DOMParser().parseFromString(raw,'text/html');simplifyCapacitySectionLines(doc);const style=doc.createElement('style');style.textContent=CAPACITY_SINGLE_SECTION_LINE_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    renderCapacityCards();
+    const INLINE_HYBRID_LABEL_CSS="\n.capacity-course-disclosure .capacity-macro-section-line{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;font-size:11px;line-height:1.5}\n.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;align-items:center;flex:0 0 auto;white-space:nowrap!important;font-size:10px!important;margin:0!important;padding:1px 4px!important}\n.capacity-course-disclosure>summary{grid-template-columns:16px minmax(0,1fr) auto;column-gap:6px}\n@media(max-width:1250px) and (min-width:1051px){.capacity-course-disclosure .capacity-macro-section-line{font-size:10px!important;gap:4px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important;padding:1px 3px!important}}\n@media print{.capacity-course-disclosure .capacity-macro-section-line{font-size:9px!important;gap:5px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important}}\n";
+
+    const capacityPdfBeforeForcedInlineHybrid=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeForcedInlineHybrid(scope);const doc=new DOMParser().parseFromString(raw,'text/html');const style=doc.createElement('style');style.textContent=INLINE_HYBRID_LABEL_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    const INLINE_HYBRID_GRID_CSS=".capacity-course-disclosure>summary>.capacity-macro-section-line{grid-column:2 / -1;grid-row:2;display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:6px;white-space:nowrap;margin:0!important;color:#486171;font-weight:400}.capacity-course-disclosure>summary>.capacity-macro-course-name,.capacity-course-disclosure>summary>.capacity-macro-count,.capacity-course-disclosure>summary::before{grid-row:1}.capacity-course-disclosure>summary>.capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;margin:0!important;white-space:nowrap!important}";
+
+    function positionCapacityHybridLine(root){for(const summary of root.querySelectorAll('.capacity-course-disclosure>summary')){const line=summary.querySelector('.capacity-macro-section-line');if(line&&line.parentElement!==summary)summary.append(line);}}
+    const capacityRenderBeforeInlineLinePosition=renderCapacityCards;
+    renderCapacityCards=function(){capacityRenderBeforeInlineLinePosition();positionCapacityHybridLine(document.getElementById('capacityCards'));};
+    const capacityPdfBeforeInlineLinePosition=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeInlineLinePosition(scope);const doc=new DOMParser().parseFromString(raw,'text/html');positionCapacityHybridLine(doc);const style=doc.createElement('style');style.textContent=INLINE_HYBRID_GRID_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
     renderCapacityCards();
 </script></body>
 </html>
