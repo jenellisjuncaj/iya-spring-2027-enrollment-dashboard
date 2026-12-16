@@ -16176,7 +16176,14 @@ function simplifySoleTeachingUnits(root){
   const sole=/Sole instructor/i.test(arrangement),hybrid=/hybrid|paired with|pair counts once/i.test(context.textContent),shared=/Shared teaching|Co-teaching|Co-instructor/i.test(arrangement);
   for(const line of pair.querySelectorAll('.unit-pair-line')){if(/^(?:Your )?Teaching units$/i.test(line.querySelector('.unit-label')?.textContent||''))line.classList.toggle('unneeded-sole-load',sole&&!hybrid&&!shared);}
  }
- root.querySelectorAll('.units-display-heading small').forEach(n=>{if(/class total.*your teaching load/i.test(n.textContent))n.textContent='Class Units & Allocated Teaching Load';});
+ root.querySelectorAll('.units-display-heading small').forEach(n=>{if(/class total.*your teaching load|Class Units & Allocated Teaching Load/i.test(n.textContent))n.textContent='Teaching Load Shown for Hybrid or Shared Teaching';});
+ for(const pair of root.querySelectorAll('.teaching-unit-pair')){
+  for(const label of pair.querySelectorAll('.unit-label')){
+   const text=label.textContent.trim();
+   if(/^Class units$/i.test(text)&&text!=='Class Units')label.textContent='Class Units';
+   if(/^(Your )?Teaching units$/i.test(text)&&!label.closest('.unneeded-sole-load')&&text!=='Your Teaching Units')label.textContent='Your Teaching Units';
+  }
+ }
 }
 function groupHiringNeedsCards(root,doc=document){
  for(const card of root.querySelectorAll('.calm-hiring-card')){
@@ -16198,5 +16205,39 @@ const annualPdfBeforeSoleUnitCleanup=facultyYearPrintReport;facultyYearPrintRepo
 function installSoleUnitsCleanup(win){if(win.__soleUnitsCleanup)return;win.__soleUnitsCleanup=true;const doc=win.document,st=doc.createElement('style');st.textContent=GROUPED_HIRING_CLEAR_UNITS_CSS;doc.head.append(st);applyGroupedHiringAndUnits(doc,doc);new win.MutationObserver(()=>applyGroupedHiringAndUnits(doc,doc)).observe(doc.body,{childList:true,subtree:true});const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return groupedHiringUnitsReport(before.apply(this,args));};}
 installSoleUnitsCleanup(window);function fallSoleUnitCleanup(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__noExpenseColumns)installSoleUnitsCleanup(win);}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallSoleUnitCleanup);fallSoleUnitCleanup();
+</script><script>
+const SERVICE_UNIT_CSS=`
+.annual-calm-group[data-summary-group="load"]>.annual-calm-metrics:has(.faculty-service-unit-card),.semester-summary-group[data-group="load"]>dl:has(.faculty-service-unit-card){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.service-unit-note{display:block;margin-top:5px!important;font-size:11px!important;line-height:1.5;color:#415e70;text-align:center;font-weight:400}
+@media(max-width:650px){.annual-calm-group[data-summary-group="load"]>.annual-calm-metrics:has(.faculty-service-unit-card),.semester-summary-group[data-group="load"]>dl:has(.faculty-service-unit-card){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media print{.annual-calm-group[data-summary-group="load"]>.annual-calm-metrics:has(.faculty-service-unit-card),.semester-summary-group[data-group="load"]>dl:has(.faculty-service-unit-card){grid-template-columns:repeat(4,minmax(0,1fr))!important}.service-unit-note{font-size:8px!important}}
+`;
+function facultyServiceUnits(name,term){
+ const win=term==='fall'?document.getElementById('fallFacultyRosterFrame').contentWindow:window;
+ if(typeof win.facultyUnitRows!=='function')return null;
+ const group=win.facultyUnitRows().find(g=>g.name===name);if(!group)return 0;
+ const sections=new Map();for(const row of group.rows){const item=row.item;if(/\b(?:ACAD[ -]*(?:419|490)[a-z]?|IDSN[ -]*(?:519|518)[a-z]?)\b/i.test(item.course||''))sections.set(String(item.section),Number(item.enrolled)||0);}
+ return Array.from(sections.values()).reduce((a,b)=>a+b,0);
+}
+function makeServiceUnitCard(name,term,doc=document){
+ const annual=term==='annual';const spring=facultyServiceUnits(name,'spring'),fall=facultyServiceUnits(name,'fall');const value=annual?(fall===null?null:spring+fall):(term==='spring'?spring:fall);
+ const metric=doc.createElement('div');metric.className=(annual?'annual-calm-metric ':'')+'faculty-service-unit-card';const dt=doc.createElement('dt'),dd=doc.createElement('dd');
+ if(annual){const year=doc.createElement('span');year.className='annual-card-year-label';year.textContent='Academic Year 2026-2027';dt.append(year,doc.createTextNode(' Total Service Units'));}else dt.textContent='Total Service Units';
+ dd.textContent=value===null?'Not Available':value.toLocaleString('en-US');const note=doc.createElement('small');note.className='service-unit-note';note.textContent=annual?'Fall + Spring · enrolled students × 1 unit':'Enrolled students × 1 unit';metric.append(dt,dd,note);metric.setAttribute('aria-label',(annual?'Academic Year 2026-2027':term==='fall'?'Fall 2026':'Spring 2027')+' Total Service Units');return metric;
+}
+function addAnnualServiceUnits(root,doc=document){for(const card of root.querySelectorAll('.annual-spring-card')){const grid=card.querySelector('.annual-calm-group[data-summary-group="load"]>.annual-calm-metrics');if(!grid||grid.querySelector('.faculty-service-unit-card'))continue;const metric=makeServiceUnitCard(card.dataset.facultyName,'annual',doc);const first=grid.firstElementChild;if(first)first.after(metric);else grid.append(metric);}}
+function addSemesterServiceUnits(root,term,doc=document,report=false){
+ for(const card of root.querySelectorAll(report?'.semester-faculty-print-page':'.faculty-unit-item')){
+  const grid=card.querySelector('.semester-summary-group[data-group="load"]>dl');if(!grid||grid.querySelector('.faculty-service-unit-card'))continue;
+  const name=card.querySelector('.faculty-name-text')?.textContent.trim()||card.querySelector('.faculty-unit-name')?.firstChild?.textContent.trim();if(!name)continue;
+  const metric=makeServiceUnitCard(name,term,doc);grid.firstElementChild?.after(metric);
+ }
+}
+const annualRenderBeforeServiceUnits=renderFacultyYearOverview;renderFacultyYearOverview=function(){annualRenderBeforeServiceUnits();addAnnualServiceUnits(document);};
+const annualPdfBeforeServiceUnits=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeServiceUnits(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');addAnnualServiceUnits(doc,doc);const st=doc.createElement('style');st.textContent=SERVICE_UNIT_CSS;doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;};
+function installSemesterServiceUnits(win,term){if(win.__serviceUnitsInstalled)return;win.__serviceUnitsInstalled=true;const doc=win.document,st=doc.createElement('style');st.textContent=SERVICE_UNIT_CSS;doc.head.append(st);addSemesterServiceUnits(doc,term,doc);new win.MutationObserver(()=>addSemesterServiceUnits(doc,term,doc)).observe(doc.getElementById('facultyUnitsList'),{childList:true,subtree:true});const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){const raw=before.apply(this,args);if(!raw)return raw;const parsed=new DOMParser().parseFromString(raw,'text/html');addSemesterServiceUnits(parsed,term,parsed,true);const style=parsed.createElement('style');style.textContent=SERVICE_UNIT_CSS;parsed.head.append(style);return '<!doctype html>'+parsed.documentElement.outerHTML;};}
+installSemesterServiceUnits(window,'spring');const serviceStyle=document.createElement('style');serviceStyle.textContent=SERVICE_UNIT_CSS;document.head.append(serviceStyle);addAnnualServiceUnits(document);
+function fallServiceCards(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__soleUnitsCleanup){installSemesterServiceUnits(win,'fall');document.querySelectorAll('.annual-spring-card .faculty-service-unit-card').forEach(n=>n.remove());addAnnualServiceUnits(document);}}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallServiceCards);fallServiceCards();
 </script></body>
 </html>
