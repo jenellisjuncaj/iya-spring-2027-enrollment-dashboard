@@ -1896,7 +1896,19 @@ details[aria-labelledby="capacityTitle"]>.collapsible-content{padding-top:18px!i
 .capacity-course-disclosure>summary{grid-template-columns:16px minmax(0,1fr) auto;column-gap:6px}
 @media(max-width:1250px) and (min-width:1051px){.capacity-course-disclosure .capacity-macro-section-line{font-size:10px!important;gap:4px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important;padding:1px 3px!important}}
 @media print{.capacity-course-disclosure .capacity-macro-section-line{font-size:9px!important;gap:5px!important}.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:9px!important}}
-</style><style>.capacity-course-disclosure>summary>.capacity-macro-section-line{grid-column:2 / -1;grid-row:2;display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:6px;white-space:nowrap;margin:0!important;color:#486171;font-weight:400}.capacity-course-disclosure>summary>.capacity-macro-course-name,.capacity-course-disclosure>summary>.capacity-macro-count,.capacity-course-disclosure>summary::before{grid-row:1}.capacity-course-disclosure>summary>.capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;margin:0!important;white-space:nowrap!important}</style></head>
+</style><style>.capacity-course-disclosure>summary>.capacity-macro-section-line{grid-column:2 / -1;grid-row:2;display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:6px;white-space:nowrap;margin:0!important;color:#486171;font-weight:400}.capacity-course-disclosure>summary>.capacity-macro-course-name,.capacity-course-disclosure>summary>.capacity-macro-count,.capacity-course-disclosure>summary::before{grid-row:1}.capacity-course-disclosure>summary>.capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;margin:0!important;white-space:nowrap!important}</style><style>
+.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;align-items:center!important;justify-content:center;background:#234d63!important;color:#ffffff!important;border:1px solid #234d63!important;border-radius:4px!important;padding:3px 7px!important;margin:0!important;font-family:Arial,sans-serif;font-size:11px!important;font-weight:700!important;line-height:1.35!important;white-space:nowrap!important;flex:0 0 auto}
+.capacity-course-disclosure .capacity-macro-section-line{column-gap:8px!important;min-height:24px}
+@media(max-width:1250px) and (min-width:1051px){.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:10px!important;padding:3px 5px!important}.capacity-course-disclosure .capacity-macro-section-line{column-gap:6px!important}}
+@media print{.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{background:#234d63!important;color:#fff!important;border:1px solid #234d63!important;font-size:9px!important;padding:3px 6px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style>.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid,.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid strong{font-weight:800!important}.capacity-macro-hybrid strong{color:inherit!important;font-size:inherit!important;line-height:inherit!important}</style><style>
+.capacity-executive-overview .capacity-hybrid-inline-label{display:inline-flex!important;align-items:center;justify-content:center;background:#234d63!important;color:#fff!important;border:1px solid #234d63;border-radius:4px;padding:3px 7px;margin:3px 0 6px;font-family:Arial,sans-serif;font-size:11px;line-height:1.35;font-weight:800!important;white-space:nowrap}
+.capacity-hybrid-inline-label strong{font:inherit!important;color:inherit!important;font-weight:800!important}
+.capacity-course-meta .capacity-hybrid-inline-label{margin-left:7px;vertical-align:middle}
+.capacity-course-context .capacity-combined-total{display:block;margin-top:6px;font-weight:700!important;color:#203d4e;line-height:1.6}
+.capacity-compact-table .capacity-hybrid-inline-label{margin-bottom:7px}
+@media print{.capacity-executive-overview .capacity-hybrid-inline-label{font-size:9px;padding:3px 6px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.capacity-course-context .capacity-combined-total{font-weight:700!important}}
+</style></head>
 <body>
   <header>
     <div class="wrap hero">
@@ -15493,5 +15505,47 @@ thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:a
     const capacityPdfBeforeInlineLinePosition=capacityWatchPrintReport;
     capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeInlineLinePosition(scope);const doc=new DOMParser().parseFromString(raw,'text/html');positionCapacityHybridLine(doc);const style=doc.createElement('style');style.textContent=INLINE_HYBRID_GRID_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
     renderCapacityCards();
+    const VISIBLE_HYBRID_BADGE_CSS="\n.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{display:inline-flex!important;align-items:center!important;justify-content:center;background:#234d63!important;color:#ffffff!important;border:1px solid #234d63!important;border-radius:4px!important;padding:3px 7px!important;margin:0!important;font-family:Arial,sans-serif;font-size:11px!important;font-weight:700!important;line-height:1.35!important;white-space:nowrap!important;flex:0 0 auto}\n.capacity-course-disclosure .capacity-macro-section-line{column-gap:8px!important;min-height:24px}\n@media(max-width:1250px) and (min-width:1051px){.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{font-size:10px!important;padding:3px 5px!important}.capacity-course-disclosure .capacity-macro-section-line{column-gap:6px!important}}\n@media print{.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid{background:#234d63!important;color:#fff!important;border:1px solid #234d63!important;font-size:9px!important;padding:3px 6px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}\n";
+
+    const capacityPdfBeforeVisibleHybridBadge=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeVisibleHybridBadge(scope);const doc=new DOMParser().parseFromString(raw,'text/html');const style=doc.createElement('style');style.textContent=VISIBLE_HYBRID_BADGE_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    const BOLD_HYBRID_PAIR_CSS=".capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid,.capacity-course-disclosure .capacity-macro-section-line .capacity-macro-hybrid strong{font-weight:800!important}.capacity-macro-hybrid strong{color:inherit!important;font-size:inherit!important;line-height:inherit!important}";
+
+    function ensureBoldHybridPair(root,doc=document){for(const badge of root.querySelectorAll('.capacity-macro-hybrid')){if(badge.querySelector('strong'))continue;const strong=doc.createElement('strong');strong.textContent=badge.textContent;badge.replaceChildren(strong);}}
+    const capacityRenderBeforeBoldHybridPair=renderCapacityCards;
+    renderCapacityCards=function(){capacityRenderBeforeBoldHybridPair();ensureBoldHybridPair(document.getElementById('capacityCards'));};
+    const capacityPdfBeforeBoldHybridPair=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeBoldHybridPair(scope);const doc=new DOMParser().parseFromString(raw,'text/html');ensureBoldHybridPair(doc,doc);const style=doc.createElement('style');style.textContent=BOLD_HYBRID_PAIR_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    renderCapacityCards();
+    const ALL_VIEW_HYBRID_EMPHASIS_CSS="\n.capacity-executive-overview .capacity-hybrid-inline-label{display:inline-flex!important;align-items:center;justify-content:center;background:#234d63!important;color:#fff!important;border:1px solid #234d63;border-radius:4px;padding:3px 7px;margin:3px 0 6px;font-family:Arial,sans-serif;font-size:11px;line-height:1.35;font-weight:800!important;white-space:nowrap}\n.capacity-hybrid-inline-label strong{font:inherit!important;color:inherit!important;font-weight:800!important}\n.capacity-course-meta .capacity-hybrid-inline-label{margin-left:7px;vertical-align:middle}\n.capacity-course-context .capacity-combined-total{display:block;margin-top:6px;font-weight:700!important;color:#203d4e;line-height:1.6}\n.capacity-compact-table .capacity-hybrid-inline-label{margin-bottom:7px}\n@media print{.capacity-executive-overview .capacity-hybrid-inline-label{font-size:9px;padding:3px 6px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.capacity-course-context .capacity-combined-total{font-weight:700!important}}\n";
+
+    function emphasizeCapacityHybridDetails(root,doc=document){
+      const makeLabel=()=>{const label=doc.createElement('span');label.className='capacity-hybrid-inline-label';const strong=doc.createElement('strong');strong.textContent='Hybrid pair';label.append(strong);return label;};
+      for(const item of root.querySelectorAll('.capacity-executive-course')){
+        const context=item.querySelector('.capacity-course-context');if(!context||!/Hybrid pair/i.test(context.textContent)||item.querySelector('.capacity-course-disclosure'))continue;
+        const meta=item.querySelector('.capacity-course-meta');if(meta&&!meta.querySelector('.capacity-hybrid-inline-label')){const label=makeLabel();const instructor=meta.querySelector('span');meta.insertBefore(label,instructor||null);}
+      }
+      for(const row of root.querySelectorAll('.capacity-compact-table tbody tr')){
+        const context=row.querySelector('.capacity-course-context');if(!context||!/Hybrid pair/i.test(context.textContent))continue;
+        const cell=context.closest('td');if(cell&&!cell.querySelector('.capacity-hybrid-inline-label'))cell.prepend(makeLabel());
+      }
+      for(const context of root.querySelectorAll('.capacity-course-context')){
+        if(context.querySelector('.capacity-combined-total'))continue;
+        const text=context.textContent,index=text.indexOf('Combined in-person + online:');if(index<0)continue;
+        const before=text.slice(0,index).replace(/[·\s]+$/g,'').trim();const total=doc.createElement('strong');total.className='capacity-combined-total';total.textContent=text.slice(index).trim();
+        context.replaceChildren();if(before)context.append(doc.createTextNode(before));context.append(total);
+      }
+    }
+    const capacityRenderBeforeHybridEmphasis=renderCapacityCards;
+    renderCapacityCards=function(){capacityRenderBeforeHybridEmphasis();emphasizeCapacityHybridDetails(document.getElementById('capacityCards'));};
+    const capacityPdfBeforeHybridEmphasis=capacityWatchPrintReport;
+    capacityWatchPrintReport=function(scope='selected'){const raw=capacityPdfBeforeHybridEmphasis(scope);const doc=new DOMParser().parseFromString(raw,'text/html');emphasizeCapacityHybridDetails(doc,doc);const style=doc.createElement('style');style.textContent=ALL_VIEW_HYBRID_EMPHASIS_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+    renderCapacityCards();
+</script><script>
+(function(){
+ const key='iya-spring2027-capacity-ascending-default-v1';let applied=false;
+ try{applied=localStorage.getItem(key)==='applied';}catch{}
+ if(!applied){window.executiveCapacityState.sort='enrolled';try{localStorage.setItem('iya-spring2027-capacity-sort','enrolled');localStorage.setItem(key,'applied');}catch{}renderCapacityCards();}
+})();
 </script></body>
 </html>
