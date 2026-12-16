@@ -13198,8 +13198,8 @@ h3{margin-top:26px!important;margin-bottom:12px!important}table{margin-bottom:24
           <td class="num">${item.capacity}</td>
           <td class="num">${item.openSeats}</td>
           <td class="num">${item.utilization}%</td>
-          <td class="num">${item.full}</td>
-          <td class="num">${item.low}</td>
+          <td class="num"><a class="program-capacity-link" href="#capacityTitle" data-program-capacity="full" data-capacity-program="${encodeURIComponent(item.program)}" aria-label="View full courses for ${programDisplayName(item.program)} in Capacity Watch">${item.full}</a></td>
+          <td class="num"><a class="program-capacity-link" href="#capacityTitle" data-program-capacity="low" data-capacity-program="${encodeURIComponent(item.program)}" aria-label="View low courses for ${programDisplayName(item.program)} in Capacity Watch">${item.low}</a></td>
         </tr>
       `).join("");
 
@@ -15777,5 +15777,37 @@ document.getElementById('kpiGrid').addEventListener('click',event=>{
  target.tabIndex=-1;target.style.scrollMarginTop='24px';target.scrollIntoView({behavior:'instant',block:'start'});target.focus({preventScroll:true});
  try{history.replaceState(null,'','#capacityTitle');}catch{}
 });
+</script><style>
+.program-capacity-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;border-radius:4px}
+.program-capacity-link:hover{box-shadow:inset 0 0 0 1px currentColor}.program-capacity-link:focus-visible{outline:3px solid #245e80;outline-offset:2px}
+@media print{.program-capacity-link{min-width:0;min-height:0;text-decoration:none}}
+</style><script>
+document.getElementById('revenueBody').addEventListener('click',event=>{
+ const link=event.target.closest('[data-program-capacity]');if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();const program=decodeURIComponent(link.dataset.capacityProgram),category=link.dataset.programCapacity;
+ const filter=document.getElementById('programFilter');filter.value=program;filter.dispatchEvent(new Event('change',{bubbles:true}));
+ executiveCapacityState.group=category;executiveCapacityState.query='';try{localStorage.setItem('iya-spring2027-capacity-category',category);}catch{}
+ const title=document.getElementById('capacityTitle');for(let node=title;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ renderCapacityCards();const target=document.querySelector('#capacityCards .capacity-result-heading')||title;target.tabIndex=-1;target.style.scrollMarginTop='24px';target.scrollIntoView({behavior:'instant',block:'start'});target.focus({preventScroll:true});
+ try{history.replaceState(null,'','#capacityTitle');}catch{}
+});
+</script><script>
+function removeLowEnrollmentBoilerplate(root){root?.querySelectorAll('.capacity-course-action').forEach(n=>{if(n.textContent.trim()==='Review enrollment and course need.')n.remove();});}
+const capacityRenderBeforeLowCleanup=renderCapacityCards;renderCapacityCards=function(){capacityRenderBeforeLowCleanup();removeLowEnrollmentBoilerplate(document.getElementById('capacityCards'));};
+const capacityPdfBeforeLowCleanup=capacityWatchPrintReport;capacityWatchPrintReport=function(...args){const raw=capacityPdfBeforeLowCleanup(...args);const doc=new DOMParser().parseFromString(raw,'text/html');removeLowEnrollmentBoilerplate(doc);return '<!doctype html>'+doc.documentElement.outerHTML;};renderCapacityCards();
+</script><script>
+function tidyCapacityFullAndHybrid(root,doc=document){
+ if(!root)return;
+ root.querySelectorAll('.capacity-course-action').forEach(n=>{if(/^At capacity\s*·\s*monitor student access\.?$/i.test(n.textContent.trim()))n.remove();});
+ root.querySelectorAll('.capacity-combined-total').forEach(n=>{
+  const text=n.textContent.replace(/\s+/g,' ').trim();const match=text.match(/^(Combined in-person \+ online:)\s*(.+)$/i);if(!match)return;
+  const label=doc.createElement('span');label.className='capacity-hybrid-total-label';label.textContent=match[1];
+  const count=doc.createElement('span');count.className='capacity-hybrid-total-count';count.textContent=match[2];n.replaceChildren(label,count);
+ });
+}
+const HYBRID_TWO_LINE_CSS='.capacity-hybrid-total-label,.capacity-hybrid-total-count{display:block!important;font-weight:700}.capacity-hybrid-total-count{margin-top:3px;white-space:normal}.capacity-combined-total{font-weight:700!important}';
+const renderBeforeCleanFullHybrid=renderCapacityCards;renderCapacityCards=function(){renderBeforeCleanFullHybrid();tidyCapacityFullAndHybrid(document.getElementById('capacityCards'));};
+const pdfBeforeCleanFullHybrid=capacityWatchPrintReport;capacityWatchPrintReport=function(...args){const raw=pdfBeforeCleanFullHybrid(...args);const doc=new DOMParser().parseFromString(raw,'text/html');tidyCapacityFullAndHybrid(doc,doc);const style=doc.createElement('style');style.textContent=HYBRID_TWO_LINE_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
+const hybridTwoLineStyle=document.createElement('style');hybridTwoLineStyle.textContent=HYBRID_TWO_LINE_CSS;document.head.append(hybridTwoLineStyle);renderCapacityCards();
 </script></body>
 </html>
