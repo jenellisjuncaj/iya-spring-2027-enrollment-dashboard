@@ -16103,5 +16103,61 @@ const annualRenderBeforeConsistentHeaders=renderFacultyYearOverview;renderFacult
 const annualFillBeforeConsistentHeaders=fillAnnualCourseBlock;fillAnnualCourseBlock=function(...args){const result=annualFillBeforeConsistentHeaders(...args);const block=args[0],doc=args[1]||document,card=block.closest('.annual-spring-card');if(card)correctAnnualFacultyHeaders({querySelectorAll:()=>[card]},doc);return result;};
 const annualPdfBeforeConsistentHeaders=facultyYearPrintReport;facultyYearPrintReport=function(...args){const raw=annualPdfBeforeConsistentHeaders(...args);if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');correctAnnualFacultyHeaders(doc,doc);const st=doc.createElement('style');st.textContent='.annual-calm-group .annual-card-year-label{display:block;font-size:9px;font-weight:400;line-height:1.5;margin-bottom:4px;color:#415e70;text-transform:none!important}';doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;};
 correctAnnualFacultyHeaders(document);new MutationObserver(()=>correctAnnualFacultyHeaders(document)).observe(document.getElementById('facultyYearOverviewList'),{childList:true,subtree:true});
+</script><script>
+const FACULTY_IDENTITY_CSS=`
+.faculty-unit-item>summary>.faculty-unit-name.consistent-faculty-identity,.semester-calm-heading.consistent-faculty-identity{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;text-align:left!important;line-height:1.5!important}
+.consistent-faculty-identity .faculty-name-text{font-weight:700;font-size:inherit;min-width:0;overflow-wrap:anywhere}
+.faculty-category-identity{display:inline-block;flex:0 0 auto;font-size:12px!important;font-weight:700!important;line-height:1.5!important;padding:4px 9px!important;border:1px solid #b7ccd8!important;border-radius:4px!important;background:#fff!important;color:#203d4e!important;white-space:nowrap!important;margin-left:auto}
+.faculty-unit-item>summary>.faculty-unit-name.consistent-faculty-identity::after{display:none!important}
+.consistent-faculty-identity .faculty-header-details-hint{font-size:12px;font-weight:500;line-height:1.5;color:#245e80}
+.consistent-faculty-identity .faculty-header-right{display:inline-flex;align-items:center;gap:14px;margin-left:auto}
+@media print{.faculty-category-identity{font-size:10px!important;padding:3px 8px!important}.faculty-header-details-hint{display:none!important}}
+`;
+function facultyIdentityCategory(name){return facultyRosterCategory(name);}
+function createFacultyIdentityHeader(node,name,doc=document,screen=false){
+ if(node.classList.contains('consistent-faculty-identity'))return;
+ const nameNode=doc.createElement('span');nameNode.className='faculty-name-text';nameNode.textContent=name;
+ const right=doc.createElement('span');right.className='faculty-header-right';const badge=doc.createElement('span');badge.className='faculty-category-identity';badge.textContent=facultyIdentityCategory(name);right.append(badge);
+ const notes=Array.from(node.querySelectorAll('.roster-warning,.spring-request-badge,.faculty-assistant-request-badge')).map(n=>n.cloneNode(true));
+ node.replaceChildren(nameNode,...notes,right);node.classList.add('consistent-faculty-identity');
+}
+function installConsistentFacultyIdentity(win){
+ if(win.__consistentFacultyIdentity)return;win.__consistentFacultyIdentity=true;const doc=win.document,style=doc.createElement('style');style.textContent=FACULTY_IDENTITY_CSS;doc.head.append(style);
+ function decorate(){for(const label of doc.querySelectorAll('#facultyUnitsList .faculty-unit-name')){if(label.classList.contains('consistent-faculty-identity'))continue;const name=label.firstChild?.textContent.trim();if(name)createFacultyIdentityHeader(label,name,doc,true);}}
+ decorate();new win.MutationObserver(decorate).observe(doc.getElementById('facultyUnitsList'),{childList:true,subtree:true});
+ const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){const raw=before.apply(this,args);if(!raw)return raw;const parsed=new DOMParser().parseFromString(raw,'text/html');for(const heading of parsed.querySelectorAll('.semester-calm-heading'))createFacultyIdentityHeader(heading,heading.textContent.trim(),parsed);const st=parsed.createElement('style');st.textContent=FACULTY_IDENTITY_CSS;parsed.head.append(st);return '<!doctype html>'+parsed.documentElement.outerHTML;};
+}
+installConsistentFacultyIdentity(window);
+function consistentFallIdentity(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__groupedSemesterInstalled)installConsistentFacultyIdentity(win);}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',consistentFallIdentity);consistentFallIdentity();
+</script><script>
+const HIRING_IDENTITY_NO_EXPENSE_CSS=`
+.calm-hiring-card>h4.hiring-faculty-identity{display:grid;gap:8px;background:#edf4f7!important;padding:13px 18px!important}
+.hiring-faculty-person{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.5}.hiring-faculty-person .faculty-name-text{font-weight:700;overflow-wrap:anywhere}
+.expense-column-removed,.expense-metric-removed{display:none!important}
+@media print{.calm-hiring-card>h4.hiring-faculty-identity{padding:10px 12px!important}.hiring-faculty-person{break-inside:avoid}}
+`;
+function cleanHiringIdentityAndExpenses(root,doc=document){
+ for(const h of root.querySelectorAll('.calm-hiring-card>h4')){
+  if(h.classList.contains('hiring-faculty-identity'))continue;const names=h.textContent.trim().split(/\s+\/\s+/);h.replaceChildren();h.classList.add('hiring-faculty-identity');
+  for(const name of names){const line=doc.createElement('span');line.className='hiring-faculty-person';const text=doc.createElement('span');text.className='faculty-name-text';text.textContent=name;const badge=doc.createElement('span');badge.className='faculty-category-identity';badge.textContent=facultyRosterCategory(name);line.append(text,badge);h.append(line);}
+ }
+ for(const table of root.querySelectorAll('table')){
+  const heads=Array.from(table.querySelectorAll('thead tr:first-child>th'));const indexes=heads.map((h,i)=>/expense|projected cost|recorded allocated/i.test(h.textContent)?i:-1).filter(i=>i>=0);if(!indexes.length)continue;
+  for(const row of table.rows){let logical=0;for(const cell of row.cells){const start=logical;logical+=cell.colSpan;if(cell.colSpan===1&&indexes.includes(start)){cell.classList.add('expense-column-removed');cell.setAttribute('aria-hidden','true');}}}
+  for(const group of table.querySelectorAll(':scope>colgroup'))Array.from(group.children).forEach((col,i)=>{if(indexes.includes(i))col.classList.add('expense-column-removed');});
+ }
+ for(const metric of root.querySelectorAll('.calm-hiring-metrics>div,.semester-summary-group dl>div,.semester-calm-metrics>div,.annual-calm-metric')){
+  const label=metric.querySelector('dt');if(label&&/expense|projected cost/i.test(label.textContent)){metric.classList.add('expense-metric-removed');metric.setAttribute('aria-hidden','true');}
+ }
+}
+function cleanHiringExpenseReport(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');cleanHiringIdentityAndExpenses(doc,doc);const style=doc.createElement('style');style.textContent=HIRING_IDENTITY_NO_EXPENSE_CSS+FACULTY_IDENTITY_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const hiringRenderBeforeIdentityExpense=renderCaPlanning;renderCaPlanning=function(){hiringRenderBeforeIdentityExpense();cleanHiringIdentityAndExpenses(document);};
+const hiringPdfBeforeIdentityExpense=caFullHiringPrintReport;caFullHiringPrintReport=function(...args){return cleanHiringExpenseReport(hiringPdfBeforeIdentityExpense(...args));};
+const annualPdfBeforeRemoveExpense=facultyYearPrintReport;facultyYearPrintReport=function(...args){return cleanHiringExpenseReport(annualPdfBeforeRemoveExpense(...args));};
+function installNoExpenseColumns(win){if(win.__noExpenseColumns)return;win.__noExpenseColumns=true;const doc=win.document,style=doc.createElement('style');style.textContent=HIRING_IDENTITY_NO_EXPENSE_CSS+FACULTY_IDENTITY_CSS;doc.head.append(style);cleanHiringIdentityAndExpenses(doc,doc);new win.MutationObserver(()=>cleanHiringIdentityAndExpenses(doc,doc)).observe(doc.body,{childList:true,subtree:true});const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return cleanHiringExpenseReport(before.apply(this,args));};}
+installNoExpenseColumns(window);
+function fallNoExpenseColumns(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__consistentFacultyIdentity)installNoExpenseColumns(win);}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallNoExpenseColumns);fallNoExpenseColumns();
 </script></body>
 </html>
