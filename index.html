@@ -15809,5 +15809,41 @@ const HYBRID_TWO_LINE_CSS='.capacity-hybrid-total-label,.capacity-hybrid-total-c
 const renderBeforeCleanFullHybrid=renderCapacityCards;renderCapacityCards=function(){renderBeforeCleanFullHybrid();tidyCapacityFullAndHybrid(document.getElementById('capacityCards'));};
 const pdfBeforeCleanFullHybrid=capacityWatchPrintReport;capacityWatchPrintReport=function(...args){const raw=pdfBeforeCleanFullHybrid(...args);const doc=new DOMParser().parseFromString(raw,'text/html');tidyCapacityFullAndHybrid(doc,doc);const style=doc.createElement('style');style.textContent=HYBRID_TWO_LINE_CSS;doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
 const hybridTwoLineStyle=document.createElement('style');hybridTwoLineStyle.textContent=HYBRID_TWO_LINE_CSS;document.head.append(hybridTwoLineStyle);renderCapacityCards();
-</script></body>
+</script><style>
+#academicYearFacultyOverview>summary .faculty-nav-title>.faculty-nav-badge{display:none!important}
+#academicYearFacultyOverview>summary .collapse-control{display:inline-flex!important;align-items:stretch;justify-content:center;padding:0!important;min-width:145px!important;border:1px solid #b5cddc!important;border-radius:7px!important;overflow:hidden;text-transform:none!important;flex-shrink:0;line-height:1.5}
+#academicYearFacultyOverview>summary .collapse-control::before{display:flex;align-items:center;justify-content:center;padding:11px 16px;order:2;font-size:14px;font-weight:700}
+#academicYearFacultyOverview:not([open])>summary .collapse-control::before{content:'+ Show'!important}
+#academicYearFacultyOverview[open]>summary .collapse-control::before{content:'− Hide'!important}
+#academicYearFacultyOverview>summary .collapse-control::after{content:'AY';display:flex;align-items:center;justify-content:center;order:1;background:#193e50;color:#fff;padding:11px 14px;font-size:14px;font-weight:700;letter-spacing:0}
+#academicYearFacultyOverview>summary:focus-visible .collapse-control{outline:3px solid #31718c;outline-offset:3px}
+@media(max-width:650px){#academicYearFacultyOverview>summary .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#academicYearFacultyOverview>summary .collapse-control{margin-left:auto}}
+</style><style>
+#springFacultyRoster>summary .faculty-nav-title>.faculty-nav-badge{display:none!important}
+#springFacultyRoster>summary .collapse-control{display:inline-flex!important;align-items:stretch;justify-content:center;padding:0!important;min-width:145px!important;border:1px solid #b5cddc!important;border-radius:7px!important;overflow:hidden;text-transform:none!important;flex-shrink:0;line-height:1.5}
+#springFacultyRoster>summary .collapse-control::before{display:flex;align-items:center;justify-content:center;padding:11px 16px;order:2;font-size:14px;font-weight:700}
+#springFacultyRoster:not([open])>summary .collapse-control::before{content:'+ Show'!important}
+#springFacultyRoster[open]>summary .collapse-control::before{content:'− Hide'!important}
+#springFacultyRoster>summary .collapse-control::after{content:'S27';display:flex;align-items:center;justify-content:center;order:1;background:#193e50;color:#fff;padding:11px 14px;font-size:14px;font-weight:700;letter-spacing:0}
+#springFacultyRoster>summary:focus-visible .collapse-control{outline:3px solid #31718c;outline-offset:3px}
+@media(max-width:650px){#springFacultyRoster>summary .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#springFacultyRoster>summary .collapse-control{margin-left:auto}}
+
+#fallFacultyRoster>summary .faculty-nav-title>.faculty-nav-badge{display:none!important}
+#fallFacultyRoster>summary .collapse-control{display:inline-flex!important;align-items:stretch;justify-content:center;padding:0!important;min-width:145px!important;border:1px solid #b5cddc!important;border-radius:7px!important;overflow:hidden;text-transform:none!important;flex-shrink:0;line-height:1.5}
+#fallFacultyRoster>summary .collapse-control::before{display:flex;align-items:center;justify-content:center;padding:11px 16px;order:2;font-size:14px;font-weight:700}
+#fallFacultyRoster:not([open])>summary .collapse-control::before{content:'+ Show'!important}
+#fallFacultyRoster[open]>summary .collapse-control::before{content:'− Hide'!important}
+#fallFacultyRoster>summary .collapse-control::after{content:'F26';display:flex;align-items:center;justify-content:center;order:1;background:#193e50;color:#fff;padding:11px 14px;font-size:14px;font-weight:700;letter-spacing:0}
+#fallFacultyRoster>summary:focus-visible .collapse-control{outline:3px solid #31718c;outline-offset:3px}
+@media(max-width:650px){#fallFacultyRoster>summary .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#fallFacultyRoster>summary .collapse-control{margin-left:auto}}
+
+#summerFacultyRoster>summary .faculty-nav-title>.faculty-nav-badge{display:none!important}
+#summerFacultyRoster>summary .collapse-control{display:inline-flex!important;align-items:stretch;justify-content:center;padding:0!important;min-width:145px!important;border:1px solid #b5cddc!important;border-radius:7px!important;overflow:hidden;text-transform:none!important;flex-shrink:0;line-height:1.5}
+#summerFacultyRoster>summary .collapse-control::before{display:flex;align-items:center;justify-content:center;padding:11px 16px;order:2;font-size:14px;font-weight:700}
+#summerFacultyRoster:not([open])>summary .collapse-control::before{content:'+ Show'!important}
+#summerFacultyRoster[open]>summary .collapse-control::before{content:'− Hide'!important}
+#summerFacultyRoster>summary .collapse-control::after{content:'Su27';display:flex;align-items:center;justify-content:center;order:1;background:#193e50;color:#fff;padding:11px 14px;font-size:14px;font-weight:700;letter-spacing:0}
+#summerFacultyRoster>summary:focus-visible .collapse-control{outline:3px solid #31718c;outline-offset:3px}
+@media(max-width:650px){#summerFacultyRoster>summary .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#summerFacultyRoster>summary .collapse-control{margin-left:auto}}
+</style></body>
 </html>
