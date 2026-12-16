@@ -16159,5 +16159,44 @@ function installNoExpenseColumns(win){if(win.__noExpenseColumns)return;win.__noE
 installNoExpenseColumns(window);
 function fallNoExpenseColumns(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__consistentFacultyIdentity)installNoExpenseColumns(win);}catch{}}
 document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallNoExpenseColumns);fallNoExpenseColumns();
+</script><script>
+const GROUPED_HIRING_CLEAR_UNITS_CSS=`
+.hiring-calm-grouped{padding:12px 18px 16px;display:grid;gap:12px}
+.hiring-calm-grouped .semester-summary-group>dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hiring-calm-grouped .semester-summary-group>dl>div:only-child{grid-column:1/-1}
+.hiring-group-notes{padding:0 14px 12px;text-align:left;font-size:13px;line-height:1.6}
+.hiring-group-notes>div{margin-top:10px}.hiring-group-notes h5{font-size:12px;margin:8px 0 5px!important;color:#415e70}.hiring-group-notes p{margin:5px 0}
+.hiring-group-notes .teaching-unit-pair{max-width:320px;margin:8px 0}.hiring-group-notes .hiring-unit-display{max-width:none}
+.unit-pair-line.unneeded-sole-load{display:none!important}
+@media print{.hiring-calm-grouped{padding:8px 10px 10px;gap:7px}.hiring-calm-grouped .semester-summary-group>dl>div{padding:7px!important}.hiring-calm-grouped .semester-summary-group dd{font-size:15px!important}.hiring-calm-grouped .semester-summary-group>h5{padding:5px 8px!important}.hiring-calm-grouped .hiring-group-notes{font-size:9px;padding:0 9px 7px}.hiring-calm-grouped .hiring-group-notes>div{margin-top:5px}.hiring-group-notes{font-size:10px;padding:0 10px 10px}.hiring-group-notes h5{font-size:10px}.calm-hiring-card{break-inside:avoid!important;page-break-inside:avoid!important}.hiring-calm-grouped .semester-summary-group{break-inside:avoid}.calm-hiring-card>h4{break-after:avoid}.hiring-group-notes .teaching-unit-pair{max-width:260px}}
+`;
+function simplifySoleTeachingUnits(root){
+ for(const pair of root.querySelectorAll('.teaching-unit-pair')){
+  const context=pair.closest('.hiring-course-context,.annual-shared-course,.hiring-unit-display,tr')||pair.parentElement;
+  const arrangement=context.querySelector('.teaching-arrangement')?.textContent||context.textContent;
+  const sole=/Sole instructor/i.test(arrangement),hybrid=/hybrid|paired with|pair counts once/i.test(context.textContent),shared=/Shared teaching|Co-teaching|Co-instructor/i.test(arrangement);
+  for(const line of pair.querySelectorAll('.unit-pair-line')){if(/^(?:Your )?Teaching units$/i.test(line.querySelector('.unit-label')?.textContent||''))line.classList.toggle('unneeded-sole-load',sole&&!hybrid&&!shared);}
+ }
+ root.querySelectorAll('.units-display-heading small').forEach(n=>{if(/class total.*your teaching load/i.test(n.textContent))n.textContent='Class Units & Allocated Teaching Load';});
+}
+function groupHiringNeedsCards(root,doc=document){
+ for(const card of root.querySelectorAll('.calm-hiring-card')){
+  if(card.querySelector('.hiring-calm-grouped'))continue;
+  const metrics=card.querySelector('.calm-hiring-metrics'),details=card.querySelector('.calm-hiring-details');if(!metrics)continue;
+  const box=doc.createElement('div');box.className='hiring-calm-grouped';const buckets={};
+  for(const [key,title] of [['load','Teaching Load'],['enrollment','Enrollment'],['support','Course Assistant Support']]){const section=doc.createElement('section');section.className='semester-summary-group';section.dataset.group=key;const h=doc.createElement('h5');h.textContent=title;const dl=doc.createElement('dl'),notes=doc.createElement('div');notes.className='hiring-group-notes';section.append(h,dl,notes);box.append(section);buckets[key]={section,dl,notes};}
+  for(const metric of Array.from(metrics.children)){if(metric.classList.contains('expense-metric-removed'))continue;const label=metric.querySelector('dt')?.textContent||'';const key=/per Teaching-Load Unit/i.test(label)?'load':/enrolled|student credit/i.test(label)?'enrollment':'support';buckets[key].dl.append(metric);}
+  if(details)for(const group of Array.from(details.children)){const label=group.querySelector('h5')?.textContent||'';buckets[/Units|Teaching|Course Context/i.test(label)?'load':'support'].notes.append(group);}
+  for(const key of Object.keys(buckets)){const b=buckets[key];if(!b.dl.children.length)b.dl.remove();if(!b.notes.children.length)b.notes.remove();if(!b.section.querySelector('dl,.hiring-group-notes'))b.section.remove();}
+  metrics.replaceWith(box);details?.remove();
+ }
+}
+function applyGroupedHiringAndUnits(root,doc=document){groupHiringNeedsCards(root,doc);simplifySoleTeachingUnits(root);}
+function groupedHiringUnitsReport(raw){if(!raw)return raw;const doc=new DOMParser().parseFromString(raw,'text/html');applyGroupedHiringAndUnits(doc,doc);const st=doc.createElement('style');st.textContent=GROUPED_SEMESTER_CSS+GROUPED_HIRING_CLEAR_UNITS_CSS;doc.head.append(st);return '<!doctype html>'+doc.documentElement.outerHTML;}
+const hiringRenderBeforeFinalGroups=renderCaPlanning;renderCaPlanning=function(){hiringRenderBeforeFinalGroups();applyGroupedHiringAndUnits(document);};
+const hiringPdfBeforeFinalGroups=caFullHiringPrintReport;caFullHiringPrintReport=function(...args){return groupedHiringUnitsReport(hiringPdfBeforeFinalGroups(...args));};
+const annualPdfBeforeSoleUnitCleanup=facultyYearPrintReport;facultyYearPrintReport=function(...args){return groupedHiringUnitsReport(annualPdfBeforeSoleUnitCleanup(...args));};
+function installSoleUnitsCleanup(win){if(win.__soleUnitsCleanup)return;win.__soleUnitsCleanup=true;const doc=win.document,st=doc.createElement('style');st.textContent=GROUPED_HIRING_CLEAR_UNITS_CSS;doc.head.append(st);applyGroupedHiringAndUnits(doc,doc);new win.MutationObserver(()=>applyGroupedHiringAndUnits(doc,doc)).observe(doc.body,{childList:true,subtree:true});const before=win.facultyPdfReport;win.facultyPdfReport=function(...args){return groupedHiringUnitsReport(before.apply(this,args));};}
+installSoleUnitsCleanup(window);function fallSoleUnitCleanup(){try{const win=document.getElementById('fallFacultyRosterFrame').contentWindow;if(win.__noExpenseColumns)installSoleUnitsCleanup(win);}catch{}}
+document.getElementById('fallFacultyRosterFrame').addEventListener('load',fallSoleUnitCleanup);fallSoleUnitCleanup();
 </script></body>
 </html>
