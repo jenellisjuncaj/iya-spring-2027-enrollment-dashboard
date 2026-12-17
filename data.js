@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/16/2026, 7:14:44 AM PST",
+  "currentSnapshot": "12/17/2026, 9:28:26 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -33,7 +33,7 @@ window.dashboardData = {
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
       "instructor": "Yihyun Lim",
-      "enrolled": 31,
+      "enrolled": 33,
       "capacity": 39,
       "waitlisted": 0,
       "metrics": true,
@@ -73,7 +73,7 @@ window.dashboardData = {
       "course": "IDSN 521 Designing Brand Identity for Startups",
       "section": "34056",
       "instructor": "Stephen Child",
-      "enrolled": 18,
+      "enrolled": 19,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -95,7 +95,7 @@ window.dashboardData = {
       "course": "IDSN 522 Inclusive Design and Design Allyship",
       "section": "34076",
       "instructor": "Davina Wolter",
-      "enrolled": 22,
+      "enrolled": 21,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -117,7 +117,7 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34058",
       "instructor": "Chris Swain",
-      "enrolled": 15,
+      "enrolled": 16,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -139,8 +139,8 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34077",
       "instructor": "Chris Swain",
-      "enrolled": 37,
-      "capacity": 40,
+      "enrolled": 40,
+      "capacity": 42,
       "waitlisted": 0,
       "metrics": true,
       "note": "",
@@ -161,7 +161,7 @@ window.dashboardData = {
       "course": "IDSN 524 Physical Product Design",
       "section": "34067",
       "instructor": "Safir Bellali",
-      "enrolled": 13,
+      "enrolled": 12,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 8,
+      "enrolled": 9,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -388,7 +388,7 @@ window.dashboardData = {
       "course": "IDSN 546 Integrative Studio",
       "section": "34112",
       "instructor": "Yihyun Lim",
-      "enrolled": 16,
+      "enrolled": 17,
       "capacity": 29,
       "waitlisted": 0,
       "metrics": true,
@@ -566,7 +566,7 @@ window.dashboardData = {
       "course": "IDSN 585 Capstone",
       "section": "34170",
       "instructor": "Matthew Manos",
-      "enrolled": 1,
+      "enrolled": 2,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -693,7 +693,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34186",
       "instructor": "Keanan Duffty",
-      "enrolled": 8,
+      "enrolled": 7,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -783,7 +783,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34152",
       "instructor": "Thomas Dadourian",
-      "enrolled": 24,
+      "enrolled": 25,
       "capacity": 28,
       "waitlisted": 0,
       "metrics": true,
@@ -847,7 +847,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34155",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 1,
+      "enrolled": 3,
       "capacity": 9,
       "waitlisted": 0,
       "metrics": true,
@@ -936,7 +936,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 17,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1070,7 +1070,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1184,7 +1184,7 @@ window.dashboardData = {
       "course": "ACAD 260 Introduction to Healthcare Innovation",
       "section": "10235",
       "instructor": "Armine Lulejian",
-      "enrolled": 27,
+      "enrolled": 26,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1298,7 +1298,7 @@ window.dashboardData = {
       "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
       "section": "10252",
       "instructor": "Keanan Duffty",
-      "enrolled": 28,
+      "enrolled": 27,
       "capacity": 93,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 20,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1411,7 +1411,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 29,
+      "enrolled": 30,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1541,7 +1541,7 @@ window.dashboardData = {
       "course": "ACAD 475B The Garage Experience",
       "section": "10287",
       "instructor": "Stephen Child, Thomas Dadourian",
-      "enrolled": 49,
+      "enrolled": 50,
       "capacity": 54,
       "waitlisted": 0,
       "metrics": true,
@@ -1581,6 +1581,139 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
+      "previous": 31,
+      "current": 33
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 22,
+      "current": 21
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 15,
+      "current": 16
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 37,
+      "current": 40
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 13,
+      "current": 12
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 8,
+      "current": 9
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34170",
+      "previous": 1,
+      "current": 2
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 8,
+      "current": 7
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34155",
+      "previous": 1,
+      "current": 3
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 17,
+      "current": 18
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 260 Introduction to Healthcare Innovation",
+      "section": "10235",
+      "previous": 27,
+      "current": 26
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 28,
+      "current": 27
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 20,
+      "current": 19
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 29,
+      "current": 30
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 475B The Garage Experience",
+      "section": "10287",
+      "previous": 49,
+      "current": 50
+    },
     {
       "date": "12/16/2026 AM",
       "course": "IDSN 551 Design Strategy for Innovation",
@@ -4125,100 +4258,157 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 17, 2026",
+      "snapshot": "12/17/2026, 9:28:26 AM PST",
+      "added": 17,
+      "dropped": 6,
+      "totals": {
+        "Undergraduate ACAD": 820,
+        "Graduate IDSN": 675,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 8,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/16/2026 AM",
-      "course": "IDSN 551 Design Strategy for Innovation",
-      "section": "34101",
-      "previous": 23,
-      "current": 24
-    },
-    {
-      "date": "12/16/2026 AM",
-      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34186",
-      "previous": 7,
-      "current": 8
-    },
-    {
-      "date": "12/16/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34090",
+      "date": "12/17/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
       "previous": 31,
-      "current": 30
+      "current": 33
     },
     {
-      "date": "12/16/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34154",
+      "date": "12/17/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 18,
+      "current": 19
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 22,
+      "current": 21
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 15,
+      "current": 16
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 37,
+      "current": 40
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 524 Physical Product Design",
+      "section": "34067",
+      "previous": 13,
+      "current": 12
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 8,
+      "current": 9
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 16,
+      "current": 17
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34170",
       "previous": 1,
       "current": 2
     },
     {
-      "date": "12/16/2026 AM",
+      "date": "12/17/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34186",
+      "previous": 8,
+      "current": 7
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34152",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "12/17/2026 AM",
       "course": "IDSN 599 Special Topics",
       "section": "34155",
-      "previous": 0,
-      "current": 1
+      "previous": 1,
+      "current": 3
     },
     {
-      "date": "12/16/2026 AM",
-      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
-      "section": "10212",
-      "previous": 10,
-      "current": 11
+      "date": "12/17/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 17,
+      "current": 18
     },
     {
-      "date": "12/16/2026 AM",
+      "date": "12/17/2026 AM",
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
-      "previous": 19,
-      "current": 20
+      "previous": 20,
+      "current": 21
     },
     {
-      "date": "12/16/2026 AM",
-      "course": "ACAD 230 Introduction to Interactive Physical Computing",
-      "section": "10225",
-      "previous": 30,
-      "current": 32
-    },
-    {
-      "date": "12/16/2026 AM",
-      "course": "ACAD 245 Fundamentals of Product Design",
-      "section": "10229",
-      "previous": 32,
-      "current": 31
-    },
-    {
-      "date": "12/16/2026 AM",
+      "date": "12/17/2026 AM",
       "course": "ACAD 260 Introduction to Healthcare Innovation",
       "section": "10235",
-      "previous": 29,
+      "previous": 27,
+      "current": 26
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 28,
       "current": 27
     },
     {
-      "date": "12/16/2026 AM",
-      "course": "ACAD 288 Constructing Digital Worlds",
-      "section": "10249",
+      "date": "12/17/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
       "previous": 20,
       "current": 19
     },
     {
-      "date": "12/16/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 19,
-      "current": 20
-    },
-    {
-      "date": "12/16/2026 AM",
+      "date": "12/17/2026 AM",
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
-      "previous": 28,
-      "current": 29
+      "previous": 29,
+      "current": 30
+    },
+    {
+      "date": "12/17/2026 AM",
+      "course": "ACAD 475B The Garage Experience",
+      "section": "10287",
+      "previous": 49,
+      "current": 50
     }
   ]
 };
