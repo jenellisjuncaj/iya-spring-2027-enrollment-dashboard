@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/18/2026, 4:33:13 AM PST",
+  "currentSnapshot": "12/19/2026, 3:03:34 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -33,7 +33,7 @@ window.dashboardData = {
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
       "instructor": "Yihyun Lim",
-      "enrolled": 33,
+      "enrolled": 34,
       "capacity": 39,
       "waitlisted": 0,
       "metrics": true,
@@ -73,7 +73,7 @@ window.dashboardData = {
       "course": "IDSN 521 Designing Brand Identity for Startups",
       "section": "34056",
       "instructor": "Stephen Child",
-      "enrolled": 19,
+      "enrolled": 18,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -139,7 +139,7 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34077",
       "instructor": "Chris Swain",
-      "enrolled": 39,
+      "enrolled": 38,
       "capacity": 42,
       "waitlisted": 0,
       "metrics": true,
@@ -183,7 +183,7 @@ window.dashboardData = {
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
       "section": "34086",
       "instructor": "Monica Pa Moye",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 9,
+      "enrolled": 8,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -366,7 +366,7 @@ window.dashboardData = {
       "course": "IDSN 545 Integrative Project",
       "section": "34188",
       "instructor": "Tina Sharkey",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -388,7 +388,7 @@ window.dashboardData = {
       "course": "IDSN 546 Integrative Studio",
       "section": "34112",
       "instructor": "Yihyun Lim",
-      "enrolled": 18,
+      "enrolled": 17,
       "capacity": 29,
       "waitlisted": 0,
       "metrics": true,
@@ -716,7 +716,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34090",
       "instructor": "Doug Thomas",
-      "enrolled": 29,
+      "enrolled": 30,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -827,7 +827,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34154",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 2,
+      "enrolled": 3,
       "capacity": 9,
       "waitlisted": 0,
       "metrics": true,
@@ -847,7 +847,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34155",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 4,
+      "enrolled": 5,
       "capacity": 9,
       "waitlisted": 0,
       "metrics": true,
@@ -1206,7 +1206,7 @@ window.dashboardData = {
       "course": "ACAD 274 Designing Interactive Data Systems",
       "section": "10238",
       "instructor": "Patrick Dent",
-      "enrolled": 47,
+      "enrolled": 48,
       "capacity": 70,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 118,
+      "enrolled": 119,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1584,7 +1584,7 @@ window.dashboardData = {
       "course": "ACAD 490 Directed Research",
       "section": "10291",
       "instructor": "Sreejesh Moolayadukkam",
-      "enrolled": 0,
+      "enrolled": 1,
       "capacity": 1,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,104 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
+      "previous": 33,
+      "current": 34
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 39,
+      "current": 38
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 8
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34090",
+      "previous": 29,
+      "current": 30
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34154",
+      "previous": 2,
+      "current": 3
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34155",
+      "previous": 4,
+      "current": 5
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "ACAD 274 Designing Interactive Data Systems",
+      "section": "10238",
+      "previous": 47,
+      "current": 48
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 118,
+      "current": 119
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "ACAD 490 Directed Research",
+      "section": "10291",
+      "previous": 0,
+      "current": 1
+    },
     {
       "date": "12/18/2026 AM",
       "course": "IDSN 522 Inclusive Design and Design Allyship",
@@ -4401,100 +4499,122 @@ window.dashboardData = {
         "10291"
       ],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 19, 2026",
+      "snapshot": "12/19/2026, 3:03:34 AM PST",
+      "added": 10,
+      "dropped": 4,
+      "totals": {
+        "Undergraduate ACAD": 825,
+        "Graduate IDSN": 679,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 9,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 522 Inclusive Design and Design Allyship",
-      "section": "34076",
-      "previous": 21,
-      "current": 22
+      "date": "12/19/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
+      "previous": 33,
+      "current": 34
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34077",
-      "previous": 40,
-      "current": 39
-    },
-    {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34188",
-      "previous": 24,
-      "current": 23
-    },
-    {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 546 Integrative Studio",
-      "section": "34112",
-      "previous": 17,
+      "date": "12/19/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 19,
       "current": 18
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 32,
-      "current": 33
+      "date": "12/19/2026 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34077",
+      "previous": 39,
+      "current": 38
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
-      "section": "34186",
-      "previous": 7,
+      "date": "12/19/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
       "current": 8
     },
     {
-      "date": "12/18/2026 AM",
+      "date": "12/19/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/19/2026 AM",
+      "course": "IDSN 546 Integrative Studio",
+      "section": "34112",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/19/2026 AM",
       "course": "IDSN 599 Special Topics",
       "section": "34090",
-      "previous": 30,
-      "current": 29
+      "previous": 29,
+      "current": 30
     },
     {
-      "date": "12/18/2026 AM",
+      "date": "12/19/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34154",
+      "previous": 2,
+      "current": 3
+    },
+    {
+      "date": "12/19/2026 AM",
       "course": "IDSN 599 Special Topics",
       "section": "34155",
-      "previous": 3,
-      "current": 4
+      "previous": 4,
+      "current": 5
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10208",
-      "previous": 9,
-      "current": 10
+      "date": "12/19/2026 AM",
+      "course": "ACAD 274 Designing Interactive Data Systems",
+      "section": "10238",
+      "previous": 47,
+      "current": 48
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
-      "section": "10212",
-      "previous": 11,
-      "current": 10
+      "date": "12/19/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 118,
+      "current": 119
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "ACAD 281 Constructing Experiences",
-      "section": "10247",
-      "previous": 36,
-      "current": 37
+      "date": "12/19/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 19,
+      "current": 20
     },
     {
-      "date": "12/18/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 30,
-      "current": 31
-    },
-    {
-      "date": "12/18/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10259",
-      "previous": 13,
-      "current": 12
+      "date": "12/19/2026 AM",
+      "course": "ACAD 490 Directed Research",
+      "section": "10291",
+      "previous": 0,
+      "current": 1
     }
   ]
 };
