@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/19/2026, 3:03:34 AM PST",
+  "currentSnapshot": "12/20/2026, 5:21:43 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -205,7 +205,7 @@ window.dashboardData = {
       "course": "IDSN 530 Technology Essentials",
       "section": "34093",
       "instructor": "Patrick Dent",
-      "enrolled": 39,
+      "enrolled": 38,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -476,7 +476,7 @@ window.dashboardData = {
       "course": "IDSN 567 Materials Science for Product Design",
       "section": "34146",
       "instructor": "Sreejesh Moolayadukkam",
-      "enrolled": 13,
+      "enrolled": 12,
       "capacity": 22,
       "waitlisted": 0,
       "metrics": true,
@@ -650,7 +650,7 @@ window.dashboardData = {
       "course": "IDSN 590 Directed Research",
       "section": "34174",
       "instructor": "Yihyun Lim",
-      "enrolled": 0,
+      "enrolled": 1,
       "capacity": 1,
       "waitlisted": 0,
       "metrics": true,
@@ -1229,7 +1229,7 @@ window.dashboardData = {
       "course": "ACAD 280 Information Design",
       "section": "10240",
       "instructor": "Aaron Siegel",
-      "enrolled": 19,
+      "enrolled": 20,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -1298,7 +1298,7 @@ window.dashboardData = {
       "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
       "section": "10252",
       "instructor": "Keanan Duffty",
-      "enrolled": 27,
+      "enrolled": 28,
       "capacity": 93,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,41 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/20/2026 AM",
+      "course": "IDSN 530 Technology Essentials",
+      "section": "34093",
+      "previous": 39,
+      "current": 38
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 13,
+      "current": 12
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "IDSN 590 Directed Research",
+      "section": "34174",
+      "previous": 0,
+      "current": 1
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "ACAD 280 Information Design",
+      "section": "10240",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 27,
+      "current": 28
+    },
     {
       "date": "12/19/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -4514,107 +4549,59 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 20, 2026",
+      "snapshot": "12/20/2026, 5:21:43 AM PST",
+      "added": 3,
+      "dropped": 2,
+      "totals": {
+        "Undergraduate ACAD": 827,
+        "Graduate IDSN": 678,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 515 Professional Practices Residential",
-      "section": "34064",
-      "previous": 33,
-      "current": 34
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 521 Designing Brand Identity for Startups",
-      "section": "34056",
-      "previous": 19,
-      "current": 18
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34077",
+      "date": "12/20/2026 AM",
+      "course": "IDSN 530 Technology Essentials",
+      "section": "34093",
       "previous": 39,
       "current": 38
     },
     {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
-      "section": "34086",
-      "previous": 19,
-      "current": 20
+      "date": "12/20/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 13,
+      "current": 12
     },
     {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 9,
-      "current": 8
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34188",
-      "previous": 23,
-      "current": 24
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 546 Integrative Studio",
-      "section": "34112",
-      "previous": 18,
-      "current": 17
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34090",
-      "previous": 29,
-      "current": 30
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34154",
-      "previous": 2,
-      "current": 3
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34155",
-      "previous": 4,
-      "current": 5
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "ACAD 274 Designing Interactive Data Systems",
-      "section": "10238",
-      "previous": 47,
-      "current": 48
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 118,
-      "current": 119
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 19,
-      "current": 20
-    },
-    {
-      "date": "12/19/2026 AM",
-      "course": "ACAD 490 Directed Research",
-      "section": "10291",
+      "date": "12/20/2026 AM",
+      "course": "IDSN 590 Directed Research",
+      "section": "34174",
       "previous": 0,
       "current": 1
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "ACAD 280 Information Design",
+      "section": "10240",
+      "previous": 19,
+      "current": 20
+    },
+    {
+      "date": "12/20/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 27,
+      "current": 28
     }
   ]
 };
