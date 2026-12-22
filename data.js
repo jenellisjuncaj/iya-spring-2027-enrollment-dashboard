@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/21/2026, 5:57:13 AM PST",
+  "currentSnapshot": "12/22/2026, 8:17:34 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -183,7 +183,7 @@ window.dashboardData = {
       "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
       "section": "34086",
       "instructor": "Monica Pa Moye",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -274,7 +274,7 @@ window.dashboardData = {
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
       "instructor": "John Bruneau",
-      "enrolled": 17,
+      "enrolled": 18,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -670,7 +670,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 22,
+      "enrolled": 21,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -716,7 +716,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34090",
       "instructor": "Doug Thomas",
-      "enrolled": 30,
+      "enrolled": 31,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1252,7 +1252,7 @@ window.dashboardData = {
       "course": "ACAD 281 Constructing Experiences",
       "section": "10247",
       "instructor": "Davina Wolter",
-      "enrolled": 37,
+      "enrolled": 36,
       "capacity": 64,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 118,
+      "enrolled": 117,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1411,7 +1411,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 30,
+      "enrolled": 31,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1433,7 +1433,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10259",
       "instructor": "Chris Swain",
-      "enrolled": 12,
+      "enrolled": 11,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,62 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/22/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 17,
+      "current": 18
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 22,
+      "current": 21
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34090",
+      "previous": 30,
+      "current": 31
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 281 Constructing Experiences",
+      "section": "10247",
+      "previous": 37,
+      "current": 36
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 118,
+      "current": 117
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 30,
+      "current": 31
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 12,
+      "current": 11
+    },
     {
       "date": "12/21/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -4614,44 +4670,80 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 22, 2026",
+      "snapshot": "12/22/2026, 8:17:34 AM PST",
+      "added": 4,
+      "dropped": 4,
+      "totals": {
+        "Undergraduate ACAD": 822,
+        "Graduate IDSN": 679,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/21/2026 AM",
-      "course": "IDSN 515 Professional Practices Residential",
-      "section": "34064",
-      "previous": 34,
-      "current": 33
+      "date": "12/22/2026 AM",
+      "course": "IDSN 528 Using Intellectual Property Laws to Protect Your Products and Ideas                              ",
+      "section": "34086",
+      "previous": 20,
+      "current": 21
     },
     {
-      "date": "12/21/2026 AM",
-      "course": "ACAD 181 Disruptive Innovation",
-      "section": "10208",
-      "previous": 10,
-      "current": 11
+      "date": "12/22/2026 AM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 17,
+      "current": 18
     },
     {
-      "date": "12/21/2026 AM",
-      "course": "ACAD 260 Introduction to Healthcare Innovation",
-      "section": "10235",
-      "previous": 26,
-      "current": 24
+      "date": "12/22/2026 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 22,
+      "current": 21
     },
     {
-      "date": "12/21/2026 AM",
+      "date": "12/22/2026 AM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34090",
+      "previous": 30,
+      "current": 31
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 281 Constructing Experiences",
+      "section": "10247",
+      "previous": 37,
+      "current": 36
+    },
+    {
+      "date": "12/22/2026 AM",
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
-      "previous": 119,
-      "current": 118
+      "previous": 118,
+      "current": 117
     },
     {
-      "date": "12/21/2026 AM",
+      "date": "12/22/2026 AM",
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
-      "previous": 31,
-      "current": 30
+      "previous": 30,
+      "current": 31
+    },
+    {
+      "date": "12/22/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10259",
+      "previous": 12,
+      "current": 11
     }
   ]
 };
