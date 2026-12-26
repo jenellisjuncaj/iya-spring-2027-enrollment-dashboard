@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/25/2026, 6:11:25 AM PST",
+  "currentSnapshot": "12/26/2026, 7:32:23 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -33,7 +33,7 @@ window.dashboardData = {
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
       "instructor": "Yihyun Lim",
-      "enrolled": 32,
+      "enrolled": 31,
       "capacity": 39,
       "waitlisted": 0,
       "metrics": true,
@@ -366,7 +366,7 @@ window.dashboardData = {
       "course": "IDSN 545 Integrative Project",
       "section": "34188",
       "instructor": "Tina Sharkey",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -522,7 +522,7 @@ window.dashboardData = {
       "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
       "section": "34151",
       "instructor": "Thomas Dadourian",
-      "enrolled": 35,
+      "enrolled": 34,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -1092,7 +1092,7 @@ window.dashboardData = {
       "course": "ACAD 207 Narrative Technology and the Human Experience",
       "section": "10223",
       "instructor": "Carsten Becker",
-      "enrolled": 23,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1138,7 +1138,7 @@ window.dashboardData = {
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10229",
       "instructor": "Grant Delgatty",
-      "enrolled": 31,
+      "enrolled": 32,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1161,7 +1161,7 @@ window.dashboardData = {
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10232",
       "instructor": "Safir Bellali",
-      "enrolled": 16,
+      "enrolled": 15,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/26/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 35,
+      "current": 34
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "ACAD 207 Narrative Technology and the Human Experience",
+      "section": "10223",
+      "previous": 23,
+      "current": 22
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10229",
+      "previous": 31,
+      "current": 32
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10232",
+      "previous": 16,
+      "current": 15
+    },
     {
       "date": "12/25/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -4904,86 +4946,66 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 26, 2026",
+      "snapshot": "12/26/2026, 7:32:23 AM PST",
+      "added": 2,
+      "dropped": 4,
+      "totals": {
+        "Undergraduate ACAD": 826,
+        "Graduate IDSN": 688,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/25/2026 AM",
+      "date": "12/26/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
-      "previous": 33,
+      "previous": 32,
+      "current": 31
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "IDSN 545 Integrative Project",
+      "section": "34188",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 35,
+      "current": 34
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "ACAD 207 Narrative Technology and the Human Experience",
+      "section": "10223",
+      "previous": 23,
+      "current": 22
+    },
+    {
+      "date": "12/26/2026 AM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10229",
+      "previous": 31,
       "current": 32
     },
     {
-      "date": "12/25/2026 AM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34077",
-      "previous": 38,
-      "current": 39
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "IDSN 524 Physical Product Design",
-      "section": "34067",
-      "previous": 14,
-      "current": 15
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "IDSN 530 Technology Essentials",
-      "section": "34093",
-      "previous": 38,
-      "current": 39
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 34,
-      "current": 35
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "ACAD 176 Rapid Visualization",
-      "section": "10201",
-      "previous": 18,
-      "current": 17
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "ACAD 207 Narrative Technology and the Human Experience",
-      "section": "10223",
-      "previous": 22,
-      "current": 23
-    },
-    {
-      "date": "12/25/2026 AM",
+      "date": "12/26/2026 AM",
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10232",
-      "previous": 17,
-      "current": 16
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 117,
-      "current": 119
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "ACAD 432 Collaborative Prototyping in Health Innovation",
-      "section": "10279",
-      "previous": 22,
-      "current": 21
-    },
-    {
-      "date": "12/25/2026 AM",
-      "course": "ACAD 475B The Garage Experience",
-      "section": "10287",
-      "previous": 50,
-      "current": 51
+      "previous": 16,
+      "current": 15
     }
   ]
 };
