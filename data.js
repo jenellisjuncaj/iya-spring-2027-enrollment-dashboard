@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/26/2026, 7:32:23 AM PST",
+  "currentSnapshot": "12/27/2026, 9:00:39 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -33,7 +33,7 @@ window.dashboardData = {
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
       "instructor": "Yihyun Lim",
-      "enrolled": 31,
+      "enrolled": 32,
       "capacity": 39,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 119,
+      "enrolled": 120,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1365,7 +1365,7 @@ window.dashboardData = {
       "course": "ACAD 325 Human Technology Interaction and the User Experience",
       "section": "10258",
       "instructor": "SeoYoon Sung",
-      "enrolled": 14,
+      "enrolled": 15,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1411,7 +1411,7 @@ window.dashboardData = {
       "course": "ACAD 406 Purpose-Driven Innovation Incubator",
       "section": "10256",
       "instructor": "Chris Swain",
-      "enrolled": 33,
+      "enrolled": 32,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,34 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/27/2026 AM",
+      "course": "IDSN 515 Professional Practices Residential",
+      "section": "34064",
+      "previous": 31,
+      "current": 32
+    },
+    {
+      "date": "12/27/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 119,
+      "current": 120
+    },
+    {
+      "date": "12/27/2026 AM",
+      "course": "ACAD 325 Human Technology Interaction and the User Experience",
+      "section": "10258",
+      "previous": 14,
+      "current": 15
+    },
+    {
+      "date": "12/27/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 33,
+      "current": 32
+    },
     {
       "date": "12/26/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -4961,51 +4989,52 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 27, 2026",
+      "snapshot": "12/27/2026, 9:00:39 AM PST",
+      "added": 3,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 827,
+        "Graduate IDSN": 689,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/26/2026 AM",
+      "date": "12/27/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
       "section": "34064",
-      "previous": 32,
-      "current": 31
-    },
-    {
-      "date": "12/26/2026 AM",
-      "course": "IDSN 545 Integrative Project",
-      "section": "34188",
-      "previous": 23,
-      "current": 24
-    },
-    {
-      "date": "12/26/2026 AM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34151",
-      "previous": 35,
-      "current": 34
-    },
-    {
-      "date": "12/26/2026 AM",
-      "course": "ACAD 207 Narrative Technology and the Human Experience",
-      "section": "10223",
-      "previous": 23,
-      "current": 22
-    },
-    {
-      "date": "12/26/2026 AM",
-      "course": "ACAD 245 Fundamentals of Product Design",
-      "section": "10229",
       "previous": 31,
       "current": 32
     },
     {
-      "date": "12/26/2026 AM",
-      "course": "ACAD 245 Fundamentals of Product Design",
-      "section": "10232",
-      "previous": 16,
+      "date": "12/27/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 119,
+      "current": 120
+    },
+    {
+      "date": "12/27/2026 AM",
+      "course": "ACAD 325 Human Technology Interaction and the User Experience",
+      "section": "10258",
+      "previous": 14,
       "current": 15
+    },
+    {
+      "date": "12/27/2026 AM",
+      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
+      "section": "10256",
+      "previous": 33,
+      "current": 32
     }
   ]
 };
