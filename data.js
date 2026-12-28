@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/27/2026, 9:00:39 AM PST",
+  "currentSnapshot": "12/28/2026, 11:48:43 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -936,7 +936,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 17,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1298,7 +1298,7 @@ window.dashboardData = {
       "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
       "section": "10252",
       "instructor": "Keanan Duffty",
-      "enrolled": 27,
+      "enrolled": 28,
       "capacity": 93,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,20 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/28/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 17,
+      "current": 18
+    },
+    {
+      "date": "12/28/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 27,
+      "current": 28
+    },
     {
       "date": "12/27/2026 AM",
       "course": "IDSN 515 Professional Practices Residential",
@@ -5004,37 +5018,38 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 28, 2026",
+      "snapshot": "12/28/2026, 11:48:43 AM PST",
+      "added": 2,
+      "dropped": 0,
+      "totals": {
+        "Undergraduate ACAD": 829,
+        "Graduate IDSN": 689,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 10,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/27/2026 AM",
-      "course": "IDSN 515 Professional Practices Residential",
-      "section": "34064",
-      "previous": 31,
-      "current": 32
+      "date": "12/28/2026 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 17,
+      "current": 18
     },
     {
-      "date": "12/27/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 119,
-      "current": 120
-    },
-    {
-      "date": "12/27/2026 AM",
-      "course": "ACAD 325 Human Technology Interaction and the User Experience",
-      "section": "10258",
-      "previous": 14,
-      "current": 15
-    },
-    {
-      "date": "12/27/2026 AM",
-      "course": "ACAD 406 Purpose-Driven Innovation Incubator",
-      "section": "10256",
-      "previous": 33,
-      "current": 32
+      "date": "12/28/2026 AM",
+      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
+      "section": "10252",
+      "previous": 27,
+      "current": 28
     }
   ]
 };
