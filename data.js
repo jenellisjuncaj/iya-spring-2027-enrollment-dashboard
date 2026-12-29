@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/28/2026, 11:48:43 AM PST",
+  "currentSnapshot": "12/29/2026, 6:50:03 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -73,7 +73,7 @@ window.dashboardData = {
       "course": "IDSN 521 Designing Brand Identity for Startups",
       "section": "34056",
       "instructor": "Stephen Child",
-      "enrolled": 20,
+      "enrolled": 21,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 9,
+      "enrolled": 10,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -454,7 +454,7 @@ window.dashboardData = {
       "course": "IDSN 560 Narratives and Interactive Storytelling",
       "section": "34142",
       "instructor": "Yihyun Lim",
-      "enrolled": 35,
+      "enrolled": 36,
       "capacity": 36,
       "waitlisted": 0,
       "metrics": true,
@@ -566,7 +566,7 @@ window.dashboardData = {
       "course": "IDSN 585 Capstone",
       "section": "34170",
       "instructor": "Matthew Manos",
-      "enrolled": 3,
+      "enrolled": 4,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -1070,7 +1070,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1184,7 +1184,7 @@ window.dashboardData = {
       "course": "ACAD 260 Introduction to Healthcare Innovation",
       "section": "10235",
       "instructor": "Armine Lulejian",
-      "enrolled": 24,
+      "enrolled": 23,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 120,
+      "enrolled": 118,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 20,
+      "current": 21
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 10
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 35,
+      "current": 36
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34170",
+      "previous": 3,
+      "current": 4
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 260 Introduction to Healthcare Innovation",
+      "section": "10235",
+      "previous": 24,
+      "current": 23
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 120,
+      "current": 118
+    },
     {
       "date": "12/28/2026 AM",
       "course": "ACAD 176 Rapid Visualization",
@@ -5033,23 +5082,73 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 29, 2026",
+      "snapshot": "12/29/2026, 6:50:03 AM PST",
+      "added": 5,
+      "dropped": 3,
+      "totals": {
+        "Undergraduate ACAD": 827,
+        "Graduate IDSN": 693,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/28/2026 AM",
-      "course": "ACAD 176 Rapid Visualization",
-      "section": "10201",
-      "previous": 17,
-      "current": 18
+      "date": "12/29/2026 AM",
+      "course": "IDSN 521 Designing Brand Identity for Startups",
+      "section": "34056",
+      "previous": 20,
+      "current": 21
     },
     {
-      "date": "12/28/2026 AM",
-      "course": "ACAD 307 Punk, Counterculture, and the Do-It-Yourself (DIY) Ethos",
-      "section": "10252",
-      "previous": 27,
-      "current": 28
+      "date": "12/29/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 10
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 560 Narratives and Interactive Storytelling",
+      "section": "34142",
+      "previous": 35,
+      "current": 36
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "IDSN 585 Capstone",
+      "section": "34170",
+      "previous": 3,
+      "current": 4
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 260 Introduction to Healthcare Innovation",
+      "section": "10235",
+      "previous": 24,
+      "current": 23
+    },
+    {
+      "date": "12/29/2026 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 120,
+      "current": 118
     }
   ]
 };
