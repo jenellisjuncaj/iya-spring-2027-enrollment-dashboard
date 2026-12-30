@@ -1,0 +1,13 @@
+name: Windows runner test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Runner works"
