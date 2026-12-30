@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/29/2026, 6:50:03 AM PST",
+  "currentSnapshot": "12/30/2026, 3:07:33 PM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -205,7 +205,7 @@ window.dashboardData = {
       "course": "IDSN 530 Technology Essentials",
       "section": "34093",
       "instructor": "Patrick Dent",
-      "enrolled": 39,
+      "enrolled": 38,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -274,7 +274,7 @@ window.dashboardData = {
       "course": "IDSN 539 Extended Reality Development",
       "section": "34110",
       "instructor": "John Bruneau",
-      "enrolled": 18,
+      "enrolled": 17,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -805,7 +805,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34153",
       "instructor": "Michael Kanazawa",
-      "enrolled": 13,
+      "enrolled": 14,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -1048,7 +1048,7 @@ window.dashboardData = {
       "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
       "section": "10212",
       "instructor": "Aaron Siegel",
-      "enrolled": 11,
+      "enrolled": 10,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1070,7 +1070,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 22,
+      "enrolled": 23,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1161,7 +1161,7 @@ window.dashboardData = {
       "course": "ACAD 245 Fundamentals of Product Design",
       "section": "10232",
       "instructor": "Safir Bellali",
-      "enrolled": 15,
+      "enrolled": 14,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1229,7 +1229,7 @@ window.dashboardData = {
       "course": "ACAD 280 Information Design",
       "section": "10240",
       "instructor": "Aaron Siegel",
-      "enrolled": 20,
+      "enrolled": 19,
       "capacity": 24,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,55 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 530 Technology Essentials",
+      "section": "34093",
+      "previous": 39,
+      "current": 38
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34153",
+      "previous": 13,
+      "current": 14
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
+      "section": "10212",
+      "previous": 11,
+      "current": 10
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 22,
+      "current": 23
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10232",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 280 Information Design",
+      "section": "10240",
+      "previous": 20,
+      "current": 19
+    },
     {
       "date": "12/29/2026 AM",
       "course": "IDSN 521 Designing Brand Identity for Startups",
@@ -5097,58 +5146,73 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 30, 2026",
+      "snapshot": "12/30/2026, 3:07:33 PM PST",
+      "added": 2,
+      "dropped": 5,
+      "totals": {
+        "Undergraduate ACAD": 825,
+        "Graduate IDSN": 692,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/29/2026 AM",
-      "course": "IDSN 521 Designing Brand Identity for Startups",
-      "section": "34056",
-      "previous": 20,
-      "current": 21
+      "date": "12/30/2026 PM",
+      "course": "IDSN 530 Technology Essentials",
+      "section": "34093",
+      "previous": 39,
+      "current": 38
     },
     {
-      "date": "12/29/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 9,
+      "date": "12/30/2026 PM",
+      "course": "IDSN 539 Extended Reality Development",
+      "section": "34110",
+      "previous": 18,
+      "current": 17
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34153",
+      "previous": 13,
+      "current": 14
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
+      "section": "10212",
+      "previous": 11,
       "current": 10
     },
     {
-      "date": "12/29/2026 AM",
-      "course": "IDSN 560 Narratives and Interactive Storytelling",
-      "section": "34142",
-      "previous": 35,
-      "current": 36
-    },
-    {
-      "date": "12/29/2026 AM",
-      "course": "IDSN 585 Capstone",
-      "section": "34170",
-      "previous": 3,
-      "current": 4
-    },
-    {
-      "date": "12/29/2026 AM",
+      "date": "12/30/2026 PM",
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
-      "previous": 21,
-      "current": 22
-    },
-    {
-      "date": "12/29/2026 AM",
-      "course": "ACAD 260 Introduction to Healthcare Innovation",
-      "section": "10235",
-      "previous": 24,
+      "previous": 22,
       "current": 23
     },
     {
-      "date": "12/29/2026 AM",
-      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
-      "section": "10253",
-      "previous": 120,
-      "current": 118
+      "date": "12/30/2026 PM",
+      "course": "ACAD 245 Fundamentals of Product Design",
+      "section": "10232",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "ACAD 280 Information Design",
+      "section": "10240",
+      "previous": 20,
+      "current": 19
     }
   ]
 };
