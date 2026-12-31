@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/30/2026, 3:07:33 PM PST",
+  "currentSnapshot": "12/30/2026, 4:25:42 PM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 10,
+      "enrolled": 9,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -738,7 +738,7 @@ window.dashboardData = {
       "course": "IDSN 599 Special Topics",
       "section": "34102",
       "instructor": "SeoYoon Sung",
-      "enrolled": 11,
+      "enrolled": 12,
       "capacity": 40,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,20 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 10,
+      "current": 9
+    },
+    {
+      "date": "12/30/2026 PM",
+      "course": "IDSN 599 Special Topics",
+      "section": "34102",
+      "previous": 11,
+      "current": 12
+    },
     {
       "date": "12/30/2026 PM",
       "course": "IDSN 530 Technology Essentials",
@@ -5161,58 +5175,38 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 30, 2026",
+      "snapshot": "12/30/2026, 4:25:42 PM PST",
+      "added": 1,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 825,
+        "Graduate IDSN": 692,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
       "date": "12/30/2026 PM",
-      "course": "IDSN 530 Technology Essentials",
-      "section": "34093",
-      "previous": 39,
-      "current": 38
-    },
-    {
-      "date": "12/30/2026 PM",
-      "course": "IDSN 539 Extended Reality Development",
-      "section": "34110",
-      "previous": 18,
-      "current": 17
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 10,
+      "current": 9
     },
     {
       "date": "12/30/2026 PM",
       "course": "IDSN 599 Special Topics",
-      "section": "34153",
-      "previous": 13,
-      "current": 14
-    },
-    {
-      "date": "12/30/2026 PM",
-      "course": "ACAD 186 Digital Toolbox: Computational Visual Design",
-      "section": "10212",
+      "section": "34102",
       "previous": 11,
-      "current": 10
-    },
-    {
-      "date": "12/30/2026 PM",
-      "course": "ACAD 188 Modeling Products with Solidworks",
-      "section": "10215",
-      "previous": 22,
-      "current": 23
-    },
-    {
-      "date": "12/30/2026 PM",
-      "course": "ACAD 245 Fundamentals of Product Design",
-      "section": "10232",
-      "previous": 15,
-      "current": 14
-    },
-    {
-      "date": "12/30/2026 PM",
-      "course": "ACAD 280 Information Design",
-      "section": "10240",
-      "previous": 20,
-      "current": 19
+      "current": 12
     }
   ]
 };
