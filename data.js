@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/30/2026, 4:25:42 PM PST",
+  "currentSnapshot": "12/31/2026, 6:46:54 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -228,7 +228,7 @@ window.dashboardData = {
       "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
       "section": "34079",
       "instructor": "Aaron Siegel",
-      "enrolled": 4,
+      "enrolled": 3,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -297,7 +297,7 @@ window.dashboardData = {
       "course": "IDSN 542 Introduction to Machine Intelligence",
       "section": "34197",
       "instructor": "Thanassis Rikakis",
-      "enrolled": 9,
+      "enrolled": 10,
       "capacity": 20,
       "waitlisted": 0,
       "metrics": true,
@@ -476,7 +476,7 @@ window.dashboardData = {
       "course": "IDSN 567 Materials Science for Product Design",
       "section": "34146",
       "instructor": "Sreejesh Moolayadukkam",
-      "enrolled": 12,
+      "enrolled": 11,
       "capacity": 22,
       "waitlisted": 0,
       "metrics": true,
@@ -522,7 +522,7 @@ window.dashboardData = {
       "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
       "section": "34151",
       "instructor": "Thomas Dadourian",
-      "enrolled": 34,
+      "enrolled": 33,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -1342,7 +1342,7 @@ window.dashboardData = {
       "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
       "section": "10257",
       "instructor": "Olamiposi Somoye",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1388,7 +1388,7 @@ window.dashboardData = {
       "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
       "section": "10265",
       "instructor": "Matthew Manos",
-      "enrolled": 72,
+      "enrolled": 73,
       "capacity": 90,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
+      "section": "34079",
+      "previous": 4,
+      "current": 3
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 10
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 12,
+      "current": 11
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 34,
+      "current": 33
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 72,
+      "current": 73
+    },
     {
       "date": "12/30/2026 PM",
       "course": "IDSN 542 Introduction to Machine Intelligence",
@@ -5190,23 +5232,66 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "December 31, 2026",
+      "snapshot": "12/31/2026, 6:46:54 AM PST",
+      "added": 3,
+      "dropped": 3,
+      "totals": {
+        "Undergraduate ACAD": 827,
+        "Graduate IDSN": 690,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/30/2026 PM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 10,
-      "current": 9
+      "date": "12/31/2026 AM",
+      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
+      "section": "34079",
+      "previous": 4,
+      "current": 3
     },
     {
-      "date": "12/30/2026 PM",
-      "course": "IDSN 599 Special Topics",
-      "section": "34102",
-      "previous": 11,
-      "current": 12
+      "date": "12/31/2026 AM",
+      "course": "IDSN 542 Introduction to Machine Intelligence",
+      "section": "34197",
+      "previous": 9,
+      "current": 10
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 567 Materials Science for Product Design",
+      "section": "34146",
+      "previous": 12,
+      "current": 11
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 34,
+      "current": 33
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
+      "section": "10257",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "12/31/2026 AM",
+      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
+      "section": "10265",
+      "previous": 72,
+      "current": 73
     }
   ]
 };
