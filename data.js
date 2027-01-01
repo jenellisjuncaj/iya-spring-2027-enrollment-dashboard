@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "12/31/2026, 6:46:54 AM PST",
+  "currentSnapshot": "1/1/2027, 9:06:37 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -95,7 +95,7 @@ window.dashboardData = {
       "course": "IDSN 522 Inclusive Design and Design Allyship",
       "section": "34076",
       "instructor": "Davina Wolter",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 30,
       "waitlisted": 0,
       "metrics": true,
@@ -117,7 +117,7 @@ window.dashboardData = {
       "course": "IDSN 523 Product Design for User Experience",
       "section": "34058",
       "instructor": "Chris Swain",
-      "enrolled": 15,
+      "enrolled": 14,
       "capacity": 25,
       "waitlisted": 0,
       "metrics": true,
@@ -432,7 +432,7 @@ window.dashboardData = {
       "course": "IDSN 551 Design Strategy for Innovation",
       "section": "34101",
       "instructor": "Yihyun Lim",
-      "enrolled": 24,
+      "enrolled": 25,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -936,7 +936,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 18,
+      "enrolled": 19,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,34 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "1/1/2027 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "1/1/2027 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 15,
+      "current": 14
+    },
+    {
+      "date": "1/1/2027 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 24,
+      "current": 25
+    },
+    {
+      "date": "1/1/2027 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 18,
+      "current": 19
+    },
     {
       "date": "12/31/2026 AM",
       "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
@@ -5247,51 +5275,52 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "January 1, 2027",
+      "snapshot": "1/1/2027, 9:06:37 AM PST",
+      "added": 3,
+      "dropped": 1,
+      "totals": {
+        "Undergraduate ACAD": 828,
+        "Graduate IDSN": 691,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "12/31/2026 AM",
-      "course": "IDSN 536 Designing Networked Objects: From IoT to Smart Environments",
-      "section": "34079",
-      "previous": 4,
-      "current": 3
+      "date": "1/1/2027 AM",
+      "course": "IDSN 522 Inclusive Design and Design Allyship",
+      "section": "34076",
+      "previous": 23,
+      "current": 24
     },
     {
-      "date": "12/31/2026 AM",
-      "course": "IDSN 542 Introduction to Machine Intelligence",
-      "section": "34197",
-      "previous": 9,
-      "current": 10
+      "date": "1/1/2027 AM",
+      "course": "IDSN 523 Product Design for User Experience",
+      "section": "34058",
+      "previous": 15,
+      "current": 14
     },
     {
-      "date": "12/31/2026 AM",
-      "course": "IDSN 567 Materials Science for Product Design",
-      "section": "34146",
-      "previous": 12,
-      "current": 11
+      "date": "1/1/2027 AM",
+      "course": "IDSN 551 Design Strategy for Innovation",
+      "section": "34101",
+      "previous": 24,
+      "current": 25
     },
     {
-      "date": "12/31/2026 AM",
-      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
-      "section": "34151",
-      "previous": 34,
-      "current": 33
-    },
-    {
-      "date": "12/31/2026 AM",
-      "course": "ACAD 324 The Practice of Design: Ideation to Innovation",
-      "section": "10257",
-      "previous": 21,
-      "current": 22
-    },
-    {
-      "date": "12/31/2026 AM",
-      "course": "ACAD 360 Design Strategy: Problem Solving for Organizations",
-      "section": "10265",
-      "previous": 72,
-      "current": 73
+      "date": "1/1/2027 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 18,
+      "current": 19
     }
   ]
 };
