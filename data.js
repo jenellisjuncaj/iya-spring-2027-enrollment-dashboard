@@ -1,7 +1,7 @@
 window.dashboardData = {
   "title": "USC Iovine and Young Academy — Spring 2027 Enrollment and Capacity Tracker",
   "termCode": 20271,
-  "currentSnapshot": "1/1/2027, 9:06:37 AM PST",
+  "currentSnapshot": "1/2/2027, 8:08:33 AM PST",
   "baselineSnapshot": "11/19/2026, 11:17:00 AM PST",
   "lowThreshold": 50,
   "nearThreshold": 80,
@@ -320,7 +320,7 @@ window.dashboardData = {
       "course": "IDSN 543 Augmented Intelligence",
       "section": "34198",
       "instructor": "Tamim Ahmed",
-      "enrolled": 24,
+      "enrolled": 23,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -522,7 +522,7 @@ window.dashboardData = {
       "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
       "section": "34151",
       "instructor": "Thomas Dadourian",
-      "enrolled": 33,
+      "enrolled": 34,
       "capacity": 35,
       "waitlisted": 0,
       "metrics": true,
@@ -670,7 +670,7 @@ window.dashboardData = {
       "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
       "section": "34185",
       "instructor": "Keanan Duffty",
-      "enrolled": 21,
+      "enrolled": 22,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -936,7 +936,7 @@ window.dashboardData = {
       "course": "ACAD 176 Rapid Visualization",
       "section": "10201",
       "instructor": "Kia McCormick",
-      "enrolled": 19,
+      "enrolled": 18,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1070,7 +1070,7 @@ window.dashboardData = {
       "course": "ACAD 188 Modeling Products with Solidworks",
       "section": "10215",
       "instructor": "Kia McCormick",
-      "enrolled": 23,
+      "enrolled": 24,
       "capacity": 32,
       "waitlisted": 0,
       "metrics": true,
@@ -1320,7 +1320,7 @@ window.dashboardData = {
       "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
       "section": "10253",
       "instructor": "Doug Thomas",
-      "enrolled": 118,
+      "enrolled": 119,
       "capacity": 160,
       "waitlisted": 0,
       "metrics": true,
@@ -1601,6 +1601,48 @@ window.dashboardData = {
     }
   ],
   "trendLog": [
+    {
+      "date": "1/2/2027 AM",
+      "course": "IDSN 543 Augmented Intelligence",
+      "section": "34198",
+      "previous": 24,
+      "current": 23
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 33,
+      "current": 34
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
+      "previous": 23,
+      "current": 24
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 118,
+      "current": 119
+    },
     {
       "date": "1/1/2027 AM",
       "course": "IDSN 522 Inclusive Design and Design Allyship",
@@ -5290,37 +5332,66 @@ window.dashboardData = {
       "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
       "sectionsAdded": [],
       "sectionsRemoved": []
+    },
+    {
+      "date": "January 2, 2027",
+      "snapshot": "1/2/2027, 8:08:33 AM PST",
+      "added": 4,
+      "dropped": 2,
+      "totals": {
+        "Undergraduate ACAD": 829,
+        "Graduate IDSN": 692,
+        "Product Innovation (PRIN)": 0
+      },
+      "fullSections": 11,
+      "notes": "USC spring refresh. Section additions/removals are recorded separately from seat changes.",
+      "sectionsAdded": [],
+      "sectionsRemoved": []
     }
   ],
   "netChangeLabel": "Latest refresh vs. previous snapshot",
   "latestChanges": [
     {
-      "date": "1/1/2027 AM",
-      "course": "IDSN 522 Inclusive Design and Design Allyship",
-      "section": "34076",
+      "date": "1/2/2027 AM",
+      "course": "IDSN 543 Augmented Intelligence",
+      "section": "34198",
+      "previous": 24,
+      "current": 23
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "IDSN 579 Social Media Incubator: Data-Driven Growth for Founders",
+      "section": "34151",
+      "previous": 33,
+      "current": 34
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "IDSN 598 Future Fashion - Sustainable Systems and Strategies",
+      "section": "34185",
+      "previous": 21,
+      "current": 22
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "ACAD 176 Rapid Visualization",
+      "section": "10201",
+      "previous": 19,
+      "current": 18
+    },
+    {
+      "date": "1/2/2027 AM",
+      "course": "ACAD 188 Modeling Products with Solidworks",
+      "section": "10215",
       "previous": 23,
       "current": 24
     },
     {
-      "date": "1/1/2027 AM",
-      "course": "IDSN 523 Product Design for User Experience",
-      "section": "34058",
-      "previous": 15,
-      "current": 14
-    },
-    {
-      "date": "1/1/2027 AM",
-      "course": "IDSN 551 Design Strategy for Innovation",
-      "section": "34101",
-      "previous": 24,
-      "current": 25
-    },
-    {
-      "date": "1/1/2027 AM",
-      "course": "ACAD 176 Rapid Visualization",
-      "section": "10201",
-      "previous": 18,
-      "current": 19
+      "date": "1/2/2027 AM",
+      "course": "ACAD 309 Dreams and Madness: The Art of Japan's Golden Age of Animation",
+      "section": "10253",
+      "previous": 118,
+      "current": 119
     }
   ]
 };
